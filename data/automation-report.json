@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-11-28T11:19:47.939Z",
-  "durationMs": 3363,
+  "generatedAt": "2026-11-28T19:01:42.394Z",
+  "durationMs": 3151,
   "dryRun": false,
   "moviesFound": 34,
-  "moviesDiscarded": 29,
+  "moviesDiscarded": 28,
   "moviesAdded": 0,
   "moviesEnriched": 0,
-  "duplicates": 5,
+  "duplicates": 6,
   "tmdbErrors": 0,
   "providerErrors": 0,
   "invalidSources": 0,
@@ -23,13 +23,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1400837,
-      "title": "La otra madre",
+      "tmdbId": 1423191,
+      "title": "Resident Evil",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1423191,
-      "title": "Resident Evil",
+      "tmdbId": 1400837,
+      "title": "La otra madre",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -53,9 +53,9 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1101412,
-      "title": "Fall 2: Deadpoint",
-      "reason": "Sin fuente autorizada configurada"
+      "tmdbId": 1538497,
+      "title": "Hechizo: Bienvenidos a Hexe",
+      "reason": "Votos 35 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 656908,
@@ -63,8 +63,8 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1288445,
-      "title": "El motín",
+      "tmdbId": 1101412,
+      "title": "Fall 2: Deadpoint",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -73,9 +73,9 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1538497,
-      "title": "Hechizo: Bienvenidos a Hexe",
-      "reason": "Votos 32 por debajo del mínimo (50)"
+      "tmdbId": 1288445,
+      "title": "El motín",
+      "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 1281331,
@@ -88,6 +88,11 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1400336,
+      "title": "Ahora los suegros son ellos",
+      "reason": "Votos 35 por debajo del mínimo (50)"
+    },
+    {
       "tmdbId": 1567605,
       "title": "Scrooge y los fantasmas de la Navidad",
       "reason": "Sin fuente autorizada configurada"
@@ -98,18 +103,8 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1422041,
-      "title": "La bola negra",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1400336,
-      "title": "Ahora los suegros son ellos",
-      "reason": "Votos 26 por debajo del mínimo (50)"
-    },
-    {
-      "tmdbId": 1283515,
-      "title": "Verity. La sombra de un engaño",
+      "tmdbId": 1101383,
+      "title": "El final de Oak Street",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -133,19 +128,9 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1551025,
-      "title": "Guardaespaldas por navidad",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1595124,
       "title": "Hermanastras",
       "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1496696,
-      "title": "Breeder",
-      "reason": "Votos 45 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1765072,
@@ -153,8 +138,18 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1813355,
-      "title": "La historia de Derry",
+      "tmdbId": 1551025,
+      "title": "Guardaespaldas por navidad",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1496696,
+      "title": "Breeder",
+      "reason": "Votos 46 por debajo del mínimo (50)"
+    },
+    {
+      "tmdbId": 1458300,
+      "title": "Mosquito Bowl: Un partido en plena guerra",
       "reason": "Sin fuente autorizada configurada"
     }
   ]
