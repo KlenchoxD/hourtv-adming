@@ -1,36 +1,36 @@
 {
-  "lastRunAt": "2026-11-29T07:57:04.552Z",
+  "lastRunAt": "2026-11-29T16:42:39.596Z",
   "lastRunStatus": "ok",
   "tmdbIdsReviewed": [
     1300968,
     1263337,
+    1153576,
     1423191,
     1400837,
     1058424,
-    1153576,
     1244523,
-    1616687,
     1538497,
-    656908,
-    1101412,
+    1616687,
     1280115,
-    1288445,
+    656908,
     1281331,
-    1381071,
+    1101412,
     1400336,
+    1288445,
+    1381071,
     1567605,
-    1375646,
     299534,
+    1375646,
     1101383,
     1726,
-    1368337,
     969681,
+    1368337,
     801688,
     1003596,
     1741617,
     1507696,
-    1595124,
     1765072,
+    1595124,
     1551025,
     1496696,
     1458300,
@@ -52,6 +52,11 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1153576,
+      "title": "Street Fighter",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1423191,
       "title": "Resident Evil",
       "reason": "Sin fuente autorizada configurada"
@@ -67,13 +72,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1153576,
-      "title": "Street Fighter",
+      "tmdbId": 1244523,
+      "title": "Boiuna: La leyenda del Amazonas",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1244523,
-      "title": "Boiuna: La leyenda del Amazonas",
+      "tmdbId": 1538497,
+      "title": "Hechizo: Bienvenidos a Hexe",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -82,28 +87,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1538497,
-      "title": "Hechizo: Bienvenidos a Hexe",
-      "reason": "Votos 49 por debajo del mínimo (50)"
-    },
-    {
-      "tmdbId": 656908,
-      "title": "Ramayana: El Nacimiento de una Leyenda",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1101412,
-      "title": "Fall 2: Deadpoint",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1280115,
       "title": "El camino del pequeño guerrero",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1288445,
-      "title": "El motín",
+      "tmdbId": 656908,
+      "title": "Ramayana: El Nacimiento de una Leyenda",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -112,14 +102,24 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1381071,
-      "title": "Godzilla Minus Zero",
+      "tmdbId": 1101412,
+      "title": "Fall 2: Deadpoint",
       "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 1400336,
       "title": "Ahora los suegros son ellos",
-      "reason": "Votos 41 por debajo del mínimo (50)"
+      "reason": "Votos 44 por debajo del mínimo (50)"
+    },
+    {
+      "tmdbId": 1288445,
+      "title": "El motín",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1381071,
+      "title": "Godzilla Minus Zero",
+      "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 1567605,
@@ -157,13 +157,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1595124,
-      "title": "Hermanastras",
+      "tmdbId": 1765072,
+      "title": "Puedes verlo todo",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1765072,
-      "title": "Puedes verlo todo",
+      "tmdbId": 1595124,
+      "title": "Hermanastras",
       "reason": "Sin fuente autorizada configurada"
     },
     {
