@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-28T19:01:42.394Z",
-  "durationMs": 3151,
+  "generatedAt": "2026-11-29T00:33:34.281Z",
+  "durationMs": 2594,
   "dryRun": false,
   "moviesFound": 34,
   "moviesDiscarded": 28,
@@ -79,7 +79,7 @@
     },
     {
       "tmdbId": 1281331,
-      "title": "El Precio de la Red",
+      "title": "El precio de la red",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -145,7 +145,7 @@
     {
       "tmdbId": 1496696,
       "title": "Breeder",
-      "reason": "Votos 46 por debajo del mínimo (50)"
+      "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 1458300,

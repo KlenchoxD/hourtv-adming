@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-11-28T19:01:45.541Z",
+  "lastRunAt": "2026-11-29T00:33:36.870Z",
   "lastRunStatus": "ok",
   "tmdbIdsReviewed": [
     1300968,
@@ -108,7 +108,7 @@
     },
     {
       "tmdbId": 1281331,
-      "title": "El Precio de la Red",
+      "title": "El precio de la red",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -174,7 +174,7 @@
     {
       "tmdbId": 1496696,
       "title": "Breeder",
-      "reason": "Votos 46 por debajo del mínimo (50)"
+      "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 1458300,
