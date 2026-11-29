@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-29T00:33:34.281Z",
-  "durationMs": 2594,
+  "generatedAt": "2026-11-29T07:57:01.740Z",
+  "durationMs": 2816,
   "dryRun": false,
   "moviesFound": 34,
   "moviesDiscarded": 28,
@@ -55,7 +55,7 @@
     {
       "tmdbId": 1538497,
       "title": "Hechizo: Bienvenidos a Hexe",
-      "reason": "Votos 35 por debajo del mínimo (50)"
+      "reason": "Votos 49 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 656908,
@@ -90,7 +90,7 @@
     {
       "tmdbId": 1400336,
       "title": "Ahora los suegros son ellos",
-      "reason": "Votos 35 por debajo del mínimo (50)"
+      "reason": "Votos 41 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1567605,

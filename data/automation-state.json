@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-11-29T00:33:36.870Z",
+  "lastRunAt": "2026-11-29T07:57:04.552Z",
   "lastRunStatus": "ok",
   "tmdbIdsReviewed": [
     1300968,
@@ -23,9 +23,9 @@
     299534,
     1101383,
     1726,
-    801688,
     1368337,
     969681,
+    801688,
     1003596,
     1741617,
     1507696,
@@ -84,7 +84,7 @@
     {
       "tmdbId": 1538497,
       "title": "Hechizo: Bienvenidos a Hexe",
-      "reason": "Votos 35 por debajo del mínimo (50)"
+      "reason": "Votos 49 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 656908,
@@ -119,7 +119,7 @@
     {
       "tmdbId": 1400336,
       "title": "Ahora los suegros son ellos",
-      "reason": "Votos 35 por debajo del mínimo (50)"
+      "reason": "Votos 41 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1567605,
