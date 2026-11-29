@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-11-29T16:42:39.596Z",
+  "lastRunAt": "2026-11-29T22:54:02.612Z",
   "lastRunStatus": "ok",
   "tmdbIdsReviewed": [
     1300968,
@@ -23,17 +23,18 @@
     1375646,
     1101383,
     1726,
-    969681,
-    1368337,
     801688,
+    1368337,
+    969681,
     1003596,
     1741617,
-    1507696,
     1765072,
     1595124,
-    1551025,
+    1507696,
     1496696,
+    1551025,
     1458300,
+    1406492,
     1335666,
     1083381
   ],
@@ -109,7 +110,7 @@
     {
       "tmdbId": 1400336,
       "title": "Ahora los suegros son ellos",
-      "reason": "Votos 44 por debajo del mínimo (50)"
+      "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 1288445,
@@ -152,11 +153,6 @@
       "reason": "Votos 9 por debajo del mínimo (50)"
     },
     {
-      "tmdbId": 1507696,
-      "title": "Apocalipsis Z: Nuevo mundo",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1765072,
       "title": "Puedes verlo todo",
       "reason": "Sin fuente autorizada configurada"
@@ -167,8 +163,8 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1551025,
-      "title": "Guardaespaldas por navidad",
+      "tmdbId": 1507696,
+      "title": "Apocalipsis Z: Nuevo mundo",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -177,9 +173,19 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1551025,
+      "title": "Guardaespaldas por navidad",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1458300,
       "title": "Mosquito Bowl: Un partido en plena guerra",
       "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1406492,
+      "title": "La venganza del Charro Negro",
+      "reason": "Votos 6 por debajo del mínimo (50)"
     }
   ]
 }

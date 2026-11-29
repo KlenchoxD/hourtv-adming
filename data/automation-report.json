@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-11-29T16:42:37.590Z",
-  "durationMs": 2011,
+  "generatedAt": "2026-11-29T22:53:59.471Z",
+  "durationMs": 3145,
   "dryRun": false,
-  "moviesFound": 34,
-  "moviesDiscarded": 28,
+  "moviesFound": 35,
+  "moviesDiscarded": 29,
   "moviesAdded": 0,
   "moviesEnriched": 0,
   "duplicates": 6,
@@ -80,7 +80,7 @@
     {
       "tmdbId": 1400336,
       "title": "Ahora los suegros son ellos",
-      "reason": "Votos 44 por debajo del mínimo (50)"
+      "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 1288445,
@@ -123,11 +123,6 @@
       "reason": "Votos 9 por debajo del mínimo (50)"
     },
     {
-      "tmdbId": 1507696,
-      "title": "Apocalipsis Z: Nuevo mundo",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1765072,
       "title": "Puedes verlo todo",
       "reason": "Sin fuente autorizada configurada"
@@ -138,8 +133,8 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1551025,
-      "title": "Guardaespaldas por navidad",
+      "tmdbId": 1507696,
+      "title": "Apocalipsis Z: Nuevo mundo",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -148,9 +143,19 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1551025,
+      "title": "Guardaespaldas por navidad",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1458300,
       "title": "Mosquito Bowl: Un partido en plena guerra",
       "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1406492,
+      "title": "La venganza del Charro Negro",
+      "reason": "Votos 6 por debajo del mínimo (50)"
     }
   ]
 }
