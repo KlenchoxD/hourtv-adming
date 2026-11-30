@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-29T22:53:59.471Z",
-  "durationMs": 3145,
+  "generatedAt": "2026-11-30T03:52:11.725Z",
+  "durationMs": 2100,
   "dryRun": false,
   "moviesFound": 35,
   "moviesDiscarded": 29,
@@ -63,6 +63,11 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1400940,
+      "title": "Clayface",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 656908,
       "title": "Ramayana: El Nacimiento de una Leyenda",
       "reason": "Sin fuente autorizada configurada"
@@ -100,11 +105,6 @@
     {
       "tmdbId": 1375646,
       "title": "Zona cero",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1101383,
-      "title": "El final de Oak Street",
       "reason": "Sin fuente autorizada configurada"
     },
     {

@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-11-29T22:54:02.612Z",
+  "lastRunAt": "2026-11-30T03:52:13.821Z",
   "lastRunStatus": "ok",
   "tmdbIdsReviewed": [
     1300968,
@@ -12,6 +12,7 @@
     1538497,
     1616687,
     1280115,
+    1400940,
     656908,
     1281331,
     1101412,
@@ -21,7 +22,6 @@
     1567605,
     299534,
     1375646,
-    1101383,
     1726,
     801688,
     1368337,
@@ -93,6 +93,11 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1400940,
+      "title": "Clayface",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 656908,
       "title": "Ramayana: El Nacimiento de una Leyenda",
       "reason": "Sin fuente autorizada configurada"
@@ -130,11 +135,6 @@
     {
       "tmdbId": 1375646,
       "title": "Zona cero",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1101383,
-      "title": "El final de Oak Street",
       "reason": "Sin fuente autorizada configurada"
     },
     {
