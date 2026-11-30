@@ -1,27 +1,27 @@
 {
-  "lastRunAt": "2026-11-30T03:52:13.821Z",
+  "lastRunAt": "2026-11-30T14:45:11.532Z",
   "lastRunStatus": "ok",
   "tmdbIdsReviewed": [
     1300968,
-    1263337,
     1153576,
+    1263337,
     1423191,
     1400837,
     1058424,
-    1244523,
     1538497,
-    1616687,
     1280115,
+    1244523,
     1400940,
     656908,
+    1616687,
+    1400336,
     1281331,
     1101412,
-    1400336,
     1288445,
-    1381071,
     1567605,
+    1381071,
     299534,
-    1375646,
+    1101383,
     1726,
     801688,
     1368337,
@@ -31,9 +31,9 @@
     1765072,
     1595124,
     1507696,
+    1458300,
     1496696,
     1551025,
-    1458300,
     1406492,
     1335666,
     1083381
@@ -48,13 +48,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1263337,
-      "title": "En el corazón de la bestia",
+      "tmdbId": 1153576,
+      "title": "Street Fighter",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1153576,
-      "title": "Street Fighter",
+      "tmdbId": 1263337,
+      "title": "En el corazón de la bestia",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -73,23 +73,18 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1244523,
-      "title": "Boiuna: La leyenda del Amazonas",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1538497,
       "title": "Hechizo: Bienvenidos a Hexe",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1616687,
-      "title": "No nos rendimos",
+      "tmdbId": 1280115,
+      "title": "El camino del pequeño guerrero",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1280115,
-      "title": "El camino del pequeño guerrero",
+      "tmdbId": 1244523,
+      "title": "Boiuna: La leyenda del Amazonas",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -103,6 +98,16 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1616687,
+      "title": "No nos rendimos",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1400336,
+      "title": "Ahora los suegros son ellos",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1281331,
       "title": "El precio de la red",
       "reason": "Sin fuente autorizada configurada"
@@ -113,18 +118,8 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1400336,
-      "title": "Ahora los suegros son ellos",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1288445,
       "title": "El motín",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1381071,
-      "title": "Godzilla Minus Zero",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -133,8 +128,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1375646,
-      "title": "Zona cero",
+      "tmdbId": 1381071,
+      "title": "Godzilla Minus Zero",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1101383,
+      "title": "El final de Oak Street",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -168,6 +168,11 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1458300,
+      "title": "Mosquito Bowl: Un partido en plena guerra",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1496696,
       "title": "Breeder",
       "reason": "Sin fuente autorizada configurada"
@@ -175,11 +180,6 @@
     {
       "tmdbId": 1551025,
       "title": "Guardaespaldas por navidad",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1458300,
-      "title": "Mosquito Bowl: Un partido en plena guerra",
       "reason": "Sin fuente autorizada configurada"
     },
     {
