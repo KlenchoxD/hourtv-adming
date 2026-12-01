@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-12-01T05:11:24.564Z",
+  "lastRunAt": "2026-12-01T23:49:06.349Z",
   "lastRunStatus": "ok",
   "tmdbIdsReviewed": [
     1300968,
@@ -8,32 +8,31 @@
     1423191,
     1400837,
     1058424,
+    1400940,
     1538497,
     1280115,
+    1255833,
     1244523,
-    1400940,
     656908,
-    1616687,
     1400336,
+    1616687,
     1281331,
-    1101412,
-    1288445,
-    1567605,
     1381071,
+    1567605,
+    1288445,
+    1101412,
     299534,
-    1101383,
-    1726,
-    1368337,
-    969681,
     1003596,
+    969681,
+    1368337,
+    1726,
     801688,
     1741617,
     1765072,
-    1595124,
     1458300,
-    1406492,
+    1595124,
+    1480665,
     1496696,
-    1551025,
     1335666,
     1083381
   ],
@@ -72,6 +71,11 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1400940,
+      "title": "Clayface",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1538497,
       "title": "Hechizo: Bienvenidos a Hexe",
       "reason": "Sin fuente autorizada configurada"
@@ -82,13 +86,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1244523,
-      "title": "Boiuna: La leyenda del Amazonas",
+      "tmdbId": 1255833,
+      "title": "Whalefall",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1400940,
-      "title": "Clayface",
+      "tmdbId": 1244523,
+      "title": "Boiuna: La leyenda del Amazonas",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -97,13 +101,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1616687,
-      "title": "No nos rendimos",
+      "tmdbId": 1400336,
+      "title": "Ahora los suegros son ellos",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1400336,
-      "title": "Ahora los suegros son ellos",
+      "tmdbId": 1616687,
+      "title": "No nos rendimos",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -112,13 +116,8 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1101412,
-      "title": "Fall 2: Deadpoint",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1288445,
-      "title": "El motín",
+      "tmdbId": 1381071,
+      "title": "Godzilla Minus Zero",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -127,13 +126,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1381071,
-      "title": "Godzilla Minus Zero",
+      "tmdbId": 1288445,
+      "title": "El motín",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1101383,
-      "title": "El final de Oak Street",
+      "tmdbId": 1101412,
+      "title": "Fall 2: Deadpoint",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -157,28 +156,23 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1595124,
-      "title": "Hermanastras",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1458300,
       "title": "Mosquito Bowl: Un partido en plena guerra",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1406492,
-      "title": "La venganza del Charro Negro",
-      "reason": "Votos 6 por debajo del mínimo (50)"
+      "tmdbId": 1595124,
+      "title": "Hermanastras",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1480665,
+      "title": "Quasimodo, el alma de París",
+      "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 1496696,
       "title": "Breeder",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1551025,
-      "title": "Guardaespaldas por navidad",
       "reason": "Sin fuente autorizada configurada"
     }
   ]
