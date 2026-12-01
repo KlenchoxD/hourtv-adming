@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-11-30T14:45:08.962Z",
-  "durationMs": 2574,
+  "generatedAt": "2026-12-01T05:11:21.242Z",
+  "durationMs": 3326,
   "dryRun": false,
-  "moviesFound": 35,
-  "moviesDiscarded": 29,
+  "moviesFound": 34,
+  "moviesDiscarded": 28,
   "moviesAdded": 0,
   "moviesEnriched": 0,
   "duplicates": 6,
@@ -108,19 +108,19 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 801688,
-      "title": "Kalki 2898-AD",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1003596,
       "title": "Vengadores: Doomsday",
       "reason": "Rating 0 por debajo del mínimo (5.5)"
     },
     {
+      "tmdbId": 801688,
+      "title": "Kalki 2898-AD",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1741617,
       "title": "Hansel & Gretel's Halloween",
-      "reason": "Votos 9 por debajo del mínimo (50)"
+      "reason": "Votos 10 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1765072,
@@ -133,14 +133,14 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1507696,
-      "title": "Apocalipsis Z: Nuevo mundo",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1458300,
       "title": "Mosquito Bowl: Un partido en plena guerra",
       "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1406492,
+      "title": "La venganza del Charro Negro",
+      "reason": "Votos 6 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1496696,
@@ -151,11 +151,6 @@
       "tmdbId": 1551025,
       "title": "Guardaespaldas por navidad",
       "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1406492,
-      "title": "La venganza del Charro Negro",
-      "reason": "Votos 6 por debajo del mínimo (50)"
     }
   ]
 }
