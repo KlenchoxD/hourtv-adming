@@ -340,7 +340,9 @@ class _HourTvSeriesDetailPageState extends State<HourTvSeriesDetailPage> {
             ),
           ]
         : store.visibleAll
-              .where((c) => c.type == MediaType.series || c.forcedType == 'series')
+              .where(
+                (c) => c.type == MediaType.series || c.forcedType == 'series',
+              )
               .toList();
 
     _relatedChannels = RelatedContentEngine.instance.getRelated(
@@ -1109,50 +1111,82 @@ class _HourTvSeriesDetailPageState extends State<HourTvSeriesDetailPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SizedBox(height: 24),
+        const SizedBox(height: 16),
         const Text(
           'También te puede gustar',
           style: TextStyle(
-            fontSize: 14,
+            fontSize: 16,
             fontWeight: FontWeight.bold,
             color: Colors.white,
           ),
         ),
-        const SizedBox(height: 12),
-        GridView.builder(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          itemCount: related.length,
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 3,
-            crossAxisSpacing: 10,
-            mainAxisSpacing: 10,
-            childAspectRatio: 2 / 3,
-          ),
-          itemBuilder: (context, index) {
-            final item = related[index];
-            // Cuadro vertical: la portada, no el fondo horizontal recortado.
-            final posterUrl = item.logo ?? item.backdrop;
-            return ClipRRect(
-              borderRadius: BorderRadius.circular(8),
-              child: Material(
-                color: _surfaceControl,
-                child: InkWell(
-                  onTap: () {
-                    CatalogDetailNavigator.openDetails(
-                      context,
-                      item,
-                      store: store,
-                    );
-                  },
-                  child: posterUrl != null && posterUrl.isNotEmpty
-                      ? HourTvArtwork(url: posterUrl)
-                      : Container(
-                          color: _surfaceControl,
-                          child: const Icon(Icons.tv_rounded, color: _line),
-                        ),
-                ),
+        const SizedBox(height: 8),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            const columns = 3;
+            const spacing = 10.0;
+            const posterHeightPerWidth = 1.5;
+            const titleSpace = 42.0;
+            final cellWidth =
+                (constraints.maxWidth - spacing * (columns - 1)) / columns;
+            final aspectRatio =
+                cellWidth / (cellWidth * posterHeightPerWidth + titleSpace);
+            return GridView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemCount: related.length,
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: columns,
+                crossAxisSpacing: spacing,
+                mainAxisSpacing: spacing,
+                childAspectRatio: aspectRatio,
               ),
+              itemBuilder: (context, index) {
+                final item = related[index];
+                final posterUrl = item.logo ?? item.backdrop;
+                return ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: Material(
+                    color: _surfaceControl,
+                    child: InkWell(
+                      onTap: () {
+                        CatalogDetailNavigator.openDetails(
+                          context,
+                          item,
+                          store: store,
+                        );
+                      },
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Expanded(
+                            child: posterUrl != null && posterUrl.isNotEmpty
+                                ? HourTvArtwork(url: posterUrl)
+                                : const ColoredBox(
+                                    color: _surfaceControl,
+                                    child: Icon(Icons.tv_rounded, color: _line),
+                                  ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.fromLTRB(5, 5, 5, 6),
+                            child: Text(
+                              item.displayName,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 11.5,
+                                fontWeight: FontWeight.w600,
+                                height: 1.2,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              },
             );
           },
         ),

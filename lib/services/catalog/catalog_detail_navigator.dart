@@ -58,10 +58,7 @@ class CatalogDetailNavigator {
 
     // 1. Si no es del catálogo Drift o no hay repositorio, usar resolución directa tradicional
     if (!channel.isDriftCatalog || effectiveRepo == null) {
-      final legacySeries = hourTvResolveSeries(
-        channel,
-        candidateSeries,
-      );
+      final legacySeries = hourTvResolveSeries(channel, candidateSeries);
       if (legacySeries != null) {
         Navigator.of(context).push(
           instantRoute<void>(
@@ -149,7 +146,7 @@ class _HydratingDetailPageState extends State<_HydratingDetailPage> {
     }
 
     if (isSeries) {
-      final series = await repo.hydrateSeries(titleId);
+      final series = await repo.hydrateSeriesForTitleOrEpisode(titleId);
       return series == null ? null : HourTvSeriesDetailPage(series: series);
     }
     final hydrated = await repo.hydrateChannel(titleId);

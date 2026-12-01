@@ -582,6 +582,15 @@ class CatalogRepository extends ChangeNotifier {
     );
   }
 
+  /// Acepta el ID de una serie o de uno de sus episodios guardados.
+  /// Continuar viendo guarda el ID del episodio, pero la ficha necesita la serie.
+  Future<XtreamSeries?> hydrateSeriesForTitleOrEpisode(String id) async {
+    final title = await dao.getTitleById(id);
+    final titleId = title == null ? await dao.getTitleIdForEpisode(id) : id;
+    if (titleId == null) return null;
+    return hydrateSeries(titleId);
+  }
+
   LocalSourcesCompanion _sourceCompanionFromServer({
     required ChannelServer server,
     required String fallbackId,

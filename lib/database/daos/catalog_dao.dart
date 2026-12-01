@@ -23,17 +23,20 @@ class SearchKeysetCursor {
   });
 }
 
-@DriftAccessor(tables: [
-  LocalTitles,
-  LocalGenres,
-  LocalLanguages,
-  LocalTitleGenres,
-  LocalSeasons,
-  LocalEpisodes,
-  LocalSources,
-  CatalogSyncStates,
-])
-class CatalogDao extends DatabaseAccessor<CatalogDatabase> with _$CatalogDaoMixin {
+@DriftAccessor(
+  tables: [
+    LocalTitles,
+    LocalGenres,
+    LocalLanguages,
+    LocalTitleGenres,
+    LocalSeasons,
+    LocalEpisodes,
+    LocalSources,
+    CatalogSyncStates,
+  ],
+)
+class CatalogDao extends DatabaseAccessor<CatalogDatabase>
+    with _$CatalogDaoMixin {
   CatalogDao(super.db);
 
   /// Sanitiza un término de búsqueda para la tabla virtual SQLite FTS5.
@@ -44,7 +47,10 @@ class CatalogDao extends DatabaseAccessor<CatalogDatabase> with _$CatalogDaoMixi
     final normalized = HourTvGenreService.normalize(rawQuery);
     final sanitizedText = normalized
         .replaceAll(RegExp(r'["*^(){}:+\-]'), ' ')
-        .replaceAll(RegExp(r'\b(AND|OR|NOT|NEAR)\b', caseSensitive: false), ' ');
+        .replaceAll(
+          RegExp(r'\b(AND|OR|NOT|NEAR)\b', caseSensitive: false),
+          ' ',
+        );
     final tokens = sanitizedText
         .split(RegExp(r'\s+'))
         .map((t) => t.trim())
@@ -66,10 +72,9 @@ class CatalogDao extends DatabaseAccessor<CatalogDatabase> with _$CatalogDaoMixi
     final original = title.originalTitle.value;
     final plot = title.plot.value;
 
-    await customStatement(
-      'DELETE FROM local_titles_fts WHERE title_id = ?',
-      [titleId],
-    );
+    await customStatement('DELETE FROM local_titles_fts WHERE title_id = ?', [
+      titleId,
+    ]);
 
     if (title.isDeleted.present && title.isDeleted.value == true) {
       return;
@@ -90,26 +95,42 @@ class CatalogDao extends DatabaseAccessor<CatalogDatabase> with _$CatalogDaoMixi
   }
 
   Future<void> markTitleDeleted(String titleId) async {
-    await (update(localTitles)..where((t) => t.id.equals(titleId)))
-        .write(const LocalTitlesCompanion(isDeleted: Value(true)));
-
-    await customStatement(
-      'DELETE FROM local_titles_fts WHERE title_id = ?',
-      [titleId],
+    await (update(localTitles)..where((t) => t.id.equals(titleId))).write(
+      const LocalTitlesCompanion(isDeleted: Value(true)),
     );
+
+    await customStatement('DELETE FROM local_titles_fts WHERE title_id = ?', [
+      titleId,
+    ]);
   }
 
   Future<void> deleteTitle(String titleId) async {
     await (delete(localTitles)..where((t) => t.id.equals(titleId))).go();
-    await customStatement(
-      'DELETE FROM local_titles_fts WHERE title_id = ?',
-      [titleId],
-    );
+    await customStatement('DELETE FROM local_titles_fts WHERE title_id = ?', [
+      titleId,
+    ]);
   }
 
   Future<LocalTitle?> getTitleById(String id) {
-    return (select(localTitles)..where((t) => t.id.equals(id) & t.isDeleted.equals(false)))
+    return (select(localTitles)
+          ..where((t) => t.id.equals(id) & t.isDeleted.equals(false)))
         .getSingleOrNull();
+  }
+
+  /// Resuelve el título padre cuando el identificador guardado pertenece a un episodio.
+  Future<String?> getTitleIdForEpisode(String episodeId) async {
+    final episode =
+        await (select(
+              localEpisodes,
+            )..where((e) => e.id.equals(episodeId) & e.isDeleted.equals(false)))
+            .getSingleOrNull();
+    if (episode == null) return null;
+    final season =
+        await (select(localSeasons)..where(
+              (s) => s.id.equals(episode.seasonId) & s.isDeleted.equals(false),
+            ))
+            .getSingleOrNull();
+    return season?.titleId;
   }
 
   /// Clave del repositorio de subtítulos: TMDB id si [id] es una película;
@@ -142,8 +163,9 @@ class CatalogDao extends DatabaseAccessor<CatalogDatabase> with _$CatalogDaoMixi
 
   Future<List<LocalTitle>> getTitlesByIds(List<String> ids) {
     if (ids.isEmpty) return Future.value([]);
-    return (select(localTitles)..where((t) => t.id.isIn(ids) & t.isDeleted.equals(false)))
-        .get();
+    return (select(
+      localTitles,
+    )..where((t) => t.id.isIn(ids) & t.isDeleted.equals(false))).get();
   }
 
   /// Consulta paginada determinista basada en tupla (createdAt DESC, id DESC) o según sort order.
@@ -170,21 +192,29 @@ class CatalogDao extends DatabaseAccessor<CatalogDatabase> with _$CatalogDaoMixi
 
     if (genreSlug != null) {
       // Filtrar por relación con género
-      query.where((t) => t.id.isInQuery(
-            selectOnly(localTitleGenres)
-              ..join([
-                innerJoin(localGenres, localGenres.id.equalsExp(localTitleGenres.genreId)),
-              ])
-              ..where(localGenres.slug.equals(genreSlug))
-              ..addColumns([localTitleGenres.titleId]),
-          ));
+      query.where(
+        (t) => t.id.isInQuery(
+          selectOnly(localTitleGenres)
+            ..join([
+              innerJoin(
+                localGenres,
+                localGenres.id.equalsExp(localTitleGenres.genreId),
+              ),
+            ])
+            ..where(localGenres.slug.equals(genreSlug))
+            ..addColumns([localTitleGenres.titleId]),
+        ),
+      );
     }
 
     // Condición determinista de cursor compuesto
     if (cursorCreatedAt != null && cursorId != null) {
-      query.where((t) =>
-          t.createdAt.isSmallerThanValue(cursorCreatedAt) |
-          (t.createdAt.equals(cursorCreatedAt) & t.id.isSmallerThanValue(cursorId)));
+      query.where(
+        (t) =>
+            t.createdAt.isSmallerThanValue(cursorCreatedAt) |
+            (t.createdAt.equals(cursorCreatedAt) &
+                t.id.isSmallerThanValue(cursorId)),
+      );
     }
 
     switch (sort) {
@@ -216,7 +246,10 @@ class CatalogDao extends DatabaseAccessor<CatalogDatabase> with _$CatalogDaoMixi
   Future<List<LocalTitle>> getFeatured({int limit = 10}) {
     return (select(localTitles)
           ..where((t) => t.isFeatured.equals(true) & t.isDeleted.equals(false))
-          ..orderBy([(t) => OrderingTerm.desc(t.createdAt), (t) => OrderingTerm.desc(t.id)])
+          ..orderBy([
+            (t) => OrderingTerm.desc(t.createdAt),
+            (t) => OrderingTerm.desc(t.id),
+          ])
           ..limit(limit))
         .get();
   }
@@ -241,10 +274,7 @@ class CatalogDao extends DatabaseAccessor<CatalogDatabase> with _$CatalogDaoMixi
       ORDER BY fts.rank ASC, t.created_at DESC, t.id DESC
       LIMIT :limit
       ''',
-      variables: [
-        Variable.withString(sanitized),
-        Variable.withInt(limit),
-      ],
+      variables: [Variable.withString(sanitized), Variable.withInt(limit)],
       readsFrom: {localTitles},
     ).get();
 
@@ -270,7 +300,10 @@ class CatalogDao extends DatabaseAccessor<CatalogDatabase> with _$CatalogDaoMixi
   /// Devuelve `null` si el título no fue devuelto por una consulta puntada
   /// reciente (es decir, si el score BM25 real no está disponible).
   /// El llamador debe reiniciar la paginación o abstenerse de paginar.
-  SearchKeysetCursor? extractSearchCursor(LocalTitle title, {required String query}) {
+  SearchKeysetCursor? extractSearchCursor(
+    LocalTitle title, {
+    required String query,
+  }) {
     final normQuery = HourTvGenreService.normalize(query).trim();
     final key = _cursorCacheKey(normQuery, title.id);
     final cached = _searchCursorCache[key];
@@ -314,9 +347,7 @@ class CatalogDao extends DatabaseAccessor<CatalogDatabase> with _$CatalogDaoMixi
       't.is_deleted = 0',
       'local_titles_fts MATCH ?',
     ];
-    final whereVariables = <Variable>[
-      Variable.withString(sanitized),
-    ];
+    final whereVariables = <Variable>[Variable.withString(sanitized)];
 
     if (mediaType != null && mediaType.isNotEmpty && mediaType != 'all') {
       whereClauses.add('t.media_type = ?');
@@ -446,7 +477,8 @@ class CatalogDao extends DatabaseAccessor<CatalogDatabase> with _$CatalogDaoMixi
         break;
     }
 
-    final sql = '''
+    final sql =
+        '''
       SELECT
         t.*,
         CASE
@@ -515,14 +547,17 @@ class CatalogDao extends DatabaseAccessor<CatalogDatabase> with _$CatalogDaoMixi
   // --- Operaciones de Sincronización y Revisiones ---
 
   Future<int> getLastCatalogRevision({String syncKey = 'default_sync'}) async {
-    final state = await (select(catalogSyncStates)
-          ..where((s) => s.syncKey.equals(syncKey)))
-        .getSingleOrNull();
+    final state = await (select(
+      catalogSyncStates,
+    )..where((s) => s.syncKey.equals(syncKey))).getSingleOrNull();
 
     return state?.lastCatalogRevision ?? 0;
   }
 
-  Future<void> setLastCatalogRevision(int revision, {String syncKey = 'default_sync'}) async {
+  Future<void> setLastCatalogRevision(
+    int revision, {
+    String syncKey = 'default_sync',
+  }) async {
     await into(catalogSyncStates).insertOnConflictUpdate(
       CatalogSyncStatesCompanion.insert(
         syncKey: syncKey,
@@ -559,14 +594,18 @@ class CatalogDao extends DatabaseAccessor<CatalogDatabase> with _$CatalogDaoMixi
   }
 
   Future<void> deleteTitleGenre(String titleId, String genreId) async {
-    await (delete(localTitleGenres)
-          ..where((tg) => tg.titleId.equals(titleId) & tg.genreId.equals(genreId)))
+    await (delete(localTitleGenres)..where(
+          (tg) => tg.titleId.equals(titleId) & tg.genreId.equals(genreId),
+        ))
         .go();
   }
 
   Future<List<LocalGenre>> getGenresForTitle(String titleId) {
     final query = select(localGenres).join([
-      innerJoin(localTitleGenres, localTitleGenres.genreId.equalsExp(localGenres.id)),
+      innerJoin(
+        localTitleGenres,
+        localTitleGenres.genreId.equalsExp(localGenres.id),
+      ),
     ])..where(localTitleGenres.titleId.equals(titleId));
 
     return query.map((row) => row.readTable(localGenres)).get();
@@ -599,7 +638,9 @@ class CatalogDao extends DatabaseAccessor<CatalogDatabase> with _$CatalogDaoMixi
 
   Future<List<LocalEpisode>> getEpisodesForSeason(String seasonId) {
     return (select(localEpisodes)
-          ..where((e) => e.seasonId.equals(seasonId) & e.isDeleted.equals(false))
+          ..where(
+            (e) => e.seasonId.equals(seasonId) & e.isDeleted.equals(false),
+          )
           ..orderBy([(e) => OrderingTerm.asc(e.episodeNumber)]))
         .get();
   }
@@ -621,7 +662,9 @@ class CatalogDao extends DatabaseAccessor<CatalogDatabase> with _$CatalogDaoMixi
 
   Future<List<LocalSource>> getSourcesForEpisode(String episodeId) {
     return (select(localSources)
-          ..where((s) => s.episodeId.equals(episodeId) & s.isDeleted.equals(false))
+          ..where(
+            (s) => s.episodeId.equals(episodeId) & s.isDeleted.equals(false),
+          )
           ..orderBy([(s) => OrderingTerm.asc(s.orderIndex)]))
         .get();
   }
@@ -629,7 +672,9 @@ class CatalogDao extends DatabaseAccessor<CatalogDatabase> with _$CatalogDaoMixi
   Future<List<LocalSource>> getSourcesForEpisodes(List<String> episodeIds) {
     if (episodeIds.isEmpty) return Future.value(const []);
     return (select(localSources)
-          ..where((s) => s.episodeId.isIn(episodeIds) & s.isDeleted.equals(false))
+          ..where(
+            (s) => s.episodeId.isIn(episodeIds) & s.isDeleted.equals(false),
+          )
           ..orderBy([(s) => OrderingTerm.asc(s.orderIndex)]))
         .get();
   }
@@ -643,8 +688,9 @@ class CatalogDao extends DatabaseAccessor<CatalogDatabase> with _$CatalogDaoMixi
   }
 
   Future<void> unlinkTitleGenre(String titleId, String genreId) async {
-    await (delete(localTitleGenres)
-          ..where((tg) => tg.titleId.equals(titleId) & tg.genreId.equals(genreId)))
+    await (delete(localTitleGenres)..where(
+          (tg) => tg.titleId.equals(titleId) & tg.genreId.equals(genreId),
+        ))
         .go();
   }
 
@@ -744,21 +790,27 @@ class CatalogDao extends DatabaseAccessor<CatalogDatabase> with _$CatalogDaoMixi
   /// Conteo de temporadas en la base de datos local.
   Future<int> countSeasons() async {
     final countExpr = localSeasons.id.count();
-    final row = await (selectOnly(localSeasons)..addColumns([countExpr])).getSingle();
+    final row = await (selectOnly(
+      localSeasons,
+    )..addColumns([countExpr])).getSingle();
     return row.read(countExpr) ?? 0;
   }
 
   /// Conteo de episodios en la base de datos local.
   Future<int> countEpisodes() async {
     final countExpr = localEpisodes.id.count();
-    final row = await (selectOnly(localEpisodes)..addColumns([countExpr])).getSingle();
+    final row = await (selectOnly(
+      localEpisodes,
+    )..addColumns([countExpr])).getSingle();
     return row.read(countExpr) ?? 0;
   }
 
   /// Conteo de fuentes/servidores en la base de datos local.
   Future<int> countSources() async {
     final countExpr = localSources.id.count();
-    final row = await (selectOnly(localSources)..addColumns([countExpr])).getSingle();
+    final row = await (selectOnly(
+      localSources,
+    )..addColumns([countExpr])).getSingle();
     return row.read(countExpr) ?? 0;
   }
 }

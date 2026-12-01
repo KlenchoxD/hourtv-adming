@@ -52,7 +52,9 @@ void main() {
       expect(Anime1vService.normalizeBaseUrl('no-es-url'), isNull);
 
       expect(
-        Anime1vService.sourceUrlFromSeriesId('anime1v:animeav1.com:media/naruto'),
+        Anime1vService.sourceUrlFromSeriesId(
+          'anime1v:animeav1.com:media/naruto',
+        ),
         'https://animeav1.com/media/naruto',
       );
       expect(Anime1vService.sourceUrlFromSeriesId('12345'), isNull);
@@ -93,44 +95,74 @@ void main() {
     },
   );
 
+  test('configuración personalizada omite /config y envía x-api-key', () async {
+    final requestedHeaders = <Map<String, String>>[];
+    final requestedUris = <Uri>[];
+    final client = MockClient((request) async {
+      requestedHeaders.add(request.headers);
+      requestedUris.add(request.url);
+      return _jsonResponse({
+        'success': true,
+        'data': {
+          'results': [
+            {
+              'title': 'Frieren',
+              'url': 'https://animeav1.com/media/frieren',
+              'image': 'https://cdn.animeav1.com/covers/1.jpg',
+              'genres': ['Fantasía', 'Aventura'],
+              'score': 9.1,
+            },
+          ],
+        },
+      });
+    });
+
+    final service = Anime1vService.forTesting(client: client);
+    await service.saveConfig(
+      baseUrl: 'https://custom.hourtv.example/api/anime/',
+      apiKey: 'clave-anime-123',
+    );
+
+    final items = await service.fetchCatalog(page: 1, forceRefresh: true);
+    expect(items.length, 1);
+    expect(
+      requestedUris.single.toString(),
+      'https://custom.hourtv.example/api/anime/catalog?page=1&provider=animeav1',
+    );
+    expect(requestedHeaders.single['x-api-key'], 'clave-anime-123');
+    expect(service.config.usesDefaultBaseUrl, isFalse);
+  });
+
   test(
-    'configuración personalizada omite /config y envía x-api-key',
+    'fetchCatalog muestra nombres cuando los géneros llegan como objetos',
     () async {
-      final requestedHeaders = <Map<String, String>>[];
-      final requestedUris = <Uri>[];
       final client = MockClient((request) async {
-        requestedHeaders.add(request.headers);
-        requestedUris.add(request.url);
+        if (request.url.path.endsWith('/config')) {
+          return _jsonResponse({});
+        }
         return _jsonResponse({
           'success': true,
           'data': {
             'results': [
               {
-                'title': 'Frieren',
-                'url': 'https://animeav1.com/media/frieren',
-                'image': 'https://cdn.animeav1.com/covers/1.jpg',
-                'genres': ['Fantasía', 'Aventura'],
-                'score': 9.1,
+                'title': 'Tokyo Revengers: Tenjiku-hen',
+                'url': 'https://animeav1.com/anime/tokyo-revengers-tenjiku',
+                'genres': [
+                  {'id': 1, 'name': 'Acción', 'slug': 'accion', 'malId': 1},
+                  {'id': 6, 'name': 'Drama', 'slug': 'drama', 'malId': 8},
+                ],
               },
             ],
           },
         });
       });
-
       final service = Anime1vService.forTesting(client: client);
-      await service.saveConfig(
-        baseUrl: 'https://custom.hourtv.example/api/anime/',
-        apiKey: 'clave-anime-123',
-      );
 
       final items = await service.fetchCatalog(page: 1, forceRefresh: true);
-      expect(items.length, 1);
-      expect(
-        requestedUris.single.toString(),
-        'https://custom.hourtv.example/api/anime/catalog?page=1&provider=animeav1',
-      );
-      expect(requestedHeaders.single['x-api-key'], 'clave-anime-123');
-      expect(service.config.usesDefaultBaseUrl, isFalse);
+
+      expect(items.single.genre, 'Anime, Acción, Drama');
+      expect(items.single.categories, ['Anime', 'Acción', 'Drama']);
+      expect(items.single.genre, isNot(contains('{')));
     },
   );
 
@@ -170,7 +202,10 @@ void main() {
                     'image': 'https://cdn.animeav1.com/covers/12.jpg',
                   },
                 ];
-          return _jsonResponse({'success': true, 'data': {'results': results}});
+          return _jsonResponse({
+            'success': true,
+            'data': {'results': results},
+          });
         }
         if (request.url.path.endsWith('/search')) {
           return _jsonResponse({
@@ -209,7 +244,10 @@ void main() {
       expect(httpCalls, 2); // Solo 2 páginas del catálogo; 'a' no llama HTTP.
 
       final search = await service.searchAnime('naruto');
-      expect(search.single.seriesId, 'anime1v:tioanime.com:anime/naruto-shippuden');
+      expect(
+        search.single.seriesId,
+        'anime1v:tioanime.com:anime/naruto-shippuden',
+      );
       expect(httpCalls, 3);
     },
   );
@@ -305,7 +343,10 @@ void main() {
         password: '',
       );
 
-      final detailed = await service.fetchSeriesDetails(base, forceRefresh: true);
+      final detailed = await service.fetchSeriesDetails(
+        base,
+        forceRefresh: true,
+      );
       expect(detailed, isNotNull);
       expect(detailed!.plot, 'Un ninja joven.');
       expect(detailed.episodes, hasLength(1));
@@ -315,29 +356,23 @@ void main() {
       expect(Anime1vService.isAnime1vChannel(ep), isTrue);
       expect(ep.forcedType, 'series');
 
-      final hydrated = await service.hydrateEpisodeChannel(ep, forceRefresh: true);
-      expect(hydrated.url, ep.url);
-      expect(
-        hydrated.servers.map((s) => s.name).toList(),
-        [
-          'HLS (SUB)',
-          'HLS (DUB)',
-          'MP4Upload (SUB)',
-          'YourUpload (SUB)',
-          'Mega (SUB)',
-        ],
+      final hydrated = await service.hydrateEpisodeChannel(
+        ep,
+        forceRefresh: true,
       );
+      expect(hydrated.url, ep.url);
+      expect(hydrated.servers.map((s) => s.name).toList(), [
+        'HLS (SUB)',
+        'HLS (DUB)',
+        'MP4Upload (SUB)',
+        'YourUpload (SUB)',
+        'Mega (SUB)',
+      ]);
 
       // PlaybackSourcePlan debe omitir el ticket virtual anime1v://ep?...
       final plan = PlaybackSourcePlan.forChannel(hydrated);
-      expect(
-        plan.sources.any((s) => s.startsWith('anime1v://')),
-        isFalse,
-      );
-      expect(
-        plan.sources.first,
-        'https://player.zilla-networks.com/play/999',
-      );
+      expect(plan.sources.any((s) => s.startsWith('anime1v://')), isFalse);
+      expect(plan.sources.first, 'https://player.zilla-networks.com/play/999');
 
       // Ticket virtual no debe resolverse directo en /resolve.
       expect(await service.resolveEmbed(ep.url), isNull);
@@ -390,7 +425,10 @@ void main() {
                   },
                 ]
               : const <Map<String, dynamic>>[];
-          return _jsonResponse({'success': true, 'data': {'results': results}});
+          return _jsonResponse({
+            'success': true,
+            'data': {'results': results},
+          });
         }
         return _jsonResponse({}, 404);
       });
@@ -403,14 +441,14 @@ void main() {
       await store.loadAnimeCatalog(refresh: true, service: service);
       store.warmHomeGenreRows();
 
-      expect(
-        store.visibleAnimeApiSeries.map((s) => s.name),
-        ['Jujutsu Kaisen', 'Anime Adulto Terror'],
-      );
-      expect(
-        store.anime.map((c) => c.name),
-        ['Jujutsu Kaisen', 'Anime Adulto Terror'],
-      );
+      expect(store.visibleAnimeApiSeries.map((s) => s.name), [
+        'Jujutsu Kaisen',
+        'Anime Adulto Terror',
+      ]);
+      expect(store.anime.map((c) => c.name), [
+        'Jujutsu Kaisen',
+        'Anime Adulto Terror',
+      ]);
 
       // Aislamiento estricto: Películas, Series, K-Drama y Tendencia intactas.
       expect(store.visibleSeries.map((s) => s.name), ['Serie Regular']);
@@ -447,10 +485,9 @@ void main() {
 
       // Control parental filtra títulos no aptos en anime sin romper el resto.
       await ParentalControlService.enable('1234');
-      expect(
-        store.visibleAnimeApiSeries.map((s) => s.name),
-        ['Jujutsu Kaisen'],
-      );
+      expect(store.visibleAnimeApiSeries.map((s) => s.name), [
+        'Jujutsu Kaisen',
+      ]);
     },
   );
 }

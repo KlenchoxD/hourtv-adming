@@ -224,9 +224,7 @@ class Anime1vService {
           _endpointUri(currentConfig.baseUrl, 'config'),
           timeout: const Duration(seconds: 5),
         );
-        final publicBase = normalizeBaseUrl(
-          json?['publicBaseUrl']?.toString(),
-        );
+        final publicBase = normalizeBaseUrl(json?['publicBaseUrl']?.toString());
         if (publicBase != null) {
           _remoteOverrideBaseUrl = publicBase;
         }
@@ -411,7 +409,10 @@ class Anime1vService {
   }) async {
     final epUrl = decodeEpisodeTicketUrl(episode.url);
     if (epUrl == null) return episode;
-    final servers = await fetchEpisodeServers(epUrl, forceRefresh: forceRefresh);
+    final servers = await fetchEpisodeServers(
+      epUrl,
+      forceRefresh: forceRefresh,
+    );
     if (servers.isEmpty) return episode;
     return episode.copyWith(servers: servers);
   }
@@ -522,7 +523,9 @@ class Anime1vService {
     if (response.statusCode < 200 || response.statusCode >= 300) {
       return null;
     }
-    final decoded = jsonDecode(utf8.decode(response.bodyBytes, allowMalformed: true));
+    final decoded = jsonDecode(
+      utf8.decode(response.bodyBytes, allowMalformed: true),
+    );
     return _asMap(decoded);
   }
 
@@ -659,21 +662,22 @@ class Anime1vService {
         for (final entry in group) {
           final map = _asMap(entry);
           if (map == null) continue;
-          final rawUrl =
-              (map['url'] ?? map['code'] ?? map['link'] ?? '').toString().trim();
+          final rawUrl = (map['url'] ?? map['code'] ?? map['link'] ?? '')
+              .toString()
+              .trim();
           final uri = Uri.tryParse(rawUrl);
           if (uri == null ||
               (uri.scheme != 'http' && uri.scheme != 'https') ||
               !seenUrls.add(rawUrl)) {
             continue;
           }
-          final serverLabel =
-              (map['server'] ?? map['name'] ?? uri.host).toString().trim();
-          final lang =
-              (map['lang'] ?? map['language'] ?? defaultLang)
-                  .toString()
-                  .trim()
-                  .toUpperCase();
+          final serverLabel = (map['server'] ?? map['name'] ?? uri.host)
+              .toString()
+              .trim();
+          final lang = (map['lang'] ?? map['language'] ?? defaultLang)
+              .toString()
+              .trim()
+              .toUpperCase();
           final langTag = lang == 'DUB' ? 'DUB' : 'SUB';
           final resolvedHint = map['resolvedUrl']?.toString().trim();
           final effectiveUrl =
@@ -754,7 +758,10 @@ class Anime1vService {
       final slug = uri.pathSegments.where((s) => s.isNotEmpty).join('/');
       if (slug.isNotEmpty) return 'anime1v:$host:$slug';
     }
-    final cleanFallback = fallback.toLowerCase().replaceAll(RegExp(r'\s+'), '-');
+    final cleanFallback = fallback.toLowerCase().replaceAll(
+      RegExp(r'\s+'),
+      '-',
+    );
     return 'anime1v:$provider:$cleanFallback';
   }
 
@@ -779,7 +786,14 @@ class Anime1vService {
   static List<String> _parseGenresList(dynamic raw) {
     if (raw is List) {
       return raw
-          .map((e) => e?.toString().trim() ?? '')
+          .map((entry) {
+            if (entry is Map) {
+              return (entry['name'] ?? entry['title'] ?? entry['slug'] ?? '')
+                  .toString()
+                  .trim();
+            }
+            return entry?.toString().trim() ?? '';
+          })
           .where((e) => e.isNotEmpty)
           .toList(growable: false);
     }
