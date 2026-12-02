@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-01T23:49:03.685Z",
-  "durationMs": 2669,
+  "generatedAt": "2026-12-02T19:26:14.618Z",
+  "durationMs": 2898,
   "dryRun": false,
-  "moviesFound": 33,
-  "moviesDiscarded": 27,
+  "moviesFound": 32,
+  "moviesDiscarded": 26,
   "moviesAdded": 0,
   "moviesEnriched": 0,
   "duplicates": 6,
@@ -28,18 +28,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1255833,
+      "title": "La caída de la ballena",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1423191,
       "title": "Resident Evil",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1400837,
-      "title": "La otra madre",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1058424,
-      "title": "Hope",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -48,23 +43,23 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1538497,
-      "title": "Hechizo: Bienvenidos a Hexe",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1280115,
       "title": "El camino del pequeño guerrero",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1255833,
-      "title": "Whalefall",
+      "tmdbId": 1400837,
+      "title": "La otra madre",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1244523,
-      "title": "Boiuna: La leyenda del Amazonas",
+      "tmdbId": 1538497,
+      "title": "Hechizo: Bienvenidos a Hexe",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1058424,
+      "title": "Hope",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -78,13 +73,8 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1616687,
-      "title": "No nos rendimos",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1281331,
-      "title": "El precio de la red",
+      "tmdbId": 1244523,
+      "title": "Boiuna: La leyenda del Amazonas",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -98,24 +88,29 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1616687,
+      "title": "No nos rendimos",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1281331,
+      "title": "El precio de la red",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1288445,
       "title": "El motín",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1101412,
-      "title": "Fall 2: Deadpoint",
+      "tmdbId": 671,
+      "title": "Harry Potter y la piedra filosofal",
       "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 1003596,
       "title": "Vengadores: Doomsday",
       "reason": "Rating 0 por debajo del mínimo (5.5)"
-    },
-    {
-      "tmdbId": 801688,
-      "title": "Kalki 2898-AD",
-      "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 1741617,
@@ -143,8 +138,8 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1496696,
-      "title": "Breeder",
+      "tmdbId": 801688,
+      "title": "Kalki 2898-AD",
       "reason": "Sin fuente autorizada configurada"
     }
   ]
