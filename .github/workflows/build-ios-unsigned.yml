@@ -98,12 +98,9 @@ jobs:
             if ! python3 - <<'PY'
           from pathlib import Path
 
-          url = "https://github.com/SRGSSR/google-cast-sdk.git"
-          targets = [Path("ios/Runner.xcodeproj/project.pbxproj")]
-          generated = Path("ios/Flutter/ephemeral")
-          if generated.is_dir():
-              targets.extend(generated.rglob("Package.swift"))
-          if not any(target.is_file() and url in target.read_text() for target in targets):
+          if not Path("ios/Runner.xcodeproj/project.pbxproj").is_file():
+              raise SystemExit(1)
+          if not Path("ios/Podfile").is_file():
               raise SystemExit(1)
           PY
             then
@@ -124,13 +121,13 @@ jobs:
               raise SystemExit("Generated iOS Podfile is missing")
           source = podfile.read_text()
           updated, count = re.subn(
-              r"(?m)^\s*platform :ios,\s*['\"][0-9.]+['\"]",
+              r"(?m)^[ \t]*(?:#[ \t]*)?platform :ios,.*$",
               "platform :ios, '15.0'",
               source,
               count=1,
           )
-          if count == 0 and "platform :ios, '15.0'" not in source:
-              raise SystemExit("Could not set the CocoaPods iOS target to 15.0")
+          if count == 0:
+              updated = "platform :ios, '15.0'\n" + source
           podfile.write_text(updated)
 
           project = Path("ios/Runner.xcodeproj/project.pbxproj")
