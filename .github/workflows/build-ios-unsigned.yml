@@ -1,0 +1,379 @@
+name: Build HourTV unsigned IPA
+
+on:
+  push:
+    branches:
+      - codex/ios-ipa-1.1.54-no-preroll
+  workflow_dispatch:
+    inputs:
+      run_tests:
+        description: Run the full Flutter test suite before building
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hourtv-unsigned-ipa
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: Run Flutter tests
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_tests }}
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.44.6"
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Run Flutter tests
+        run: flutter test
+
+  build-ios:
+    name: Build unsigned iOS IPA
+    needs: test
+    if: ${{ always() && (needs.test.result == 'success' || needs.test.result == 'skipped') }}
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.44.6"
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Verify the iOS no-preroll build flag
+        run: flutter test test/ad_service_test.dart --dart-define=HOURTV_DISABLE_PREROLL_ADS=true
+
+      - name: Clear stale Google Cast SwiftPM artifacts
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import shutil
+          from pathlib import Path
+
+          artifacts = Path.home() / "Library/Caches/org.swift.swiftpm/artifacts"
+          if artifacts.is_dir():
+              for artifact in artifacts.iterdir():
+                  if "_google_cast_sdk_" in artifact.name.lower():
+                      print(f"Removing stale SwiftPM artifact: {artifact}")
+                      if artifact.is_dir():
+                          shutil.rmtree(artifact)
+                      else:
+                          artifact.unlink()
+
+          for lockfile in Path("ios").rglob("Package.resolved"):
+              print(f"Removing stale SwiftPM lockfile: {lockfile}")
+              lockfile.unlink()
+          PY
+
+      - name: Generate iOS and plugin package configuration
+        shell: bash
+        run: |
+          set +e
+          flutter build ios --release --no-codesign --config-only
+          result=$?
+          set -e
+          if [ "$result" -ne 0 ]; then
+            if ! python3 - <<'PY'
+          from pathlib import Path
+
+          url = "https://github.com/SRGSSR/google-cast-sdk.git"
+          targets = [Path("ios/Runner.xcodeproj/project.pbxproj")]
+          generated = Path("ios/Flutter/ephemeral")
+          if generated.is_dir():
+              targets.extend(generated.rglob("Package.swift"))
+          if not any(target.is_file() and url in target.read_text() for target in targets):
+              raise SystemExit(1)
+          PY
+            then
+              exit "$result"
+            fi
+            echo "Flutter generated the Xcode project but SwiftPM resolution failed before the compatibility pin; continuing to pin and re-resolve."
+          fi
+
+      - name: Set iOS 15 deployment targets
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          podfile = Path("ios/Podfile")
+          if not podfile.is_file():
+              raise SystemExit("Generated iOS Podfile is missing")
+          source = podfile.read_text()
+          updated, count = re.subn(
+              r"(?m)^\s*platform :ios,\s*['\"][0-9.]+['\"]",
+              "platform :ios, '15.0'",
+              source,
+              count=1,
+          )
+          if count == 0 and "platform :ios, '15.0'" not in source:
+              raise SystemExit("Could not set the CocoaPods iOS target to 15.0")
+          podfile.write_text(updated)
+
+          project = Path("ios/Runner.xcodeproj/project.pbxproj")
+          if not project.is_file():
+              raise SystemExit("Generated Xcode project is missing")
+          source = project.read_text()
+          updated = re.sub(
+              r"IPHONEOS_DEPLOYMENT_TARGET = [0-9.]+;",
+              "IPHONEOS_DEPLOYMENT_TARGET = 15.0;",
+              source,
+          )
+          if "IPHONEOS_DEPLOYMENT_TARGET = 15.0;" not in updated:
+              raise SystemExit("Could not set the Xcode iOS deployment target to 15.0")
+          project.write_text(updated)
+
+          generated_packages = Path("ios/Flutter/ephemeral/Packages")
+          if generated_packages.is_dir():
+              for manifest in generated_packages.rglob("Package.swift"):
+                  source = manifest.read_text()
+                  def bump_platform(match):
+                      version = tuple(int(part) for part in match.group(1).split("."))
+                      return '.iOS("15.0")' if version < (15, 0) else match.group(0)
+
+                  updated = re.sub(r'\.iOS\("([0-9.]+)"\)', bump_platform, source)
+                  if updated != source:
+                      manifest.write_text(updated)
+          print("Set generated iOS deployment targets to 15.0.")
+          PY
+
+      - name: Pin Google Cast SDK for iOS 15 compatibility
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          import shutil
+          from pathlib import Path
+
+          cache = Path(os.environ.get("PUB_CACHE", Path.home() / ".pub-cache"))
+          manifests = [
+              cache / "hosted" / "pub.dev" / "flutter_chrome_cast-1.4.6" / "ios" / "Package.swift"
+          ]
+          generated = Path("ios/Flutter/ephemeral/Packages")
+          if generated.is_dir():
+              manifests.extend(generated.rglob("Package.swift"))
+          manifests.extend(Path("ios").rglob("Package.swift"))
+          if Path(".dart_tool").is_dir():
+              manifests.extend(Path(".dart_tool").rglob("Package.swift"))
+
+          pinned = '.package(url: "https://github.com/SRGSSR/google-cast-sdk.git", exact: "4.8.4")'
+          dependency = re.compile(
+              r'(\.package\(url:\s*"https://github\.com/SRGSSR/google-cast-sdk\.git",\s*)from:\s*"[^"]+"\)'
+          )
+          found = False
+          for manifest in dict.fromkeys(manifests):
+              if not manifest.is_file():
+                  continue
+              source = manifest.read_text()
+              if pinned in source:
+                  found = True
+                  print(f"Google Cast SDK already pinned in {manifest}.")
+              elif "SRGSSR/google-cast-sdk.git" in source:
+                  source, replacements = dependency.subn(
+                      r'\1exact: "4.8.4")', source, count=1
+                  )
+                  if replacements != 1:
+                      raise SystemExit(f"Unexpected Google Cast declaration in {manifest}.")
+                  manifest.write_text(source)
+                  found = True
+                  print(f"Pinned Google Cast SDK to 4.8.4 in {manifest}.")
+          if not found:
+              raise SystemExit("Google Cast dependency was not found in the plugin or generated Swift package manifests.")
+
+          # Flutter materializes plugin SPM dependencies in the Xcode project
+          # during --config-only. Pin that generated project reference too;
+          # changing only the pub-cache manifest is not sufficient.
+          project = Path("ios/Runner.xcodeproj/project.pbxproj")
+          if not project.is_file():
+              raise SystemExit(f"Generated Xcode project was not found: {project}")
+          source = project.read_text()
+          project_url = "https://github.com/SRGSSR/google-cast-sdk.git"
+          reference_pattern = re.compile(r"(?m)^[ \t]*[A-F0-9]{24}(?:\s+/\*.*?\*/)?\s*=\s*\{")
+          references = list(reference_pattern.finditer(source))
+          replacements = 0
+          for reference in reversed(references):
+              block_start = reference.start()
+              brace_start = source.find("{", reference.start())
+              depth = 0
+              block_end = None
+              for index in range(brace_start, len(source)):
+                  if source[index] == "{":
+                      depth += 1
+                  elif source[index] == "}":
+                      depth -= 1
+                      if depth == 0:
+                          block_end = index + 1
+                          break
+              if block_end is None:
+                  raise SystemExit("Unterminated Xcode Swift package reference.")
+
+              block = source[block_start:block_end]
+              if "isa = XCRemoteSwiftPackageReference;" not in block or project_url not in block:
+                  continue
+              requirement = re.compile(r"requirement\s*=\s*\{.*?\};", re.S)
+              if not requirement.search(block):
+                  raise SystemExit("Google Cast Xcode package reference has no version requirement.")
+              block, count = requirement.subn(
+                  "requirement = {\n\t\t\t\tkind = exactVersion;\n\t\t\t\tversion = 4.8.4;\n\t\t\t};",
+                  block,
+                  count=1,
+              )
+              if count != 1:
+                  raise SystemExit("Could not pin the generated Google Cast Xcode package reference.")
+              source = source[:block_start] + block + source[block_end:]
+              replacements += 1
+
+          if replacements > 0:
+              project.write_text(source)
+              print(f"Pinned {replacements} generated Xcode package reference(s) to Google Cast 4.8.4 in {project}.")
+          elif project_url in source:
+              raise SystemExit("Google Cast URL exists in the Xcode project but its Swift package reference was not recognized.")
+          else:
+              print("Xcode uses a generated local package; Google Cast version is pinned in its Package.swift manifest.")
+
+          # `--config-only` resolves the broad 4.8.3+ range before the plugin
+          # manifest can be patched. Keep that lockfile, but pin its resolved
+          # Cast entry to the iOS 15-compatible signed 4.8.4 release.
+          resolved_files = list(Path("ios").rglob("Package.resolved"))
+          lockfile = Path("ios/Runner.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved")
+          revision = "516f7111116bc412230309636842d3bbf77efdd8"
+
+          def package_pins(data):
+              if "pins" in data:
+                  return data["pins"]
+              return data.setdefault("object", {}).setdefault("pins", [])
+
+          if lockfile not in resolved_files:
+              lockfile.parent.mkdir(parents=True, exist_ok=True)
+              data = json.loads(resolved_files[0].read_text()) if resolved_files else {"pins": [], "version": 3}
+              resolved_files.append(lockfile)
+          else:
+              data = None
+
+          for current_lockfile in dict.fromkeys(resolved_files):
+              current = data if current_lockfile == lockfile and data is not None else json.loads(current_lockfile.read_text())
+              pins = package_pins(current)
+              cast_pins = [
+                  package for package in pins
+                  if package.get("identity", package.get("package", "")).lower() == "google-cast-sdk"
+              ]
+              if cast_pins:
+                  for package in cast_pins:
+                      package.setdefault("state", {})["version"] = "4.8.4"
+                      package["state"]["revision"] = revision
+              else:
+                  pins.append({
+                      "identity": "google-cast-sdk",
+                      "kind": "remoteSourceControl",
+                      "location": "https://github.com/SRGSSR/google-cast-sdk.git",
+                      "state": {"revision": revision, "version": "4.8.4"},
+                  })
+              current_lockfile.write_text(json.dumps(current, indent=2) + "\n")
+              print(f"Pinned SwiftPM Google Cast resolution to 4.8.4 in {current_lockfile}")
+
+          # The config-only pass also writes SwiftPM's workspace state under
+          # DerivedData. Remove it so Xcode cannot keep using the 4.8.6 graph.
+          derived_data = Path.home() / "Library/Developer/Xcode/DerivedData"
+          if derived_data.is_dir():
+              for source_packages in derived_data.glob("*/SourcePackages"):
+                  print(f"Removing stale Xcode SwiftPM workspace: {source_packages}")
+                  shutil.rmtree(source_packages)
+          PY
+
+      - name: Build unsigned iOS app
+        run: flutter build ios --release --no-codesign --dart-define=HOURTV_DISABLE_PREROLL_ADS=true
+
+      - name: Verify iOS 15 compatible Cast dependency
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          lockfiles = list(Path("ios").rglob("Package.resolved"))
+          matches = []
+          for lockfile in lockfiles:
+              data = json.loads(lockfile.read_text())
+              for package in data.get("pins", data.get("object", {}).get("pins", [])):
+                  identity = package.get("identity", package.get("package", ""))
+                  if identity.lower() == "google-cast-sdk":
+                      state = package.get("state", {})
+                      version = state.get("version") or package.get("version")
+                      matches.append((str(lockfile), version))
+
+          if not matches:
+              raise SystemExit("Google Cast SDK was not recorded in any iOS Package.resolved file.")
+          for lockfile, version in matches:
+              print(f"Google Cast SDK resolved to {version} in {lockfile}")
+              if version != "4.8.4":
+                  raise SystemExit(f"Expected Google Cast SDK 4.8.4 for iOS 15, got {version}.")
+          PY
+
+      - name: Package and verify TrollStore IPA
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          APP="build/ios/iphoneos/Runner.app"
+          EXECUTABLE="$APP/Runner"
+          test -d "$APP"
+          test -f "$EXECUTABLE"
+          lipo "$EXECUTABLE" -verify_arch arm64
+
+          MINIMUM_OS=$(/usr/libexec/PlistBuddy -c "Print :MinimumOSVersion" "$APP/Info.plist")
+          python3 - "$MINIMUM_OS" <<'PY'
+          import sys
+
+          version = tuple(int(part) for part in sys.argv[1].split("."))
+          if version > (15, 8, 8):
+              raise SystemExit(f"Minimum iOS {sys.argv[1]} exceeds iPadOS 15.8.8")
+          print(f"Minimum iOS: {sys.argv[1]}")
+          PY
+
+          if [ -d "$APP/_CodeSignature" ] || [ -f "$APP/embedded.mobileprovision" ]; then
+            echo "Expected an unsigned app without a provisioning profile"
+            exit 1
+          fi
+
+          mkdir -p "$RUNNER_TEMP/HourTV/Payload" artifacts
+          cp -R "$APP" "$RUNNER_TEMP/HourTV/Payload/"
+          ditto -c -k --sequesterRsrc --keepParent \
+            "$RUNNER_TEMP/HourTV/Payload" \
+            "artifacts/HourTV-1.1.54-unsigned-arm64-no-preroll.ipa"
+          unzip -tq "artifacts/HourTV-1.1.54-unsigned-arm64-no-preroll.ipa"
+          shasum -a 256 "artifacts/HourTV-1.1.54-unsigned-arm64-no-preroll.ipa"
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: HourTV-unsigned-iOS-IPA
+          path: artifacts/HourTV-1.1.54-unsigned-arm64-no-preroll.ipa
+          if-no-files-found: error
+          retention-days: 14
