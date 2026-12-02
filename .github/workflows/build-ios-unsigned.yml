@@ -62,6 +62,37 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Make the iOS LevelPlay bridge a static framework
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os
+          import re
+          from pathlib import Path
+
+          cache = Path(os.environ.get("PUB_CACHE", Path.home() / ".pub-cache"))
+          manifests = list((cache / "hosted" / "pub.dev").glob(
+              "unity_levelplay_mediation-*/ios/unity_levelplay_mediation.podspec"
+          ))
+          if len(manifests) != 1:
+              raise SystemExit(f"Expected one LevelPlay iOS podspec, found {len(manifests)}")
+
+          manifest = manifests[0]
+          source = manifest.read_text()
+          if "s.static_framework = true" not in source:
+              source, count = re.subn(
+                  r"(?m)^(\s*s\.platform\s*=.*)$",
+                  r"\1\n  s.static_framework = true",
+                  source,
+                  count=1,
+              )
+              if count != 1:
+                  raise SystemExit(f"Could not set static framework linkage in {manifest}")
+              manifest.write_text(source)
+          print(f"Configured LevelPlay as a static framework: {manifest}")
+          PY
+
       - name: Verify the iOS no-preroll build flag
         run: flutter test test/ad_service_test.dart --dart-define=HOURTV_DISABLE_PREROLL_ADS=true
 
