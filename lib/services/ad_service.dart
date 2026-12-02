@@ -12,6 +12,10 @@ import 'ads/levelplay_ads.dart';
 class AdService {
   AdService._();
 
+  static const _disablePrerollAds = bool.fromEnvironment(
+    'HOURTV_DISABLE_PREROLL_ADS',
+  );
+
   /// Si el video aún no está listo al tocar Reproducir, se espera hasta esto.
   static const maxWait = Duration(seconds: 8);
   // Remote configuration is refreshed in the background, but must not hold
@@ -72,7 +76,7 @@ class AdService {
   }
 
   static bool shouldShowPreroll(Channel channel) {
-    return channel.type != MediaType.live;
+    return !_disablePrerollAds && channel.type != MediaType.live;
   }
 
   static Future<void> showPreroll(BuildContext context, Channel channel) async {

@@ -3,6 +3,8 @@ import 'package:streamtv/models/channel.dart';
 import 'package:streamtv/services/ad_service.dart';
 
 void main() {
+  const prerollDisabled = bool.fromEnvironment('HOURTV_DISABLE_PREROLL_ADS');
+
   group('AdService.shouldShowPreroll', () {
     test('no muestra anuncios en canales en vivo', () {
       final channel = Channel(
@@ -14,7 +16,7 @@ void main() {
       expect(AdService.shouldShowPreroll(channel), isFalse);
     });
 
-    test('muestra preroll en películas y episodios', () {
+    test('respeta la configuración de preroll en películas y episodios', () {
       final movie = Channel(
         name: 'Película',
         url: 'https://example.com/movie.mp4',
@@ -26,8 +28,8 @@ void main() {
         forcedType: 'series',
       );
 
-      expect(AdService.shouldShowPreroll(movie), isTrue);
-      expect(AdService.shouldShowPreroll(episode), isTrue);
+      expect(AdService.shouldShowPreroll(movie), !prerollDisabled);
+      expect(AdService.shouldShowPreroll(episode), !prerollDisabled);
     });
   });
 
@@ -45,7 +47,7 @@ void main() {
         forcedType: 'series',
       );
 
-      expect(session.takeIfNeeded(movie), isTrue);
+      expect(session.takeIfNeeded(movie), !prerollDisabled);
       expect(session.takeIfNeeded(movie), isFalse);
       expect(session.takeIfNeeded(episode), isFalse);
     });
@@ -60,7 +62,7 @@ void main() {
       );
 
       expect(session.takeIfNeeded(live), isFalse);
-      expect(session.takeIfNeeded(movie), isTrue);
+      expect(session.takeIfNeeded(movie), !prerollDisabled);
     });
   });
 }
