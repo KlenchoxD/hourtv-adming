@@ -1067,8 +1067,10 @@ class ContentStore extends ChangeNotifier {
         await StorageService.saveRemoteSourcesCache(content);
         return content;
       }
-    } catch (e) {
-      debugPrint('[CatalogFetch] Falló Supabase catalog_snapshot: $e');
+    } catch (error) {
+      debugPrint(
+        '[CatalogFetch] Supabase catalog_snapshot falló (${error.runtimeType}).',
+      );
     }
     return null;
   }

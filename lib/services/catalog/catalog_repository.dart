@@ -123,9 +123,11 @@ class CatalogRepository extends ChangeNotifier {
           notifyListeners();
           return _status;
         }
-      } catch (_) {
-        // Supabase caído o sin conectividad
+      } catch (error) {
+        debugPrint('Catalog: initial remote sync failed (${error.runtimeType}).');
       }
+    } else {
+      debugPrint('Catalog: remote sync unavailable (sync engine not configured).');
     }
 
     // 3. Fallback de emergencia a JSON/Payload si continúa vacía
@@ -138,7 +140,9 @@ class CatalogRepository extends ChangeNotifier {
           notifyListeners();
           return _status;
         }
-      } catch (_) {}
+      } catch (error) {
+        debugPrint('Catalog: payload fallback failed (${error.runtimeType}).');
+      }
     } else if (fallbackJsonLoader != null) {
       try {
         final fallbackChannels = await fallbackJsonLoader!();
@@ -148,7 +152,9 @@ class CatalogRepository extends ChangeNotifier {
           notifyListeners();
           return _status;
         }
-      } catch (_) {}
+      } catch (error) {
+        debugPrint('Catalog: JSON fallback failed (${error.runtimeType}).');
+      }
     }
 
     _status = hasLocalData
@@ -185,6 +191,7 @@ class CatalogRepository extends ChangeNotifier {
       notifyListeners();
       return result;
     } catch (e) {
+      debugPrint('Catalog: requested sync failed (${e.runtimeType}).');
       final hasLocal = (await dao.getPage(limit: 1)).isNotEmpty;
       _status = hasLocal
           ? CatalogRepositoryStatus.offlineReady
@@ -204,8 +211,8 @@ class CatalogRepository extends ChangeNotifier {
         _status = CatalogRepositoryStatus.ready;
         notifyListeners();
       }
-    } catch (_) {
-      // En background no bloquea la navegación local
+    } catch (error) {
+      debugPrint('Catalog: background sync failed (${error.runtimeType}).');
     }
   }
 

@@ -48,6 +48,9 @@ jobs:
     if: ${{ always() && (needs.test.result == 'success' || needs.test.result == 'skipped') }}
     runs-on: macos-15-intel
     timeout-minutes: 60
+    env:
+      SUPABASE_URL: https://pzbehpbtuiyrerrzgkcd.supabase.co
+      SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -61,6 +64,65 @@ jobs:
 
       - name: Install dependencies
         run: flutter pub get
+
+      - name: Validate Supabase catalog access and prepare build defines
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          from urllib.error import HTTPError, URLError
+          from urllib.request import Request, urlopen
+
+          expected_url = "https://pzbehpbtuiyrerrzgkcd.supabase.co"
+          url = os.environ.get("SUPABASE_URL", "").rstrip("/")
+          key = os.environ.get("SUPABASE_PUBLISHABLE_KEY", "").strip()
+          if url != expected_url:
+              raise SystemExit("Supabase URL is missing or does not match the configured project.")
+          if not key.startswith("sb_publishable_") or "service_role" in key.lower() or key.startswith("sb_secret_"):
+              raise SystemExit("A Supabase publishable key is missing or has the wrong type.")
+
+          def get_rows(path):
+              request = Request(
+                  f"{url}{path}",
+                  headers={"apikey": key, "Accept": "application/json"},
+              )
+              try:
+                  with urlopen(request, timeout=25) as response:
+                      if response.status != 200:
+                          raise SystemExit(f"Supabase catalog preflight returned HTTP {response.status}.")
+                      return json.load(response)
+              except HTTPError as error:
+                  raise SystemExit(f"Supabase catalog preflight returned HTTP {error.code}.") from None
+              except URLError as error:
+                  raise SystemExit(f"Supabase catalog preflight could not connect ({error.reason.__class__.__name__}).") from None
+
+          snapshot_rows = get_rows("/rest/v1/catalog_snapshot?id=eq.1&select=content")
+          if not isinstance(snapshot_rows, list) or not snapshot_rows:
+              raise SystemExit("Supabase returned no published catalog snapshot.")
+          snapshot_content = snapshot_rows[0].get("content")
+          if not isinstance(snapshot_content, str) or not snapshot_content.strip():
+              raise SystemExit("Supabase published catalog snapshot is empty.")
+          try:
+              snapshot = json.loads(snapshot_content)
+          except (TypeError, json.JSONDecodeError):
+              raise SystemExit("Supabase published catalog snapshot is not valid JSON.") from None
+          if not isinstance(snapshot, dict) or not any(
+              key in snapshot for key in ("movies", "series", "liveChannels")
+          ):
+              raise SystemExit("Supabase catalog snapshot has an unexpected format.")
+
+          metadata_rows = get_rows(
+              "/rest/v1/catalog_sync_metadata?id=eq.1&select=id,latest_revision"
+          )
+          if not isinstance(metadata_rows, list) or not metadata_rows:
+              raise SystemExit("Supabase catalog sync metadata is unavailable.")
+
+          define_file = Path(os.environ["RUNNER_TEMP"]) / "supabase-dart-defines.json"
+          define_file.write_text(json.dumps({"SUPABASE_URL": url, "SUPABASE_PUBLISHABLE_KEY": key}))
+          print("Supabase catalog snapshot and sync metadata are reachable; build defines validated (secrets redacted).")
+          PY
 
       - name: Make the iOS LevelPlay bridge a static framework
         shell: bash
@@ -344,7 +406,7 @@ jobs:
           PY
 
       - name: Build unsigned iOS app
-        run: flutter build ios --release --no-codesign --dart-define=HOURTV_DISABLE_PREROLL_ADS=true
+        run: flutter build ios --release --no-codesign --dart-define-from-file="$RUNNER_TEMP/supabase-dart-defines.json" --dart-define=HOURTV_DISABLE_PREROLL_ADS=true
 
       - name: Verify iOS 15 compatible Cast dependency
         shell: bash
@@ -403,14 +465,14 @@ jobs:
           cp -R "$APP" "$RUNNER_TEMP/HourTV/Payload/"
           ditto -c -k --sequesterRsrc --keepParent \
             "$RUNNER_TEMP/HourTV/Payload" \
-            "artifacts/HourTV-1.1.54-unsigned-arm64-no-preroll.ipa"
-          unzip -tq "artifacts/HourTV-1.1.54-unsigned-arm64-no-preroll.ipa"
-          shasum -a 256 "artifacts/HourTV-1.1.54-unsigned-arm64-no-preroll.ipa"
+          "artifacts/HourTV-1.1.55-unsigned-arm64-no-preroll.ipa"
+          unzip -tq "artifacts/HourTV-1.1.55-unsigned-arm64-no-preroll.ipa"
+          shasum -a 256 "artifacts/HourTV-1.1.55-unsigned-arm64-no-preroll.ipa"
 
       - name: Upload IPA
         uses: actions/upload-artifact@v4
         with:
           name: HourTV-unsigned-iOS-IPA
-          path: artifacts/HourTV-1.1.54-unsigned-arm64-no-preroll.ipa
+          path: artifacts/HourTV-1.1.55-unsigned-arm64-no-preroll.ipa
           if-no-files-found: error
           retention-days: 14
