@@ -243,9 +243,7 @@ class CatalogRepository extends ChangeNotifier {
     if (raw == null) return const CatalogPayload();
     final isTestEnv =
         !kIsWeb && Platform.environment.containsKey('FLUTTER_TEST');
-    return isTestEnv
-        ? _parseAssetFallbackPayloadInIsolate(raw)
-        : compute(_parseAssetFallbackPayloadInIsolate, raw);
+    return _parseAssetFallbackPayloadInIsolate(raw);
   }
 
   static CatalogPayload _parseAssetFallbackPayloadInIsolate(String raw) {

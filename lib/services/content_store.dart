@@ -1182,16 +1182,13 @@ class ContentStore extends ChangeNotifier {
       }
       if (raw == null) return const _AssetSources([], [], [], []);
       final rawForHash = raw;
-      var fingerprint = isTestEnv
-          ? fingerprintString(rawForHash)
-          : await compute(fingerprintString, rawForHash);
-      // Bundled sources.json belongs to the old prototype and is not the
-      // admin catalog. It may provide linear channels/EPG only; never merge
-      // its VOD into a published or cached admin snapshot.
+      // ponytail: bypass compute() on iOS — isolate failures cause silent
+      // catalog load failure; the payload is small enough for the main thread.
+      final fingerprint = fingerprintString(rawForHash);
       final parse = isAuthoritativeSnapshot
           ? _parseSourcesInIsolate
           : _parseBundledSourcesInIsolate;
-      final parsed = isTestEnv ? parse(raw) : await compute(parse, raw);
+      final parsed = parse(raw);
       return _AssetSources(
         parsed.lists,
         parsed.epgUrls,

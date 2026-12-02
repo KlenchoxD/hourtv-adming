@@ -86,10 +86,9 @@ class StorageService {
       // readAsString decodifica UTF-8 de varios MB en el hilo principal
       // (~76 ms al arrancar): se lee y decodifica en un isolate.
       final path = _blobFile(key).path;
-      return await compute((_) {
-        final file = File(path);
-        return file.existsSync() ? file.readAsStringSync() : null;
-      }, null);
+      // ponytail: direct call — compute() closures fail on iOS AOT.
+      final file = File(path);
+      return file.existsSync() ? file.readAsStringSync() : null;
     } catch (_) {
       return null;
     }
