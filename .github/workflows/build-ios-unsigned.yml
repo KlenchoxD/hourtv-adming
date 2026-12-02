@@ -128,6 +128,15 @@ jobs:
           )
           if count == 0:
               updated = "platform :ios, '15.0'\n" + source
+          target = "target 'Runner' do"
+          if target not in updated:
+              raise SystemExit("Could not find the Runner target in the Podfile")
+          if "use_frameworks! :linkage => :static" not in updated:
+              updated = updated.replace(
+                  target,
+                  target + "\n  use_frameworks! :linkage => :static",
+                  1,
+              )
           podfile.write_text(updated)
 
           project = Path("ios/Runner.xcodeproj/project.pbxproj")
