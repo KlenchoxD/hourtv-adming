@@ -451,9 +451,13 @@ class ContentStore extends ChangeNotifier {
       _legacyLoading = false;
       notifyListeners();
     } else {
-      // Primera instalación sin fuentes previas: espera la sincronización inicial
+      // Primera instalación sin fuentes previas: espera la sincronización inicial.
+      // El timeout normal (10 s) es demasiado corto: hay que descargar el
+      // catálogo + ~20 listas M3U en paralelo.
       try {
-        await _refreshContent(localSources).timeout(remoteTimeout);
+        await _refreshContent(localSources).timeout(
+          const Duration(seconds: 30),
+        );
         if (all.isNotEmpty || series.isNotEmpty) {
           _setReadiness(const CatalogReadiness(CatalogLoadPhase.buildingHome));
           _setReadiness(const CatalogReadiness(CatalogLoadPhase.ready));
@@ -1097,29 +1101,24 @@ class ContentStore extends ChangeNotifier {
             '_': DateTime.now().millisecondsSinceEpoch.toString(),
           },
         );
-        // Descarga (TLS de ~6 MB) y decodificación en un isolate: en el
-        // isolate principal comparten hilo con el dibujo y el scroll.
-        final result = await compute((_) async {
-          final response = await http
-              .get(
-                fresh,
-                // En el navegador esas cabeceras obligan a una consulta CORS
-                // previa que GitHub rechaza; el "_=" de la URL ya evita la
-                // caché.
-                headers: kIsWeb
-                    ? null
-                    : {
-                        'User-Agent': 'Mozilla/5.0',
-                        'Cache-Control': 'no-cache',
-                      },
-              )
-              .timeout(const Duration(seconds: 12));
-          return (
-            status: response.statusCode,
-            length: response.bodyBytes.length,
-            body: utf8.decode(response.bodyBytes, allowMalformed: true),
-          );
-        }, null);
+        // ponytail: direct HTTP instead of compute() isolate — the async
+        // closure fails silently on iOS AOT; 400 KB decode is negligible.
+        final response = await http
+            .get(
+              fresh,
+              headers: kIsWeb
+                  ? null
+                  : {
+                      'User-Agent': 'Mozilla/5.0',
+                      'Cache-Control': 'no-cache',
+                    },
+            )
+            .timeout(const Duration(seconds: 12));
+        final result = (
+          status: response.statusCode,
+          length: response.bodyBytes.length,
+          body: utf8.decode(response.bodyBytes, allowMalformed: true),
+        );
         final body = result.body;
         if (result.status == 200 && body.trim().isNotEmpty) {
           debugPrint(
