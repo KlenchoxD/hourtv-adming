@@ -288,7 +288,9 @@ class Channel {
 
   int episodeNumberOr(int fallback) {
     if (episodeNumber != null && episodeNumber! > 0) return episodeNumber!;
-    if ((tvgId ?? "").startsWith("xuper:")) return fallback;
+    if ((tvgId ?? "").startsWith("xuper:") ||
+        (tvgId ?? "").startsWith("openplayer:"))
+      return fallback;
     final match = RegExp(r"E(\d+)$|:(\d+)$").firstMatch(tvgId ?? "");
     return int.tryParse(match?.group(1) ?? match?.group(2) ?? "") ?? fallback;
   }

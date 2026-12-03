@@ -28,6 +28,13 @@ class CatalogParser {
     dynamic xuperCatalog,
   }) {
     final root = data is Map ? Map<dynamic, dynamic>.from(data) : null;
+    final providerChannels = _parseXuperCatalog(xuperCatalog);
+    final providerLive = providerChannels
+        .where((item) => item.forcedType == 'live')
+        .toList(growable: false);
+    final providerVod = providerChannels
+        .where((item) => item.forcedType != 'live')
+        .toList(growable: false);
     final sourceItems = data is List
         ? data
         : (root?['sources'] is List ? root!['sources'] as List : const []);
@@ -40,7 +47,8 @@ class CatalogParser {
       return CatalogPayload(
         lists: lists,
         epgUrls: epgUrls,
-        xuperChannels: _parseXuperCatalog(xuperCatalog),
+        channels: providerLive,
+        xuperChannels: providerVod,
       );
     }
 
@@ -50,8 +58,9 @@ class CatalogParser {
       channels: [
         if (includeVod) ..._parseMovies(root['movies']),
         ..._parseLiveChannels(root['liveChannels']),
+        ...providerLive,
       ],
-      xuperChannels: _parseXuperCatalog(xuperCatalog)
+      xuperChannels: providerVod
           .map(
             (item) => XuperMetadataOverrides.applyTitle(
               item,
@@ -80,7 +89,8 @@ class CatalogParser {
       final category = (_text(item['category']) ?? '').toLowerCase();
       final isMovie = mediaType == 'movie';
       final isSeries = mediaType == 'series';
-      if (!isMovie && !isSeries) continue;
+      final isLive = mediaType == 'live';
+      if (!isMovie && !isSeries && !isLive) continue;
 
       final id = _text(item['id']);
       final title = _text(item['title'] ?? item['name']);
@@ -107,7 +117,9 @@ class CatalogParser {
       channels.add(
         Channel(
           name: title,
-          url: 'xuper://title/${Uri.encodeComponent(id)}',
+          url: id.startsWith('openplayer:')
+              ? (_text(item['url']) ?? '')
+              : 'xuper://title/${Uri.encodeComponent(id)}',
           logo: _text(item['poster']),
           group: categoryLabel,
           tvgId: id,
@@ -115,7 +127,11 @@ class CatalogParser {
           genre: displayCategories.isEmpty
               ? null
               : displayCategories.join(', '),
-          forcedType: isMovie ? 'movie' : 'series',
+          forcedType: isLive
+              ? 'live'
+              : isMovie
+              ? 'movie'
+              : 'series',
           plot: _text(item['synopsis'] ?? item['overview'] ?? item['plot']),
           year: _text(item['year']),
           rating: _text(item['rating']),
@@ -123,7 +139,15 @@ class CatalogParser {
           releaseDate: _text(item['releaseDate'] ?? item['release_date']),
           backdrop: _text(item['backdrop']) ?? _text(item['poster']),
           categories: displayCategories,
-          servers: const [],
+          servers: [
+            if (id.startsWith('xuper:'))
+              ChannelServer(
+                name: 'MovieZone',
+                url: 'xuper://title/${Uri.encodeComponent(id)}',
+              ),
+            ..._servers(item['servers']),
+          ],
+          tmdbId: int.tryParse('${item["tmdbId"] ?? ""}'),
         ),
       );
     }

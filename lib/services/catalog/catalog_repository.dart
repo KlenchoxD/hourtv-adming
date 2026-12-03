@@ -104,6 +104,13 @@ class CatalogRepository extends ChangeNotifier {
     if (hasLocalData) {
       _status = CatalogRepositoryStatus.offlineReady;
       notifyListeners();
+      unawaited(
+        migrateProviderCatalog().catchError((Object error) {
+          debugPrint(
+            'Catalog: provider index migration failed (${error.runtimeType}).',
+          );
+        }),
+      );
       if (syncEngine != null) {
         unawaited(_triggerBackgroundSync());
       }
@@ -142,6 +149,12 @@ class CatalogRepository extends ChangeNotifier {
             payload.series.isNotEmpty ||
             payload.xuperChannels.isNotEmpty) {
           await populateFromPayload(payload);
+          if (_hasOpenPlayer(payload)) {
+            await dao.setLastCatalogRevision(
+              1,
+              syncKey: 'openplayer_bundle_v1',
+            );
+          }
           debugPrint(
             'Catalog: local fallback imported '
             '${payload.xuperChannels.length} Xuper titles.',
@@ -172,6 +185,32 @@ class CatalogRepository extends ChangeNotifier {
         : CatalogRepositoryStatus.failed;
     notifyListeners();
     return _status;
+  }
+
+  bool _hasOpenPlayer(CatalogPayload payload) => payload.xuperChannels.any(
+    (item) =>
+        item.url.startsWith('https://openplayer.sbs/') ||
+        item.url.startsWith('openplayer:') ||
+        item.servers.any(
+          (s) =>
+              s.url.startsWith('https://openplayer.sbs/') ||
+              s.url.startsWith('openplayer:'),
+        ),
+  );
+
+  /// Top up existing installs once without replacing their catalog or user data.
+  Future<void> migrateProviderCatalog() async {
+    if (fallbackPayloadLoader == null ||
+        await dao.getLastCatalogRevision(syncKey: 'openplayer_bundle_v1') >=
+            1) {
+      return;
+    }
+    final payload = await fallbackPayloadLoader!();
+    if (!_hasOpenPlayer(payload)) return;
+    await populateFromPayload(
+      CatalogPayload(xuperChannels: payload.xuperChannels),
+    );
+    await dao.setLastCatalogRevision(1, syncKey: 'openplayer_bundle_v1');
   }
 
   /// Ejecuta un ciclo de sincronización explícito notificando observadores.
@@ -252,7 +291,11 @@ class CatalogRepository extends ChangeNotifier {
     }
     String? xuperRaw;
     try {
-      xuperRaw = await rootBundle.loadString('assets/data/xuper_catalog.json');
+      xuperRaw = await rootBundle
+          .loadString('assets/data/provider_catalog.json')
+          .catchError(
+            (_) => rootBundle.loadString('assets/data/xuper_catalog.json'),
+          );
     } catch (error) {
       debugPrint(
         'Catalog: bundled Xuper asset unavailable (${error.runtimeType}).',

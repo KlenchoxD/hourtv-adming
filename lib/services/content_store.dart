@@ -1,3 +1,4 @@
+import 'provider_channel_merge.dart';
 import 'xuper_metadata_overrides.dart';
 import 'catalog/catalog_repository.dart';
 import 'dart:async';
@@ -1277,9 +1278,11 @@ class ContentStore extends ChangeNotifier {
       }
       String? xuperRaw;
       try {
-        xuperRaw = await rootBundle.loadString(
-          'assets/data/xuper_catalog.json',
-        );
+        xuperRaw = await rootBundle
+            .loadString('assets/data/provider_catalog.json')
+            .catchError(
+              (_) => rootBundle.loadString('assets/data/xuper_catalog.json'),
+            );
       } catch (error) {
         // Older local checkouts can run without the generated Xuper snapshot.
         debugPrint(
@@ -1476,7 +1479,9 @@ class ContentStore extends ChangeNotifier {
         _visibleAllMode == mode) {
       return cached;
     }
-    final filtered = ParentalControlService.filterChannels(all);
+    final filtered = ParentalControlService.filterChannels(
+      ProviderChannelMerge.coalesceLive(all),
+    );
     _visibleAllCache = filtered;
     _visibleAllSource = all;
     _visibleAllLength = all.length;
@@ -1514,7 +1519,9 @@ class ContentStore extends ChangeNotifier {
         _visibleCatalogMode == mode) {
       return cached;
     }
-    final merged = List<Channel>.unmodifiable([...base, ...xuper]);
+    final merged = List<Channel>.unmodifiable(
+      ProviderChannelMerge.merge(base, xuper),
+    );
     _visibleCatalogBase = base;
     _visibleCatalogXuper = xuper;
     _visibleCatalogMode = mode;

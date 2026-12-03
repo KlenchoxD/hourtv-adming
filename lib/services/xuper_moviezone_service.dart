@@ -161,7 +161,12 @@ class XuperMovieZoneService {
               forcedType: 'series',
               duration: _duration(episode['runtime']),
               plot: _text(episode['overview'] ?? episode['synopsis']),
-              servers: const [],
+              servers: [
+                ChannelServer(
+                  name: 'MovieZone',
+                  url: internalUrlForContentId('xuper:episode:$id'),
+                ),
+              ],
             ),
             XuperMetadataOverrides.read(
               XuperMetadataOverrides.read(

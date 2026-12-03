@@ -1,3 +1,5 @@
+import '../services/openplayer_service.dart';
+import '../services/provider_channel_merge.dart';
 import 'dart:async';
 import 'hourtv_web_feedback.dart';
 
@@ -357,6 +359,25 @@ class _HourTvSeriesDetailPageState extends State<HourTvSeriesDetailPage> {
       final isXuperSeries =
           XuperMovieZoneService.seriesIdFromContentId(widget.series.seriesId) !=
           null;
+      final ownSource = widget.series.seriesId.startsWith('openplayer:')
+          ? 'openplayer://series/${widget.series.seriesId.split(':').skip(1).join('/')}'
+          : null;
+      final matches = store.visibleCatalog
+          .where(
+            (item) =>
+                item.type == MediaType.series &&
+                (item.tvgId == widget.series.seriesId ||
+                    (item.year != null &&
+                        item.year == widget.series.year &&
+                        ProviderChannelMerge.title(item.name) ==
+                            ProviderChannelMerge.title(widget.series.name))),
+          )
+          .toList();
+      final backupSource =
+          ownSource ??
+          (matches.length == 1
+              ? OpenPlayerService.seriesSource(matches.single)
+              : null);
       final resolvedSeries = hourTvResolveSeries(
         hourTvSeriesChannel(widget.series),
         isAnimeApi ? store.visibleAllAnimeApiSeries : store.visibleSeries,
@@ -367,16 +388,24 @@ class _HourTvSeriesDetailPageState extends State<HourTvSeriesDetailPage> {
       final existingEpisodes = published?.isNotEmpty == true
           ? published
           : widget.series.episodes;
-      XtreamSeries? loadedDetails = isAnimeApi || isXuperSeries
+      XtreamSeries? loadedDetails =
+          isAnimeApi || isXuperSeries || ownSource != null
           ? (resolvedSeries ?? widget.series)
           : null;
       List<Channel> result;
-      if (isXuperSeries) {
-        final catalog = await XuperMovieZoneService.fetchEpisodes(
-          widget.series.seriesId,
-          overrides: store.xuperMetadataOverrides,
-        );
-        result = catalog.episodes;
+      if (ownSource != null) {
+        result = [];
+      } else if (isXuperSeries) {
+        try {
+          final catalog = await XuperMovieZoneService.fetchEpisodes(
+            widget.series.seriesId,
+            overrides: store.xuperMetadataOverrides,
+          );
+          result = catalog.episodes;
+        } catch (_) {
+          if (backupSource == null) rethrow;
+          result = [];
+        }
         final base = loadedDetails!;
         loadedDetails = XtreamSeries(
           seriesId: base.seriesId,
@@ -428,6 +457,24 @@ class _HourTvSeriesDetailPageState extends State<HourTvSeriesDetailPage> {
                     )
                   : const <Channel>[]);
       }
+      if (backupSource != null) {
+        try {
+          final backup = await OpenPlayerService.episodes(
+            backupSource,
+            overrides: Map<String, dynamic>.from(
+              (store.xuperMetadataOverrides[widget.series.seriesId]
+                          as Map?)?['episodes']
+                      as Map? ??
+                  {},
+            ),
+          );
+          result = result.isEmpty
+              ? backup
+              : OpenPlayerService.attachEpisodes(result, backup);
+        } catch (_) {
+          if (result.isEmpty) rethrow;
+        }
+      }
       var finalEpisodes = List<Channel>.from(result);
       if (!isAnimeApi && !isXuperSeries && finalEpisodes.isEmpty) {
         final matching = store.visibleCatalog
@@ -452,7 +499,10 @@ class _HourTvSeriesDetailPageState extends State<HourTvSeriesDetailPage> {
           _relatedCacheKey = null;
         }
         // Una actualización del catálogo pudo llegar durante fetchEpisodes.
-        episodes = (!isAnimeApi && _publishedEpisodes?.isNotEmpty == true)
+        episodes =
+            (!isAnimeApi &&
+                backupSource == null &&
+                _publishedEpisodes?.isNotEmpty == true)
             ? List<Channel>.from(_publishedEpisodes!)
             : finalEpisodes;
         loading = false;

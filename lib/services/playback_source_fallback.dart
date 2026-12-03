@@ -17,6 +17,9 @@ class PlaybackSourcePlan {
   /// Index of [current] in [sources], updated whenever [advance] succeeds.
   int get currentIndex => _index;
 
+  bool acceptsFailure(String failedUrl, {String? resolvedActiveUrl}) =>
+      current == failedUrl || resolvedActiveUrl == failedUrl;
+
   factory PlaybackSourcePlan.forChannel(
     Channel channel, {
     String? preferredUrl,

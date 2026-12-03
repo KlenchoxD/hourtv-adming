@@ -24,7 +24,7 @@ void main() {
       expect(await repo.countSeries(), greaterThan(100));
       final movies = await repo.getTitlesPage(mediaType: 'movie');
       final movie = await repo.hydrateChannel(movies.first.id);
-      expect(movie!.url, startsWith('xuper://title/'));
+      expect(movie!.url, anyOf(startsWith('xuper://title/'), startsWith('https://openplayer.sbs/e/movie/')));
       expect(movie.logo, isNotEmpty);
       final series = await repo.getTitlesPage(mediaType: 'series');
       final show = await repo.hydrateSeries(series.first.id);
