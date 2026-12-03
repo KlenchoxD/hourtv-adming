@@ -38,13 +38,26 @@
     if(item.rating==null||item.rating==='')fields.push('rating');
     return fields;
   }
-  function buildRows(catalog,baseline){
+  function buildRows(catalog,baseline,xuperItems=[]){
     const base=baseline?new Map(entries(baseline).map(r=>[r.comparison,r.item])):null;
-    return entries(catalog).map(row=>({
+    const rows=entries(catalog).map(row=>({
       key:row.key,collection:row.collection,index:row.index,item:row.item,
       missing:row.collection==='sources'?[]:missing(row.item),
       change:!base?'unknown':!base.has(row.comparison)?'added':stable(row.item)===stable(base.get(row.comparison))?'unchanged':'modified'
     }));
+    const existing=new Set(rows.map(row=>String(row.item.id)));
+    const overrides=catalog.xuperOverrides||{};
+    for(const source of xuperItems){
+      if(existing.has(String(source.id)))continue;
+      existing.add(String(source.id));
+      const patch=overrides[source.id];
+      const item={...source,plot:source.synopsis,genre:(source.genres||[]).join(', '),...patch?.title};
+      const previous=baseline?.xuperOverrides?.[source.id];
+      rows.push({key:'xuper:'+source.id,collection:source.mediaType==='movie'?'movies':'series',index:-1,item,
+        source:'xuper',sourceItem:source,missing:missing(item),
+        change:!baseline?'unknown':stable(patch)===stable(previous)?'unchanged':previous?'modified':patch?'added':'removed'});
+    }
+    return rows;
   }
   function getView(rows,options){
     const o=options||{};const section=o.section||'catalog';const query=String(o.query||'').toLocaleLowerCase().trim();

@@ -11,6 +11,10 @@
       for(const b of el('workspace-tabs').querySelectorAll('[data-section]')){const active=b.dataset.section===state.section;b.classList.toggle('active',active);b.setAttribute('aria-current',active?'page':'false')}
       el('workspace-title').textContent={catalog:'Catálogo',pending:'Pendientes',live:'TV en vivo',servers:'Servidores'}[state.section];
       const counts=adapter.getCounts();
+      const contentRows=model.buildRows(adapter.getCatalog(),adapter.getBaseline(),adapter.getXuperItems?.()||[]);
+      counts.movies=contentRows.filter(row=>row.collection==='movies').length;
+      counts.series=contentRows.filter(row=>row.collection==='series').length;
+      counts.pending=contentRows.filter(row=>row.collection!=='sources'&&row.missing.length).length;
       el('workspace-summary').textContent=`${counts.movies||0} películas · ${counts.series||0} series · ${counts.pending||0} fichas pendientes`;
       const server=state.section==='servers';
       el('workspace-server-tabs').hidden=!server;el('workspace-type').closest('label').hidden=server||state.section==='live';
@@ -52,7 +56,7 @@
         <button type="button" class="btn-primary inspector-edit" data-action="edit">Abrir editor</button>`;
     }
     function render(){
-      navigation();const catalog=adapter.getCatalog();const base=adapter.getBaseline();rows=model.buildRows(catalog,base);
+      navigation();const catalog=adapter.getCatalog();const base=adapter.getBaseline();rows=model.buildRows(catalog,base,adapter.getXuperItems?.()||[]);
       const summary=model.summarizeChanges(catalog,base);el('workspace-change-count').textContent=!summary.known?'Base remota no cargada':summary.total?`${summary.total} cambios sin publicar`:'Sin cambios locales';
       if(state.section==='servers'){el('workspace-result-count').textContent='';return adapter.renderServerSection(serverSection)}
       if(selected){const previous=selected;selected=model.resolveSelection(rows,previous.key);if(!selected&&selectedUnique&&previous.item.id!=null){const matches=rows.filter(r=>r.item.id===previous.item.id);if(matches.length===1)selected=matches[0]}}

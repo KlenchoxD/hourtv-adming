@@ -45,8 +45,9 @@ async function handler(req,res) {
     const query=String(req.query.q||'').toLocaleLowerCase().slice(0,200);
     const type=String(req.query.type||'');
     const page=Math.max(1,Math.min(10000,Number.parseInt(req.query.page)||1));
+    const pageSize=req.query.action==='index'?500:25;
     const items=cached.filter(i=>(!type||i.mediaType===type)&&(!query||`${i.title} ${i.originalTitle||''}`.toLocaleLowerCase().includes(query)));
-    return res.status(200).json({items:items.slice((page-1)*25,page*25),total:items.length,page});
+    return res.status(200).json({items:items.slice((page-1)*pageSize,page*pageSize),total:items.length,page});
   } catch (_) { return res.status(502).json({error:'No se pudieron cargar los metadatos Xuper. Tus correcciones siguen guardadas.'}); }
 }
 module.exports=handler;
