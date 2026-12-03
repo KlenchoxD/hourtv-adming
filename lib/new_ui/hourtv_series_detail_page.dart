@@ -256,12 +256,9 @@ class _HourTvSeriesDetailPageState extends State<HourTvSeriesDetailPage> {
     if (current.isEmpty) return 'Reproducir';
     final sNum = _seasonNumber(currentSeasonKey);
     final next = _nextUnfinishedEpisode;
-    if (next != null && next.tvgId != null) {
-      final marker = RegExp(r'S\d+:\s*E?(\d+)|:(\d+)$').firstMatch(next.tvgId!);
-      final episodeNumber = marker?.group(1) ?? marker?.group(2);
-      if (episodeNumber != null) {
-        return '${_hasProgress(next) ? 'Continuar' : 'Reproducir'} T$sNum:E$episodeNumber';
-      }
+    if (next != null) {
+      final number = next.episodeNumberOr(current.indexOf(next) + 1);
+      return '${_hasProgress(next) ? 'Continuar' : 'Reproducir'} T$sNum:E$number';
     }
     return 'Reproducir T$sNum:E1';
   }
@@ -377,6 +374,7 @@ class _HourTvSeriesDetailPageState extends State<HourTvSeriesDetailPage> {
       if (isXuperSeries) {
         final catalog = await XuperMovieZoneService.fetchEpisodes(
           widget.series.seriesId,
+          overrides: store.xuperMetadataOverrides,
         );
         result = catalog.episodes;
         final base = loadedDetails!;
@@ -760,9 +758,7 @@ class _HourTvSeriesDetailPageState extends State<HourTvSeriesDetailPage> {
 
   /// Número del episodio ("S1:E4" o "serie:1:4" en tvgId); si no, su orden.
   static int _episodeNumber(Channel episode, int index) {
-    final id = episode.tvgId ?? '';
-    final match = RegExp(r'E(\d+)$|:(\d+)$').firstMatch(id);
-    return int.tryParse(match?.group(1) ?? match?.group(2) ?? '') ?? index + 1;
+    return episode.episodeNumberOr(index + 1);
   }
 
   // "Episodios" y el selector de temporada estilo Netflix: botón gris

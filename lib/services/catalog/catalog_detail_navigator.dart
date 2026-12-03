@@ -33,7 +33,7 @@ class CatalogDetailNavigator {
     final effectiveRepo =
         repository ??
         (CatalogRepository.hasInstance ? CatalogRepository.instance : null);
-    channel = current(channel, effectiveStore.all);
+    channel = current(channel, effectiveStore.visibleCatalog);
 
     // El catálogo publicado es la fuente completa actual; Drift puede conservar
     // una tarjeta antigua sin temporadas mientras termina su sincronización.

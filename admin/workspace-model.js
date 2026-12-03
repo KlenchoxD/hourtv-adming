@@ -70,6 +70,10 @@
     let added=0,modified=0,removed=0;
     for(const row of local){if(!baseMap.has(row.comparison))added++;else if(stable(row.item)!==stable(baseMap.get(row.comparison)))modified++;}
     for(const row of base)if(!localKeys.has(row.comparison))removed++;
+    const lp=catalog.xuperOverrides||{},bp=baseline.xuperOverrides||{};
+    for(const id of new Set([...Object.keys(lp),...Object.keys(bp)])){
+      if(!(id in bp))added++;else if(!(id in lp))removed++;else if(stable(lp[id])!==stable(bp[id]))modified++;
+    }
     return {known:true,added,modified,removed,total:added+modified+removed};
   }
   function resolveSelection(rows,key){return rows.find(row=>row.key===key)||null;}

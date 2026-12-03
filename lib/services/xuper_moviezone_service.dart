@@ -1,3 +1,4 @@
+import 'xuper_metadata_overrides.dart';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
@@ -89,6 +90,7 @@ class XuperMovieZoneService {
 
   static Future<XuperEpisodeCatalog> fetchEpisodes(
     String seriesContentId, {
+    Map<String, dynamic> overrides = const {},
     http.Client? client,
   }) async {
     final seriesId = seriesIdFromContentId(seriesContentId);
@@ -107,8 +109,27 @@ class XuperMovieZoneService {
           ? firstPage
           : await _fetchEpisodePage(seriesId, season, client: client);
       final seasonData = _map(page['data']);
-      final posts = seasonData?['posts'];
-      if (posts is! List) continue;
+      final initialPosts = seasonData?['posts'];
+      if (initialPosts is! List) continue;
+      final posts = List<dynamic>.from(initialPosts);
+      final pagination = _map(seasonData?['pagination']);
+      final pages = _int(pagination?['last_page']) ?? 1;
+      if (pages > 100) {
+        throw const XuperPlaybackException('Demasiadas páginas de episodios.');
+      }
+      for (var pageNumber = 2; pageNumber <= pages; pageNumber++) {
+        final extra = await _fetchEpisodePage(
+          seriesId,
+          season,
+          client: client,
+          page: pageNumber,
+        );
+        final extraPosts = _map(extra['data'])?['posts'];
+        if (extraPosts is! List) {
+          throw const XuperPlaybackException('Página de episodios inválida.');
+        }
+        posts.addAll(extraPosts);
+      }
       for (var index = 0; index < posts.length; index++) {
         final episode = _map(posts[index]);
         if (episode == null) continue;
@@ -116,27 +137,52 @@ class XuperMovieZoneService {
         if (id == null) continue;
         final number = _int(episode['episode_number']) ?? index + 1;
         final title = _text(episode['title']) ?? 'Episodio $number';
-        final still = _imageUrl(_map(episode['images'])?['still']);
+        final images = episode['images'];
+        final still =
+            _imageUrl(
+              _map(
+                images is List && images.isNotEmpty ? images.first : images,
+              )?['still'],
+            ) ??
+            (_text(episode['still_path']) == null
+                ? null
+                : 'https://image.tmdb.org/t/p/w500${episode['still_path']}');
         allEpisodes.add(
-          Channel(
-            name: title,
-            url: internalUrlForContentId('xuper:episode:$id'),
-            logo: still,
-            group: 'T$season',
-            tvgId: 'xuper:episode:$id',
-            tvgName: title,
-            category: 'xuper',
-            forcedType: 'series',
-            duration: _duration(episode['runtime']),
-            plot: _text(episode['overview'] ?? episode['synopsis']),
-            servers: const [],
+          XuperMetadataOverrides.applyEpisode(
+            Channel(
+              name: title,
+              url: internalUrlForContentId('xuper:episode:$id'),
+              logo: still,
+              group: 'T$season',
+              tvgId: 'xuper:episode:$id',
+              episodeNumber: number,
+              tvgName: title,
+              category: 'xuper',
+              forcedType: 'series',
+              duration: _duration(episode['runtime']),
+              plot: _text(episode['overview'] ?? episode['synopsis']),
+              servers: const [],
+            ),
+            XuperMetadataOverrides.read(
+              XuperMetadataOverrides.read(
+                overrides[seriesContentId],
+              )['episodes'],
+            ),
           ),
         );
       }
     }
     return XuperEpisodeCatalog(
       seasons: requestedSeasons,
-      episodes: List<Channel>.unmodifiable(allEpisodes),
+      episodes: List<Channel>.unmodifiable(
+        allEpisodes..sort((a, b) {
+          final sa = _int((a.group ?? '').replaceFirst('T', '')) ?? 1;
+          final sb = _int((b.group ?? '').replaceFirst('T', '')) ?? 1;
+          return sa != sb
+              ? sa.compareTo(sb)
+              : a.episodeNumberOr(1).compareTo(b.episodeNumberOr(1));
+        }),
+      ),
     );
   }
 
@@ -303,6 +349,7 @@ class XuperMovieZoneService {
   static Future<Map<String, dynamic>> _fetchEpisodePage(
     String seriesId,
     int season, {
+    int page = 1,
     http.Client? client,
   }) async {
     final ownedClient = client == null;
@@ -312,7 +359,7 @@ class XuperMovieZoneService {
         queryParameters: {
           '_id': seriesId,
           'season': '$season',
-          'page': '1',
+          'page': '$page',
           'postsPerPage': '100',
         },
       );

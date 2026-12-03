@@ -284,6 +284,14 @@ class Channel {
   final bool isFeatured;
   final bool isKidsSafe;
   final String? catalogTitleId;
+  final int? episodeNumber;
+
+  int episodeNumberOr(int fallback) {
+    if (episodeNumber != null && episodeNumber! > 0) return episodeNumber!;
+    if ((tvgId ?? "").startsWith("xuper:")) return fallback;
+    final match = RegExp(r"E(\d+)$|:(\d+)$").firstMatch(tvgId ?? "");
+    return int.tryParse(match?.group(1) ?? match?.group(2) ?? "") ?? fallback;
+  }
 
   /// TMDB id de la película, o de la serie si es un episodio. Clave de los
   /// subtítulos del repositorio hourtv-subtitles.
@@ -334,6 +342,7 @@ class Channel {
     this.isFeatured = false,
     this.isKidsSafe = false,
     this.catalogTitleId,
+    this.episodeNumber,
     this.tmdbId,
   });
 
@@ -414,6 +423,7 @@ class Channel {
     'isFeatured': isFeatured,
     'isKidsSafe': isKidsSafe,
     'catalogTitleId': catalogTitleId,
+    'episodeNumber': episodeNumber,
     'tmdbId': tmdbId,
   };
 
@@ -466,6 +476,7 @@ class Channel {
     isFeatured: json['isFeatured'] == true || json['featured'] == true,
     isKidsSafe: json['isKidsSafe'] == true || json['is_kids_safe'] == true,
     catalogTitleId: json['catalogTitleId']?.toString(),
+    episodeNumber: int.tryParse('${json['episodeNumber'] ?? ''}'),
     tmdbId: int.tryParse('${json['tmdbId'] ?? ''}'),
   );
 
@@ -502,6 +513,7 @@ class Channel {
     bool? isFeatured,
     bool? isKidsSafe,
     String? catalogTitleId,
+    int? episodeNumber,
     int? tmdbId,
   }) {
     return Channel(
@@ -525,7 +537,7 @@ class Channel {
       rating: rating ?? this.rating,
       duration: duration ?? this.duration,
       cast: cast ?? this.cast,
-      castPhotos: this.castPhotos,
+      castPhotos: castPhotos,
       director: director ?? this.director,
       writer: writer ?? this.writer,
       releaseDate: releaseDate ?? this.releaseDate,
@@ -538,6 +550,7 @@ class Channel {
       isFeatured: isFeatured ?? this.isFeatured,
       isKidsSafe: isKidsSafe ?? this.isKidsSafe,
       catalogTitleId: catalogTitleId ?? this.catalogTitleId,
+      episodeNumber: episodeNumber ?? this.episodeNumber,
       tmdbId: tmdbId ?? this.tmdbId,
     );
   }

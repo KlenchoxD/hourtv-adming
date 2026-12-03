@@ -1,3 +1,4 @@
+import 'xuper_metadata_overrides.dart';
 import '../models/channel.dart';
 import '../models/m3u_list.dart';
 import 'm3u_parser_service.dart';
@@ -50,7 +51,14 @@ class CatalogParser {
         if (includeVod) ..._parseMovies(root['movies']),
         ..._parseLiveChannels(root['liveChannels']),
       ],
-      xuperChannels: _parseXuperCatalog(xuperCatalog),
+      xuperChannels: _parseXuperCatalog(xuperCatalog)
+          .map(
+            (item) => XuperMetadataOverrides.applyTitle(
+              item,
+              XuperMetadataOverrides.read(root['xuperOverrides']),
+            ),
+          )
+          .toList(growable: false),
       series: includeVod ? _parseSeries(root['series']) : const [],
     );
   }

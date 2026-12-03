@@ -1233,6 +1233,7 @@
     </div></div>
   </section>
   <section id="workspace-utilities" aria-label="Herramientas del catálogo">
+    <button type="button" class="btn-ghost" data-action="xuper">Catálogo Xuper</button>
     <button type="button" class="btn-ghost" data-action="trends" onclick="syncTrending()"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 17 6-7 5 4 7-10M15 4h6v6"/></svg>Sincronizar tendencias</button>
     <button type="button" class="btn-ghost" data-action="export" onclick="exportJson()"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v13m-5-5 5 5 5-5M4 18v3h16v-3"/></svg>Descargar JSON</button>
     <label class="btn-ghost workspace-import" tabindex="0"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 16V3m-5 5 5-5 5 5M4 18v3h16v-3"/></svg>Importar JSON<input type="file" id="workspace-import-file" accept=".json" onchange="importJson(event)"></label>
@@ -1283,6 +1284,7 @@
 <script src="replacement-publish-recovery.js"></script>
 <script src="catalog-sync.js"></script>
 <script src="episode-artwork.js"></script>
+<script src="xuper-editor.js"></script>
 <script>
 // ---------- Estado ----------
 const TABS = [
@@ -1897,6 +1899,8 @@ function epHtml(e){
       <span class="ep-empty" ${poster?'hidden':''}>Sin miniatura</span>
       <label>Miniatura del episodio<input class="ep-poster" value="${esc(poster)}" placeholder="https://… (vacío: respaldo numerado)" oninput="EpisodeArtwork.preview(this.closest('.ep'))"></label>
     </div>
+    <label class="row">Sinopsis<textarea class="ep-plot">${esc(e.plot||e.description)}</textarea></label>
+    <label class="row">Duración<input class="ep-duration" value="${esc(e.duration)}" placeholder="22 min"></label>
     <div class="episode-servers">${languageGroups(e.servers)}</div>
     <button type="button" class="btn-ghost btn-sm" onclick="addLanguageGroup(this.previousElementSibling)">+ Añadir idioma</button>
   </div>`;
@@ -1979,6 +1983,8 @@ function saveItem(idx){
           number:parseInt(episode.querySelector('.nm').value)||1,
           title:episode.querySelector('.t').value.trim()||undefined,
           poster:episode.querySelector('.ep-poster').value,
+          plot:episode.querySelector('.ep-plot').value.trim(),
+          duration:episode.querySelector('.ep-duration').value.trim(),
           servers
         });
       }).filter(episode=>episode.servers.length)
@@ -2044,6 +2050,7 @@ function normalize(c){
   c=c||{};
   const normalized={
     version:2,
+    xuperOverrides:c.xuperOverrides && typeof c.xuperOverrides==='object' && !Array.isArray(c.xuperOverrides) ? c.xuperOverrides : {},
     movies:Array.isArray(c.movies)?c.movies:[],
     series:Array.isArray(c.series)?c.series:[],
     sources:Array.isArray(c.sources)?c.sources:[],
@@ -2686,6 +2693,8 @@ document.addEventListener('click', function (event) {
 <script src="workspace-ui.js?v=20261007-selects"></script>
 <script>
 (function(){
+  const xuperEditor=HourTVXuper.create({getCatalog:()=>catalog,save:()=>save(),render:()=>render(),toast,
+    modal:document.getElementById('modal'),overlay:document.getElementById('overlay')});
   const adapter={
     getCatalog:()=>catalog,
     getBaseline:()=>getTrustedCatalogBase(),
@@ -2701,7 +2710,7 @@ document.addEventListener('click', function (event) {
         const hasLocalData=['movies','series','sources'].some(k=>(catalog[k]||[]).length);
         if((changes.total||!changes.known&&hasLocalData)&&!confirm('Cargar desde GitHub sustituirá el catálogo local. ¿Quieres continuar?'))return;
       }
-      const handlers={trends:()=>window.syncTrending(),export:()=>window.exportJson(),import:()=>window.importJson(event),load:()=>window.loadFromGitHub(),config:()=>window.openConfig(),auth:()=>window.openSupabaseAuth(),publish:()=>window.publish(),copyRaw:()=>window.copySidebarRawUrl(),copyIptv:()=>window.copyIptvUrl()};
+      const handlers={xuper:()=>xuperEditor.browse(),trends:()=>window.syncTrending(),export:()=>window.exportJson(),import:()=>window.importJson(event),load:()=>window.loadFromGitHub(),config:()=>window.openConfig(),auth:()=>window.openSupabaseAuth(),publish:()=>window.publish(),copyRaw:()=>window.copySidebarRawUrl(),copyIptv:()=>window.copyIptvUrl()};
       if(handlers[name])return await handlers[name]();
     }
   };

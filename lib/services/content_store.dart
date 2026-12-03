@@ -1,3 +1,5 @@
+import 'xuper_metadata_overrides.dart';
+import 'catalog/catalog_repository.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io' show File, Platform;
@@ -75,6 +77,7 @@ class ContentStore extends ChangeNotifier {
 
   List<Channel> all = [];
   List<Channel> xuperCatalog = [];
+  Map<String, dynamic> xuperMetadataOverrides = const {};
   List<XtreamSeries> series = [];
   List<XtreamSeries> animeApiSeries = [];
   final Map<String, XtreamSeries> _extraAnimeApiSeries = {};
@@ -129,6 +132,7 @@ class ContentStore extends ChangeNotifier {
     _readiness = const CatalogReadiness(CatalogLoadPhase.restoringSession);
     all = [];
     xuperCatalog = [];
+    xuperMetadataOverrides = const {};
     series = [];
     animeApiSeries = [];
     _extraAnimeApiSeries.clear();
@@ -1295,6 +1299,19 @@ class ContentStore extends ChangeNotifier {
           ? _parseSourcesInIsolate
           : _parseBundledSourcesInIsolate;
       final parsed = parse(parserInput, xuperRaw: xuperRaw);
+      xuperMetadataOverrides = XuperMetadataOverrides.read(
+        XuperMetadataOverrides.read(jsonDecode(parserInput))['xuperOverrides'],
+      );
+      if (xuperMetadataOverrides.isNotEmpty && CatalogRepository.hasInstance) {
+        await CatalogRepository.instance.populateFromPayload(
+          CatalogPayload(
+            xuperChannels: parsed.xuperChannels
+                .where((item) => xuperMetadataOverrides.containsKey(item.tvgId))
+                .toList(),
+          ),
+        );
+      }
+
       if (xuperRaw != null) {
         debugPrint(
           '[CatalogFetch] Catálogo cargado: '
