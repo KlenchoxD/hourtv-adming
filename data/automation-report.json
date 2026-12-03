@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-02T19:26:14.618Z",
-  "durationMs": 2898,
+  "generatedAt": "2026-12-03T20:14:14.911Z",
+  "durationMs": 21158,
   "dryRun": false,
   "moviesFound": 32,
-  "moviesDiscarded": 26,
+  "moviesDiscarded": 27,
   "moviesAdded": 0,
   "moviesEnriched": 0,
-  "duplicates": 6,
+  "duplicates": 5,
   "tmdbErrors": 0,
   "providerErrors": 0,
   "invalidSources": 0,
@@ -23,13 +23,18 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1255833,
+      "title": "Whalefall",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1263337,
       "title": "En el corazón de la bestia",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1255833,
-      "title": "La caída de la ballena",
+      "tmdbId": 1400940,
+      "title": "Clayface",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -38,8 +43,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1400940,
-      "title": "Clayface",
+      "tmdbId": 1058424,
+      "title": "Hope",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1538497,
+      "title": "Hechizo: Bienvenidos a Hexe",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -53,16 +63,6 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1538497,
-      "title": "Hechizo: Bienvenidos a Hexe",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1058424,
-      "title": "Hope",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 656908,
       "title": "Ramayana: El Nacimiento de una Leyenda",
       "reason": "Sin fuente autorizada configurada"
@@ -70,11 +70,6 @@
     {
       "tmdbId": 1400336,
       "title": "Ahora los suegros son ellos",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1244523,
-      "title": "Boiuna: La leyenda del Amazonas",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -88,14 +83,19 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1616687,
-      "title": "No nos rendimos",
+      "tmdbId": 1244523,
+      "title": "Boiuna: La leyenda del Amazonas",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1281331,
-      "title": "El precio de la red",
+      "tmdbId": 671,
+      "title": "Harry Potter y la piedra filosofal",
       "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1078446,
+      "title": "Noche de paz 2",
+      "reason": "Votos 11 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1288445,
@@ -103,8 +103,8 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 671,
-      "title": "Harry Potter y la piedra filosofal",
+      "tmdbId": 1422041,
+      "title": "La bola negra",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -118,13 +118,13 @@
       "reason": "Votos 10 por debajo del mínimo (50)"
     },
     {
-      "tmdbId": 1765072,
-      "title": "Puedes verlo todo",
+      "tmdbId": 1137888,
+      "title": "En busca del saco mágico",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1458300,
-      "title": "Mosquito Bowl: Un partido en plena guerra",
+      "tmdbId": 1765072,
+      "title": "Puedes verlo todo",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -133,13 +133,18 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1584720,
+      "title": "Recep İvedik 8: Veresiye",
+      "reason": "Rating 0 por debajo del mínimo (5.5)"
+    },
+    {
       "tmdbId": 1480665,
       "title": "Quasimodo, el alma de París",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 801688,
-      "title": "Kalki 2898-AD",
+      "tmdbId": 1458300,
+      "title": "Mosquito Bowl: Un partido en plena guerra",
       "reason": "Sin fuente autorizada configurada"
     }
   ]
