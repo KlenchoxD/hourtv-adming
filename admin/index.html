@@ -1288,6 +1288,7 @@
 <script src="replacement-publish-recovery.js"></script>
 <script src="catalog-sync.js"></script>
 <script src="episode-artwork.js"></script>
+<script src="xuper-editor.js"></script>
 <script>
 // ---------- Estado ----------
 const TABS = [
@@ -1920,6 +1921,8 @@ function epHtml(e){
       <span class="ep-empty" ${poster?'hidden':''}>Sin miniatura</span>
       <label>Miniatura del episodio<input class="ep-poster" value="${esc(poster)}" placeholder="https://… (vacío: respaldo numerado)" oninput="EpisodeArtwork.preview(this.closest('.ep'))"></label>
     </div>
+    <label class="row">Sinopsis<textarea class="ep-plot">${esc(e.plot||e.description)}</textarea></label>
+    <label class="row">Duración<input class="ep-duration" value="${esc(e.duration)}" placeholder="22 min"></label>
     <div class="episode-servers">${languageGroups(e.servers)}</div>
     <button type="button" class="btn-ghost btn-sm" onclick="addLanguageGroup(this.previousElementSibling)">+ Añadir idioma</button>
   </div>`;
@@ -2002,6 +2005,8 @@ function saveItem(idx){
           number:parseInt(episode.querySelector('.nm').value)||1,
           title:episode.querySelector('.t').value.trim()||undefined,
           poster:episode.querySelector('.ep-poster').value,
+          plot:episode.querySelector('.ep-plot').value.trim(),
+          duration:episode.querySelector('.ep-duration').value.trim(),
           servers
         });
       }).filter(episode=>episode.servers.length)
@@ -2067,6 +2072,7 @@ function normalize(c){
   c=c||{};
   const normalized={
     version:2,
+    xuperOverrides:c.xuperOverrides && typeof c.xuperOverrides==='object' && !Array.isArray(c.xuperOverrides) ? c.xuperOverrides : {},
     movies:Array.isArray(c.movies)?c.movies:[],
     series:Array.isArray(c.series)?c.series:[],
     sources:Array.isArray(c.sources)?c.sources:[],
@@ -2711,12 +2717,16 @@ document.addEventListener('click', function (event) {
 <script src="workspace-ui.js?v=20261007-anime"></script>
 <script>
 (function(){
+  let xuperItems=[];
+  const xuperEditor=HourTVXuper.create({getCatalog:()=>catalog,save:()=>save(),render:()=>render(),toast,
+    modal:document.getElementById('modal'),overlay:document.getElementById('overlay')});
   const adapter={
     getCatalog:()=>catalog,
+    getXuperItems:()=>xuperItems,
     getBaseline:()=>getTrustedCatalogBase(),
     getConfig:()=>cfg,
-    getCounts:()=>({...HourTVWorkspaceModel.getCatalogCounts(catalog),pending:pendingItems().length,down:window._downServersCount||0,backup:window._backupProvidersCount||0,notifications:window._unreadNotificationsCount||0}),
-    openItem:row=>{activeTab=row.collection;openEditor(row.index)},
+    getCounts:()=>({...HourTVWorkspaceModel.getCatalogCounts(catalog,xuperItems),pending:pendingItems().length,down:window._downServersCount||0,backup:window._backupProvidersCount||0,notifications:window._unreadNotificationsCount||0}),
+    openItem:row=>{if(row.source==='xuper')return xuperEditor.edit(row.sourceItem);activeTab=row.collection;openEditor(row.index)},
     addItem:type=>{
       activeTab=type==='anime'?'series':type;openEditor();
       if(type==='anime'){
@@ -2738,6 +2748,17 @@ document.addEventListener('click', function (event) {
   };
   const workspace=HourTVWorkspaceUI.createWorkspace({root:document,model:HourTVWorkspaceModel,adapter});
   window.hourtvWorkspace=workspace;
+  const sourceStatus=document.createElement('p');
+  sourceStatus.id='workspace-catalog-status';sourceStatus.setAttribute('role','status');sourceStatus.className='hint';
+  document.getElementById('workspace-connection').after(sourceStatus);
+  async function loadSourceCatalog(){
+    sourceStatus.textContent='Cargando el catálogo completo…';
+    try{xuperItems=await xuperEditor.loadItems();sourceStatus.textContent='';sourceStatus.hidden=true;workspace.render();}
+    catch(error){sourceStatus.hidden=false;sourceStatus.textContent='No se pudo cargar el catálogo completo. '+error.message+' ';
+      const retry=document.createElement('button');retry.type='button';retry.className='btn-ghost btn-sm';retry.textContent='Reintentar';retry.onclick=loadSourceCatalog;sourceStatus.append(retry);}
+  }
+  loadSourceCatalog();
+
   window.render=()=>workspace.render();
   window.renderTabs=()=>workspace.refreshConnection();
   window.setTab=id=>{if(['movies','series','anime'].includes(id))return workspace.setSection('catalog',id);else return workspace.setSection(id==='sources'?'live':id==='pending'?'pending':'servers',id)};

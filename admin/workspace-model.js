@@ -43,21 +43,34 @@
     const genres=String(item&&item.genre||'').split(/[,;|/]/);
     return [...categories,...genres].some(value=>typeof value==='string'&&value.trim().toLocaleLowerCase()==='anime');
   }
-  function getCatalogCounts(catalog){
+  function getCatalogCounts(catalog,xuperItems=[]){
     const counts={movies:0,series:0,anime:0};
-    for(const row of entries(catalog)){
+    for(const row of buildRows(catalog,null,xuperItems)){
       if(row.collection!=='sources')counts[isAnime(row.item)?'anime':row.collection]++;
     }
     return counts;
   }
-  function buildRows(catalog,baseline){
+  function buildRows(catalog,baseline,xuperItems=[]){
     const base=baseline?new Map(entries(baseline).map(r=>[r.comparison,r.item])):null;
-    return entries(catalog).map(row=>({
+    const rows=entries(catalog).map(row=>({
       key:row.key,collection:row.collection,index:row.index,item:row.item,
       catalogType:row.collection==='sources'?'sources':isAnime(row.item)?'anime':row.collection,
       missing:row.collection==='sources'?[]:missing(row.item),
       change:!base?'unknown':!base.has(row.comparison)?'added':stable(row.item)===stable(base.get(row.comparison))?'unchanged':'modified'
     }));
+    const existing=new Set(rows.map(row=>String(row.item.id)));
+    const overrides=catalog.xuperOverrides||{};
+    for(const source of xuperItems){
+      if(existing.has(String(source.id)))continue;
+      existing.add(String(source.id));
+      const patch=overrides[source.id];
+      const item={...source,categories:source.category==='anime'?['anime']:[],plot:source.synopsis,genre:(source.genres||[]).join(', '),...patch?.title};
+      const previous=baseline?.xuperOverrides?.[source.id];
+      rows.push({key:'xuper:'+source.id,collection:source.mediaType==='movie'?'movies':'series',index:-1,item,
+        source:'xuper',sourceItem:source,catalogType:isAnime(item)?'anime':source.mediaType==='movie'?'movies':'series',missing:missing(item),
+        change:!baseline?'unknown':stable(patch)===stable(previous)?'unchanged':previous?'modified':patch?'added':'removed'});
+    }
+    return rows;
   }
   function getView(rows,options){
     const o=options||{};const section=o.section||'catalog';const query=String(o.query||'').toLocaleLowerCase().trim();
@@ -85,6 +98,10 @@
     let added=0,modified=0,removed=0;
     for(const row of local){if(!baseMap.has(row.comparison))added++;else if(stable(row.item)!==stable(baseMap.get(row.comparison)))modified++;}
     for(const row of base)if(!localKeys.has(row.comparison))removed++;
+    const lp=catalog.xuperOverrides||{},bp=baseline.xuperOverrides||{};
+    for(const id of new Set([...Object.keys(lp),...Object.keys(bp)])){
+      if(!(id in bp))added++;else if(!(id in lp))removed++;else if(stable(lp[id])!==stable(bp[id]))modified++;
+    }
     return {known:true,added,modified,removed,total:added+modified+removed};
   }
   function resolveSelection(rows,key){return rows.find(row=>row.key===key)||null;}

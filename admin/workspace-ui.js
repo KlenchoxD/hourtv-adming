@@ -70,7 +70,7 @@
     }
     function render(){
       if(state.section==='catalog')state.type=catalogType;
-      navigation();const catalog=adapter.getCatalog();const base=adapter.getBaseline();rows=model.buildRows(catalog,base);
+      navigation();const catalog=adapter.getCatalog();const base=adapter.getBaseline();rows=model.buildRows(catalog,base,adapter.getXuperItems?.()||[]);
       const summary=model.summarizeChanges(catalog,base);el('workspace-change-count').textContent=!summary.known?'Base remota no cargada':summary.total?`${summary.total} cambios sin publicar`:'Sin cambios locales';
       if(state.section==='servers'){el('workspace-result-count').textContent='';return adapter.renderServerSection(serverSection)}
       if(selected){const previous=selected;selected=model.resolveSelection(rows,previous.key);if(!selected&&selectedUnique&&previous.item.id!=null){const matches=rows.filter(r=>r.item.id===previous.item.id);if(matches.length===1)selected=matches[0]}}

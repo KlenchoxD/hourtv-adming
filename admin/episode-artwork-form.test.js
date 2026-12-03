@@ -10,6 +10,7 @@ function fixture(seasonNumber = '1'){
   const servers = [{url: 'https://stream.example/one', language: 'es'}];
   const original = {id: 'ep', number: 1, plot: 'Keep me', duration: '45 min', poster: 'https://old/cover', servers};
   const fields = {'.nm': {value: '1'}, '.t': {value: 'Episode'}, '.ep-poster': {value: original.poster},
+    '.ep-plot': {value: original.plot}, '.ep-duration': {value: original.duration},
     '.episode-servers': {}, '.ep-preview': {removeAttribute(){}}, '.ep-empty': {}};
   const row = {isConnected: true, dataset: {metadata: JSON.stringify(artwork.metadata(original))}, querySelector: key => fields[key]};
   const snum = {value: seasonNumber};
