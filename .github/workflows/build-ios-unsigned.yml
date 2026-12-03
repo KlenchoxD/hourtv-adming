@@ -57,6 +57,8 @@ jobs:
         run: >-
           flutter test
           test/catalog_parser_test.dart
+          test/xuper_catalog_asset_visibility_test.dart
+          test/published_anime_visibility_test.dart
           test/xuper_moviezone_service_test.dart
           test/embed_resolver_test.dart
           test/embed_mp4_wrapper_test.dart
@@ -505,15 +507,15 @@ jobs:
           cp -R "$APP" "$RUNNER_TEMP/HourTV/Payload/"
           ditto -c -k --sequesterRsrc --keepParent \
             "$RUNNER_TEMP/HourTV/Payload" \
-          "artifacts/HourTV-1.1.56-unsigned-arm64-no-preroll.ipa"
-          unzip -tq "artifacts/HourTV-1.1.56-unsigned-arm64-no-preroll.ipa"
-          shasum -a 256 "artifacts/HourTV-1.1.56-unsigned-arm64-no-preroll.ipa"
+          "artifacts/HourTV-1.1.57-unsigned-arm64-no-preroll.ipa"
+          unzip -tq "artifacts/HourTV-1.1.57-unsigned-arm64-no-preroll.ipa"
+          shasum -a 256 "artifacts/HourTV-1.1.57-unsigned-arm64-no-preroll.ipa"
 
       - name: Upload IPA
         uses: actions/upload-artifact@v4
         with:
           name: HourTV-unsigned-iOS-IPA
-          path: artifacts/HourTV-1.1.56-unsigned-arm64-no-preroll.ipa
+          path: artifacts/HourTV-1.1.57-unsigned-arm64-no-preroll.ipa
           if-no-files-found: error
           retention-days: 14
 
@@ -577,13 +579,45 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p artifacts
-          cp build/app/outputs/flutter-apk/app-release.apk artifacts/HourTV-1.1.56-android-universal.apk
-          sha256sum artifacts/HourTV-1.1.56-android-universal.apk
+          cp build/app/outputs/flutter-apk/app-release.apk artifacts/HourTV-1.1.57.apk
+          sha256sum artifacts/HourTV-1.1.57.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: HourTV-android-APK
-          path: artifacts/HourTV-1.1.56-android-universal.apk
+          path: artifacts/HourTV-1.1.57.apk
           if-no-files-found: error
           retention-days: 14
+
+  publish-release:
+    name: Publish Android and iOS downloads
+    needs: [build-ios, build-android]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download Android APK
+        uses: actions/download-artifact@v4
+        with:
+          name: HourTV-android-APK
+          path: artifacts
+
+      - name: Download unsigned iOS IPA
+        uses: actions/download-artifact@v4
+        with:
+          name: HourTV-unsigned-iOS-IPA
+          path: artifacts
+
+      - name: Publish release for in-app updates
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v1.1.57
+        run: >-
+          gh release create "$TAG"
+          artifacts/HourTV-1.1.57.apk
+          artifacts/HourTV-1.1.57-unsigned-arm64-no-preroll.ipa
+          --title "HourTV 1.1.57"
+          --notes "Fixes mobile catalog visibility for the bundled Xuper catalog, including movies, series and anime. Includes an unsigned arm64 IPA with the no-preroll setting."
+          --target "$GITHUB_SHA"
+          --latest

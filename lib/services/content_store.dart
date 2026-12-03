@@ -1157,6 +1157,15 @@ class ContentStore extends ChangeNotifier {
     return null;
   }
 
+  static String _catalogHostLabel(String value) {
+    try {
+      final host = Uri.parse(value).host;
+      return host.isEmpty ? 'unknown host' : host;
+    } catch (_) {
+      return 'unknown host';
+    }
+  }
+
   /// Descarga una nueva versión sin bloquear el primer render.
   Future<String?> _fetchRemoteSourcesFromNetwork() async {
     final configured =
@@ -1198,16 +1207,22 @@ class ContentStore extends ChangeNotifier {
         final body = result.body;
         if (result.status == 200 && body.trim().isNotEmpty) {
           debugPrint(
-            '[CatalogFetch] OK $url status=${result.status} bytes=${result.length}',
+            '[CatalogFetch] OK host=${_catalogHostLabel(url)} '
+            'status=${result.status} bytes=${result.length}',
           );
           await StorageService.saveRemoteSourcesCache(body);
           return body;
         }
         debugPrint(
-          '[CatalogFetch] Respuesta no válida $url status=${result.status} bodyLen=${result.length}',
+          '[CatalogFetch] Respuesta no válida '
+          'host=${_catalogHostLabel(url)} status=${result.status} '
+          'bodyLen=${result.length}',
         );
       } catch (e) {
-        debugPrint('[CatalogFetch] Falló $url: $e');
+        debugPrint(
+          '[CatalogFetch] Falló host=${_catalogHostLabel(url)} '
+          '(${e.runtimeType}).',
+        );
       }
     }
     // Si el usuario configuró una URL propia, no sustituirla por otra fuente.
@@ -1261,8 +1276,12 @@ class ContentStore extends ChangeNotifier {
         xuperRaw = await rootBundle.loadString(
           'assets/data/xuper_catalog.json',
         );
-      } catch (_) {
+      } catch (error) {
         // Older local checkouts can run without the generated Xuper snapshot.
+        debugPrint(
+          '[CatalogFetch] No se pudo leer el catálogo Xuper incluido '
+          '(${error.runtimeType}).',
+        );
       }
       if (raw == null && xuperRaw == null) {
         return const _AssetSources([], [], [], []);
@@ -1276,6 +1295,14 @@ class ContentStore extends ChangeNotifier {
           ? _parseSourcesInIsolate
           : _parseBundledSourcesInIsolate;
       final parsed = parse(parserInput, xuperRaw: xuperRaw);
+      if (xuperRaw != null) {
+        debugPrint(
+          '[CatalogFetch] Catálogo cargado: '
+          'canales=${parsed.channels.length} '
+          'títulosXuper=${parsed.xuperChannels.length} '
+          'series=${parsed.series.length}.',
+        );
+      }
       return _AssetSources(
         parsed.lists,
         parsed.epgUrls,
@@ -1288,7 +1315,11 @@ class ContentStore extends ChangeNotifier {
         xuperChannels: parsed.xuperChannels,
         isAuthoritativeSnapshot: isAuthoritativeSnapshot,
       );
-    } catch (_) {
+    } catch (error) {
+      debugPrint(
+        '[CatalogFetch] Falló la lectura del catálogo local '
+        '(${error.runtimeType}).',
+      );
       return const _AssetSources([], [], [], []);
     }
   }
@@ -1496,7 +1527,9 @@ class ContentStore extends ChangeNotifier {
     return filtered;
   }
 
-  bool get hasRawMovies => all.any((item) => item.type == MediaType.movie);
+  bool get hasRawMovies =>
+      all.any((item) => item.type == MediaType.movie) ||
+      xuperCatalog.any((item) => item.type == MediaType.movie);
 
   void refreshParentalFilter() {
     _recomputeCountries();
@@ -1604,14 +1637,14 @@ class ContentStore extends ChangeNotifier {
   Object? _moviesSource;
   List<Channel> _moviesCache = const [];
 
-  // Se lee en cada build de Inicio y de la ficha; filtrar todo visibleAll
+  // Se lee en cada build de Inicio y de la ficha; filtrar todo el catálogo
   // (miles de canales en vivo) cada vez trababa la UI.
   List<Channel> get movies {
-    final all = visibleAll;
-    if (!identical(all, _moviesSource)) {
-      _moviesSource = all;
+    final catalog = visibleCatalog;
+    if (!identical(catalog, _moviesSource)) {
+      _moviesSource = catalog;
       _moviesCache = List.unmodifiable(
-        all.where((c) => c.type == MediaType.movie),
+        catalog.where((c) => c.type == MediaType.movie),
       );
     }
     return _moviesCache;
@@ -1758,7 +1791,7 @@ class ContentStore extends ChangeNotifier {
   // `series` (arriba) ya es la lista cruda de XtreamSeries: esta es la
   // proyeccion como Channel VOD, igual a como Mi Biblioteca filtra series.
   List<Channel> get seriesChannels =>
-      visibleAll.where((c) => c.type == MediaType.series).toList();
+      visibleCatalog.where((c) => c.type == MediaType.series).toList();
 
   final Map<String, List<Channel>> _genreCategoryCache = {};
   List<Channel>? _trendingCache;
@@ -1773,9 +1806,10 @@ class ContentStore extends ChangeNotifier {
 
   void _checkAndInvalidateGenreCache() {
     final filterMode = ParentalControlService.filterMode;
-    if (!identical(_genreCategorySource, all) ||
+    final catalog = visibleCatalog;
+    if (!identical(_genreCategorySource, catalog) ||
         !identical(_genreCategorySeriesSource, series) ||
-        _genreCategoryLength != all.length ||
+        _genreCategoryLength != catalog.length ||
         _genreCategorySeriesLength != series.length ||
         _genreCategoryFilterMode != filterMode ||
         _trendingTitlesCount != _trendingTitles.length) {
@@ -1783,9 +1817,9 @@ class ContentStore extends ChangeNotifier {
       _genreAnimeSource = null;
       _genreAnimeLength = -1;
       _trendingCache = null;
-      _genreCategorySource = all;
+      _genreCategorySource = catalog;
       _genreCategorySeriesSource = series;
-      _genreCategoryLength = all.length;
+      _genreCategoryLength = catalog.length;
       _genreCategorySeriesLength = series.length;
       _genreCategoryFilterMode = filterMode;
       _trendingTitlesCount = _trendingTitles.length;
@@ -1804,7 +1838,7 @@ class ContentStore extends ChangeNotifier {
         yield channel;
       }
     }
-    for (final channel in visibleAll) {
+    for (final channel in visibleCatalog) {
       if (channel.type != MediaType.live &&
           seen.add(
             '${channel.type.index}:${channel.displayName.trim().toLowerCase()}',
@@ -1819,7 +1853,7 @@ class ContentStore extends ChangeNotifier {
   Future<void> warmHomeGenreRows() async {
     if (homeGenreRowsReady) return;
     final source = _homeGenreContent();
-    final sourceAll = all;
+    final sourceCatalog = visibleCatalog;
     final sourceSeries = series;
     final filterMode = ParentalControlService.filterMode;
     final anime = <Channel>[];
@@ -1840,7 +1874,7 @@ class ContentStore extends ChangeNotifier {
       }
       if (budget.elapsedMilliseconds >= 6) {
         await SchedulerBinding.instance.endOfFrame;
-        if (!identical(all, sourceAll) ||
+        if (!identical(visibleCatalog, sourceCatalog) ||
             !identical(series, sourceSeries) ||
             filterMode != ParentalControlService.filterMode) {
           return;
@@ -1849,7 +1883,7 @@ class ContentStore extends ChangeNotifier {
       }
     }
     _checkAndInvalidateGenreCache();
-    if (!identical(_genreCategorySource, sourceAll) ||
+    if (!identical(_genreCategorySource, sourceCatalog) ||
         !identical(_genreCategorySeriesSource, sourceSeries) ||
         filterMode != ParentalControlService.filterMode) {
       return;
@@ -1929,7 +1963,7 @@ class ContentStore extends ChangeNotifier {
     if (_trendingCache != null) return _trendingCache!;
 
     if (_trendingTitles.isNotEmpty) {
-      final byTmdb = visibleAll
+      final byTmdb = visibleCatalog
           .where((c) => c.type != MediaType.live)
           .where(
             (c) => _trendingTitles.contains(_normalizedTitle(c.displayName)),
