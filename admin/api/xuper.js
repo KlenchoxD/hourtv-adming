@@ -1,5 +1,5 @@
 // Read-only metadata proxy. Playback URLs and arbitrary upstream URLs are never accepted.
-const SNAPSHOT = 'https://raw.githubusercontent.com/KlenchoxD/hourtv-adming/master/assets/data/xuper_catalog.json';
+const SNAPSHOT = 'https://raw.githubusercontent.com/KlenchoxD/hourtv-adming/master/assets/data/provider_catalog.json';
 let cached, expires = 0;
 async function json(url) {
   const response = await fetch(url, {headers:{Accept:'application/json',Referer:'https://lamovie.org/'},signal:AbortSignal.timeout(15000)});
@@ -19,6 +19,12 @@ async function handler(req,res) {
   try {
     if(req.query.action==='episodes') {
       const id=String(req.query.id||'');
+      const op=/^openplayer:(tv|anime|novel):(\d+)$/.exec(id);
+      if(op){
+        const data=await json(`https://openplayer.sbs/api/${op[1]}/${op[2]}`);
+        if(String(data.id)!==op[2]||!Array.isArray(data.episodes))throw new Error('Respuesta inválida');
+        return res.status(200).json({episodes:data.episodes.map(ep=>({id:`openplayer:episode:${op[1]}:${op[2]}:${ep.season}:${ep.episode}`,season:Number(ep.season),number:Number(ep.episode),title:String(ep.name||''),poster:ep.img||'',plot:ep.overview||'',duration:ep.duration||''}))});
+      }
       if(!/^xuper:(tvshows|animes|novels):\d+$/.test(id))return res.status(400).json({error:'Serie no válida'});
       const load=(season,page=1)=>json(`https://lamovie.org/wp-api/v1/single/episodes/list?_id=${id.split(':')[2]}&season=${season}&page=${page}&postsPerPage=100`);
       const first=await load(1);

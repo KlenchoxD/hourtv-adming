@@ -66,8 +66,8 @@
       const patch=overrides[source.id];
       const item={...source,categories:source.category==='anime'?['anime']:[],plot:source.synopsis,genre:(source.genres||[]).join(', '),...patch?.title};
       const previous=baseline?.xuperOverrides?.[source.id];
-      rows.push({key:'xuper:'+source.id,collection:source.mediaType==='movie'?'movies':'series',index:-1,item,
-        source:'xuper',sourceItem:source,catalogType:isAnime(item)?'anime':source.mediaType==='movie'?'movies':'series',missing:missing(item),
+      rows.push({key:'xuper:'+source.id,collection:source.mediaType==='live'?'sources':source.mediaType==='movie'?'movies':'series',index:-1,item,
+        source:'xuper',sourceItem:source,catalogType:source.mediaType==='live'?'sources':isAnime(item)?'anime':source.mediaType==='movie'?'movies':'series',missing:missing(item),
         change:!baseline?'unknown':stable(patch)===stable(previous)?'unchanged':previous?'modified':patch?'added':'removed'});
     }
     return rows;

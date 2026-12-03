@@ -5,7 +5,7 @@
     result.title={...result.title,...title};
     result.episodes={...result.episodes};
     for(const ep of episodes) {
-      if(!/^xuper:episode:\d+$/.test(ep.id)||!Number.isInteger(ep.number)||ep.number<1||!Number.isInteger(ep.season)||ep.season<1)throw new Error('Número de temporada o episodio no válido');
+      if(!(/^(?:xuper:episode:\d+|openplayer:episode:(?:tv|anime|novel):\d+:\d+:\d+)$/.test(ep.id))||!Number.isInteger(ep.number)||ep.number<1||!Number.isInteger(ep.season)||ep.season<1)throw new Error('Número de temporada o episodio no válido');
       result.episodes[ep.id]={...result.episodes[ep.id],...ep};
     }
     return result;
