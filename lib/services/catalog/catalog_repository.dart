@@ -124,18 +124,28 @@ class CatalogRepository extends ChangeNotifier {
           return _status;
         }
       } catch (error) {
-        debugPrint('Catalog: initial remote sync failed (${error.runtimeType}).');
+        debugPrint(
+          'Catalog: initial remote sync failed (${error.runtimeType}).',
+        );
       }
     } else {
-      debugPrint('Catalog: remote sync unavailable (sync engine not configured).');
+      debugPrint(
+        'Catalog: remote sync unavailable (sync engine not configured).',
+      );
     }
 
     // 3. Fallback de emergencia a JSON/Payload si continúa vacía
     if (fallbackPayloadLoader != null) {
       try {
         final payload = await fallbackPayloadLoader!();
-        if (payload.channels.isNotEmpty || payload.series.isNotEmpty) {
+        if (payload.channels.isNotEmpty ||
+            payload.series.isNotEmpty ||
+            payload.xuperChannels.isNotEmpty) {
           await populateFromPayload(payload);
+          debugPrint(
+            'Catalog: local fallback imported '
+            '${payload.xuperChannels.length} Xuper titles.',
+          );
           _status = CatalogRepositoryStatus.offlineReady;
           notifyListeners();
           return _status;
@@ -240,18 +250,28 @@ class CatalogRepository extends ChangeNotifier {
         raw = await rootBundle.loadString(path);
       } catch (_) {}
     }
-    if (raw == null) return const CatalogPayload();
-    final isTestEnv =
-        !kIsWeb && Platform.environment.containsKey('FLUTTER_TEST');
-    return _parseAssetFallbackPayloadInIsolate(raw);
-  }
-
-  static CatalogPayload _parseAssetFallbackPayloadInIsolate(String raw) {
-    return CatalogParser.parse(jsonDecode(raw), includeVod: false);
+    String? xuperRaw;
+    try {
+      xuperRaw = await rootBundle.loadString('assets/data/xuper_catalog.json');
+    } catch (error) {
+      debugPrint(
+        'Catalog: bundled Xuper asset unavailable (${error.runtimeType}).',
+      );
+    }
+    return CatalogParser.parse(
+      jsonDecode(raw ?? '{}'),
+      includeVod: false,
+      xuperCatalog: xuperRaw == null ? null : jsonDecode(xuperRaw),
+    );
   }
 
   /// Puebla la base de datos Drift a partir de un CatalogPayload completo (películas + series + temporadas + episodios + fuentes).
   Future<void> populateFromPayload(CatalogPayload payload) async {
+    // Xuper titles resolve streams/episodes on demand; retain their stable IDs
+    // and xuper:// sources when importing into the paginated Drift catalog.
+    if (payload.xuperChannels.isNotEmpty) {
+      await _populateFromFallback(payload.xuperChannels);
+    }
     await dao.transaction(() async {
       final now = DateTime.now();
 
