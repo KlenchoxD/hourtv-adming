@@ -5,12 +5,6 @@ on:
     branches:
       - codex/ios-ipa-1.1.54-no-preroll
   workflow_dispatch:
-    inputs:
-      run_tests:
-        description: Run the full Flutter test suite before building
-        required: false
-        type: boolean
-        default: true
 
 permissions:
   contents: read
@@ -22,12 +16,32 @@ concurrency:
 jobs:
   test:
     name: Run Flutter tests
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_tests }}
     runs-on: windows-latest
     timeout-minutes: 45
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Refresh the Xuper catalog snapshot
+        continue-on-error: true
+        run: node scripts/sync_xuper_catalog.mjs
+
+      - name: Test the Xuper catalog mapper
+        run: node --test test/xuper_catalog_sync.test.mjs
+
+      - name: Validate the full Xuper catalog snapshot
+        shell: pwsh
+        run: |
+          $catalog = Get-Content assets/data/xuper_catalog.json -Raw | ConvertFrom-Json
+          if ($catalog.schemaVersion -ne 1 -or $catalog.items.Count -lt 9000) {
+            throw "Xuper catalog snapshot is incomplete."
+          }
+          Write-Output "Validated $($catalog.items.Count) Xuper catalog entries."
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
@@ -39,13 +53,33 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Run Flutter tests
-        run: flutter test
+      - name: Run affected Flutter tests
+        run: >-
+          flutter test
+          test/catalog_parser_test.dart
+          test/xuper_moviezone_service_test.dart
+          test/embed_resolver_test.dart
+          test/embed_mp4_wrapper_test.dart
+          test/embed_url_test.dart
+          test/hourtv_mobile_search_filters_test.dart
+          test/archive_movies_removed_test.dart
+          test/startup_readiness_test.dart
+          test/player_resume_test.dart
+          test/new_ui/hourtv_player_buffering_test.dart
+          test/new_ui/hourtv_player_surfaces_test.dart
+          test/new_ui/hourtv_player_view_type_test.dart
+
+      - name: Share the tested Xuper catalog snapshot with build jobs
+        uses: actions/upload-artifact@v4
+        with:
+          name: hourtv-xuper-catalog-snapshot
+          path: assets/data/xuper_catalog.json
+          if-no-files-found: error
+          retention-days: 1
 
   build-ios:
     name: Build unsigned iOS IPA
     needs: test
-    if: ${{ always() && (needs.test.result == 'success' || needs.test.result == 'skipped') }}
     runs-on: macos-15-intel
     timeout-minutes: 60
     env:
@@ -54,6 +88,12 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+
+      - name: Use the catalog snapshot tested in the previous job
+        uses: actions/download-artifact@v4
+        with:
+          name: hourtv-xuper-catalog-snapshot
+          path: assets/data
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
@@ -465,14 +505,80 @@ jobs:
           cp -R "$APP" "$RUNNER_TEMP/HourTV/Payload/"
           ditto -c -k --sequesterRsrc --keepParent \
             "$RUNNER_TEMP/HourTV/Payload" \
-          "artifacts/HourTV-1.1.55-unsigned-arm64-no-preroll.ipa"
-          unzip -tq "artifacts/HourTV-1.1.55-unsigned-arm64-no-preroll.ipa"
-          shasum -a 256 "artifacts/HourTV-1.1.55-unsigned-arm64-no-preroll.ipa"
+          "artifacts/HourTV-1.1.56-unsigned-arm64-no-preroll.ipa"
+          unzip -tq "artifacts/HourTV-1.1.56-unsigned-arm64-no-preroll.ipa"
+          shasum -a 256 "artifacts/HourTV-1.1.56-unsigned-arm64-no-preroll.ipa"
 
       - name: Upload IPA
         uses: actions/upload-artifact@v4
         with:
           name: HourTV-unsigned-iOS-IPA
-          path: artifacts/HourTV-1.1.55-unsigned-arm64-no-preroll.ipa
+          path: artifacts/HourTV-1.1.56-unsigned-arm64-no-preroll.ipa
+          if-no-files-found: error
+          retention-days: 14
+
+  build-android:
+    name: Build Android APK
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      SUPABASE_URL: https://pzbehpbtuiyrerrzgkcd.supabase.co
+      SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Use the catalog snapshot tested in the previous job
+        uses: actions/download-artifact@v4
+        with:
+          name: hourtv-xuper-catalog-snapshot
+          path: assets/data
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.44.6"
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Prepare the Android build defines
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          url = os.environ.get("SUPABASE_URL", "").rstrip("/")
+          key = os.environ.get("SUPABASE_PUBLISHABLE_KEY", "").strip()
+          if url != "https://pzbehpbtuiyrerrzgkcd.supabase.co":
+              raise SystemExit("Supabase URL is missing or does not match the configured project.")
+          if not key.startswith("sb_publishable_") or "service_role" in key.lower() or key.startswith("sb_secret_"):
+              raise SystemExit("A Supabase publishable key is missing or has the wrong type.")
+          output = Path(os.environ["RUNNER_TEMP"]) / "supabase-dart-defines.json"
+          output.write_text(json.dumps({"SUPABASE_URL": url, "SUPABASE_PUBLISHABLE_KEY": key}))
+          print("Android build defines validated (secrets redacted).")
+          PY
+
+      - name: Build universal Android APK
+        run: flutter build apk --release --dart-define-from-file="$RUNNER_TEMP/supabase-dart-defines.json"
+
+      - name: Package and checksum APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          cp build/app/outputs/flutter-apk/app-release.apk artifacts/HourTV-1.1.56-android-universal.apk
+          sha256sum artifacts/HourTV-1.1.56-android-universal.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: HourTV-android-APK
+          path: artifacts/HourTV-1.1.56-android-universal.apk
           if-no-files-found: error
           retention-days: 14

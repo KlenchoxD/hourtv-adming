@@ -75,6 +75,7 @@ class EmbedResolver {
     String embedUrl, {
     http.Client? client,
     ExtractionRequest? request,
+    Map<String, String> requestHeaders = const {},
     WebfluxStreamResolver? webfluxResolver,
   }) async {
     embedUrl = _normalizeVoePlaybackUrl(embedUrl);
@@ -200,6 +201,7 @@ class EmbedResolver {
             uri.toString(),
             client: client,
             request: request,
+            requestHeaders: requestHeaders,
           );
           final hasDestination =
               result.stream != null || result.safeWebUrl != null;
@@ -281,6 +283,7 @@ class EmbedResolver {
     String embedUrl, {
     http.Client? client,
     ExtractionRequest? request,
+    Map<String, String> requestHeaders = const {},
   }) async {
     final origin = _origin(embedUrl);
     try {
@@ -290,6 +293,7 @@ class EmbedResolver {
           'User-Agent': _ua,
           'Referer': origin,
           'Accept': 'text/html,application/xhtml+xml,*/*',
+          ...requestHeaders,
         },
       ).timeout(const Duration(seconds: 15));
       if (res.statusCode != 200 || res.body.isEmpty) {

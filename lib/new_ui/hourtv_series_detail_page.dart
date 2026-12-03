@@ -18,6 +18,7 @@ import '../services/recommendations/related_content_engine.dart';
 import '../services/share_service.dart';
 import '../services/tmdb_service.dart';
 import '../services/xtream_service.dart';
+import '../services/xuper_moviezone_service.dart';
 import '../services/series_channel_projection.dart';
 export '../services/series_channel_projection.dart' show hourTvSeriesChannel;
 import 'hourtv_detail_parts.dart';
@@ -326,7 +327,7 @@ class _HourTvSeriesDetailPageState extends State<HourTvSeriesDetailPage> {
     final seriesKey = currentSeries.seriesId;
     final isAnimeApi = Anime1vService.isAnime1vSeries(currentSeries);
     final catalogRevision =
-        store.visibleAll.length + (isAnimeApi ? store.anime.length : 0);
+        store.visibleCatalog.length + (isAnimeApi ? store.anime.length : 0);
     final newKey = '$seriesKey|$isKids|$catalogRevision';
     if (newKey == _relatedCacheKey) return;
     _relatedCacheKey = newKey;
@@ -335,11 +336,11 @@ class _HourTvSeriesDetailPageState extends State<HourTvSeriesDetailPage> {
     final candidates = isAnimeApi
         ? [
             ...store.anime,
-            ...store.visibleAll.where(
+            ...store.visibleCatalog.where(
               (c) => c.type == MediaType.series || c.forcedType == 'series',
             ),
           ]
-        : store.visibleAll
+        : store.visibleCatalog
               .where(
                 (c) => c.type == MediaType.series || c.forcedType == 'series',
               )
@@ -356,6 +357,9 @@ class _HourTvSeriesDetailPageState extends State<HourTvSeriesDetailPage> {
   Future<void> _load() async {
     try {
       final isAnimeApi = Anime1vService.isAnime1vSeries(widget.series);
+      final isXuperSeries =
+          XuperMovieZoneService.seriesIdFromContentId(widget.series.seriesId) !=
+          null;
       final resolvedSeries = hourTvResolveSeries(
         hourTvSeriesChannel(widget.series),
         isAnimeApi ? store.visibleAllAnimeApiSeries : store.visibleSeries,
@@ -366,9 +370,38 @@ class _HourTvSeriesDetailPageState extends State<HourTvSeriesDetailPage> {
       final existingEpisodes = published?.isNotEmpty == true
           ? published
           : widget.series.episodes;
-      XtreamSeries? loadedDetails = isAnimeApi ? resolvedSeries : null;
+      XtreamSeries? loadedDetails = isAnimeApi || isXuperSeries
+          ? (resolvedSeries ?? widget.series)
+          : null;
       List<Channel> result;
-      if (isAnimeApi) {
+      if (isXuperSeries) {
+        final catalog = await XuperMovieZoneService.fetchEpisodes(
+          widget.series.seriesId,
+        );
+        result = catalog.episodes;
+        final base = loadedDetails!;
+        loadedDetails = XtreamSeries(
+          seriesId: base.seriesId,
+          name: base.name,
+          cover: base.cover,
+          plot: base.plot,
+          host: '',
+          username: '',
+          password: '',
+          episodes: result,
+          year: base.year,
+          rating: base.rating,
+          duration: base.duration,
+          genre: base.genre,
+          cast: base.cast,
+          director: base.director,
+          writer: base.writer,
+          releaseDate: base.releaseDate,
+          backdrop: base.backdrop,
+          categories: base.categories,
+          isFeatured: base.isFeatured,
+        );
+      } else if (isAnimeApi) {
         final needsDetails =
             existingEpisodes == null ||
             existingEpisodes.isEmpty ||
@@ -398,8 +431,8 @@ class _HourTvSeriesDetailPageState extends State<HourTvSeriesDetailPage> {
                   : const <Channel>[]);
       }
       var finalEpisodes = List<Channel>.from(result);
-      if (!isAnimeApi && finalEpisodes.isEmpty) {
-        final matching = store.visibleAll
+      if (!isAnimeApi && !isXuperSeries && finalEpisodes.isEmpty) {
+        final matching = store.visibleCatalog
             .where(
               (item) =>
                   item.type == MediaType.series &&

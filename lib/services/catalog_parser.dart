@@ -8,18 +8,24 @@ class CatalogPayload {
   final List<M3UList> lists;
   final List<String> epgUrls;
   final List<Channel> channels;
+  final List<Channel> xuperChannels;
   final List<XtreamSeries> series;
 
   const CatalogPayload({
     this.lists = const [],
     this.epgUrls = const [],
     this.channels = const [],
+    this.xuperChannels = const [],
     this.series = const [],
   });
 }
 
 class CatalogParser {
-  static CatalogPayload parse(dynamic data, {bool includeVod = true}) {
+  static CatalogPayload parse(
+    dynamic data, {
+    bool includeVod = true,
+    dynamic xuperCatalog,
+  }) {
     final root = data is Map ? Map<dynamic, dynamic>.from(data) : null;
     final sourceItems = data is List
         ? data
@@ -30,7 +36,11 @@ class CatalogParser {
     _parseSources(sourceItems, lists, epgUrls, includeVod: includeVod);
 
     if (root == null) {
-      return CatalogPayload(lists: lists, epgUrls: epgUrls);
+      return CatalogPayload(
+        lists: lists,
+        epgUrls: epgUrls,
+        xuperChannels: _parseXuperCatalog(xuperCatalog),
+      );
     }
 
     return CatalogPayload(
@@ -40,8 +50,76 @@ class CatalogParser {
         if (includeVod) ..._parseMovies(root['movies']),
         ..._parseLiveChannels(root['liveChannels']),
       ],
+      xuperChannels: _parseXuperCatalog(xuperCatalog),
       series: includeVod ? _parseSeries(root['series']) : const [],
     );
+  }
+
+  /// Convierte las fichas públicas de MovieZone en títulos navegables. Las
+  /// URLs de reproducción se resuelven bajo demanda desde su endpoint player.
+  static List<Channel> _parseXuperCatalog(dynamic raw) {
+    final catalog = _map(raw);
+    final items = catalog?['items'];
+    if (items is! List) return const [];
+
+    final channels = <Channel>[];
+    final seenIds = <String>{};
+    for (final entry in items) {
+      final item = _map(entry);
+      if (item == null) continue;
+
+      final mediaType = (_text(item['mediaType']) ?? '').toLowerCase();
+      final category = (_text(item['category']) ?? '').toLowerCase();
+      final isMovie = mediaType == 'movie';
+      final isSeries = mediaType == 'series';
+      if (!isMovie && !isSeries) continue;
+
+      final id = _text(item['id']);
+      final title = _text(item['title'] ?? item['name']);
+      if (id == null || title == null || !seenIds.add(id)) continue;
+
+      final categoryLabel = switch (category) {
+        'anime' => 'Anime',
+        'novela' => 'Novelas',
+        'serie' => 'Series',
+        'pelicula' => 'Películas',
+        _ => isMovie ? 'Películas' : 'Series',
+      };
+      final genres = _genreNames(item['genres']);
+      final displayCategories = <String>{
+        if (category == 'anime' &&
+            !genres.any((genre) => genre.toLowerCase() == 'anime'))
+          'Anime',
+        if (category == 'novela' &&
+            !genres.any((genre) => genre.toLowerCase() == 'novela'))
+          'Novela',
+        ...genres,
+      }.toList(growable: false);
+
+      channels.add(
+        Channel(
+          name: title,
+          url: 'xuper://title/${Uri.encodeComponent(id)}',
+          logo: _text(item['poster']),
+          group: categoryLabel,
+          tvgId: id,
+          category: category.isEmpty ? categoryLabel.toLowerCase() : category,
+          genre: displayCategories.isEmpty
+              ? null
+              : displayCategories.join(', '),
+          forcedType: isMovie ? 'movie' : 'series',
+          plot: _text(item['synopsis'] ?? item['overview'] ?? item['plot']),
+          year: _text(item['year']),
+          rating: _text(item['rating']),
+          duration: _text(item['duration']),
+          releaseDate: _text(item['releaseDate'] ?? item['release_date']),
+          backdrop: _text(item['backdrop']) ?? _text(item['poster']),
+          categories: displayCategories,
+          servers: const [],
+        ),
+      );
+    }
+    return channels;
   }
 
   static void _parseSources(
@@ -349,6 +427,24 @@ class CatalogParser {
   static List<String> _strings(dynamic value) {
     if (value is! List) return const [];
     return value.map(_text).whereType<String>().toSet().toList(growable: false);
+  }
+
+  static List<String> _genreNames(dynamic value) {
+    if (value is! List) return const [];
+    final genres = <String>[];
+    for (final entry in value) {
+      final genre = _map(entry);
+      final name = _text(
+        genre == null
+            ? entry
+            : (genre['name'] ?? genre['label'] ?? genre['slug']),
+      );
+      if (name == null || int.tryParse(name) != null || genres.contains(name)) {
+        continue;
+      }
+      genres.add(name);
+    }
+    return genres;
   }
 
   static bool _truthy(dynamic value) =>

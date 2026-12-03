@@ -56,7 +56,7 @@ class _IndexedChannel {
     ContentTypeFilter.all => true,
     ContentTypeFilter.movies => isMovie,
     // Anime has its own section even though its playback type is series.
-    ContentTypeFilter.series => isSeries && !isAnime,
+    ContentTypeFilter.series => isSeries,
     ContentTypeFilter.anime => isAnime,
     ContentTypeFilter.novels => isNovel,
   };

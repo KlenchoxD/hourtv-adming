@@ -191,7 +191,7 @@ class _HourTvDetailPageState extends State<HourTvDetailPage> {
       // por lo que PlayerScreen caía silenciosamente en el índice 0 (Viuda
       // Negra). El ID estable identifica la película aunque su URL haya sido
       // hidratada o coincida con la de otro título.
-      final allChannels = List<Channel>.of(store.visibleAll);
+      final allChannels = List<Channel>.of(store.visibleCatalog);
       final titleId = channel.stableTitleId;
       var index = allChannels.indexOf(channel);
       if (index < 0 && titleId != null && titleId.isNotEmpty) {
@@ -270,6 +270,16 @@ class _HourTvDetailPageState extends State<HourTvDetailPage> {
         const SnackBar(
           content: Text(
             'Conecta una fuente IPTV para transmitir contenido real.',
+          ),
+        ),
+      );
+      return;
+    }
+    if (channel.url.startsWith('xuper://')) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Esta fuente se reproduce en el dispositivo, no por Cast.',
           ),
         ),
       );

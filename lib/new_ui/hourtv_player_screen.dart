@@ -7,6 +7,7 @@ import 'package:chewie/chewie.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import '../models/channel.dart';
 import '../services/anime1v_service.dart';
+import '../services/xuper_moviezone_service.dart';
 import '../services/storage_service.dart';
 import '../services/ad_service.dart';
 import '../services/archive_service.dart';
@@ -217,8 +218,9 @@ class _PlayerScreenState extends State<PlayerScreen>
         _err = null;
       });
     }
-    final hydrated = await (widget.hydrateAnimeEpisode?.call(ch) ??
-        Anime1vService.instance.hydrateEpisodeChannel(ch));
+    final hydrated =
+        await (widget.hydrateAnimeEpisode?.call(ch) ??
+            Anime1vService.instance.hydrateEpisodeChannel(ch));
     if (hydrated.servers.isNotEmpty &&
         _idx < widget.allChannels.length &&
         widget.allChannels[_idx].url == hydrated.url) {
@@ -226,6 +228,7 @@ class _PlayerScreenState extends State<PlayerScreen>
     }
     return hydrated;
   }
+
   bool get _isLive => _currentChannel.type == MediaType.live;
   bool get _isSeriesEpisode => _currentChannel.type == MediaType.series;
   bool get _hasNextEpisode =>
@@ -667,7 +670,7 @@ class _PlayerScreenState extends State<PlayerScreen>
     // Cambio de calidad: URL ya resuelta, sin volver a extraer el embed.
     ({String url, Map<String, String> headers})? direct,
   }) async {
-    final requestedUrl = streamUrl ?? ch.url;
+    var requestedUrl = streamUrl ?? ch.url;
     _startupProgressWatchdog.cancel();
     _recoveryTimer?.cancel();
     _recoveryTimer = null;
@@ -678,14 +681,50 @@ class _PlayerScreenState extends State<PlayerScreen>
     _handoffReady.value = false;
     _handoffStartPosition = Duration.zero;
     bool current() => mounted && generation == _playbackGeneration;
+    ResolvedStream? xuperResolved;
     if (!isFallbackAttempt) {
       ch = await _ensureAnime1vEpisodeHydrated(ch);
       if (!current()) return;
+      if (direct == null && XuperMovieZoneService.isInternalUrl(ch.url)) {
+        try {
+          xuperResolved = await XuperMovieZoneService.resolveInternalUrl(
+            ch.url,
+            request: extractionRequest,
+          );
+        } catch (error) {
+          if (!current()) return;
+          setState(() {
+            _loading = false;
+            _err = error is XuperPlaybackException
+                ? error.message
+                : 'No se pudo resolver la reproducción de Xuper.';
+          });
+          return;
+        }
+        if (!current()) {
+          await xuperResolved.release?.call();
+          return;
+        }
+        final resolved = xuperResolved;
+        requestedUrl = resolved.url;
+        streamUrl = resolved.url;
+        ch = ch.copyWith(
+          url: resolved.url,
+          userAgent: resolved.headers['User-Agent'],
+          subtitleTracks: resolved.subtitleTracks,
+          servers: [
+            ChannelServer(
+              name: 'MovieZone',
+              url: resolved.url,
+              subtitleTracks: resolved.subtitleTracks,
+            ),
+          ],
+        );
+      }
       if (Anime1vService.isAnime1vEpisodeUrl(ch.url) && ch.servers.isEmpty) {
         setState(() {
           _loading = false;
-          _err =
-              'No se encontraron servidores disponibles para este episodio.';
+          _err = 'No se encontraron servidores disponibles para este episodio.';
         });
         return;
       }
@@ -765,6 +804,9 @@ class _PlayerScreenState extends State<PlayerScreen>
       }
     }
     if (!current()) return;
+    if (xuperResolved != null) {
+      _releaseResolvedStream = xuperResolved.release;
+    }
     // D.E: avanzar epoch para invalidar descargas en vuelo del vídeo anterior
     _subtitleController.advanceEpoch();
     final subtitleGeneration = ++_subtitleDiscoveryGeneration;
@@ -777,10 +819,12 @@ class _PlayerScreenState extends State<PlayerScreen>
     }
     try {
       var playUrl = direct?.url ?? targetUrl;
-      VideoFormat? resolvedFormatHint;
-      var resolvedSubtitleTracks = const <HourTvSubtitleTrack>[];
+      VideoFormat? resolvedFormatHint = xuperResolved?.formatHint;
+      var resolvedSubtitleTracks =
+          xuperResolved?.subtitleTracks ?? const <HourTvSubtitleTrack>[];
       Map<String, String> playHeaders =
           direct?.headers ??
+          xuperResolved?.headers ??
           (ch.userAgent?.isNotEmpty == true
               ? {'User-Agent': ch.userAgent!}
               : const {});
@@ -842,9 +886,7 @@ class _PlayerScreenState extends State<PlayerScreen>
             if (resolution.retryableFailure) {
               _schedulePlaybackRecovery(ch);
             } else {
-              debugPrint(
-                '[PLAYER] source_unavailable reason=embed_unresolved',
-              );
+              debugPrint('[PLAYER] source_unavailable reason=embed_unresolved');
               _recoveringFromPlaybackError = false;
               setState(() {
                 _loading = false;
@@ -3575,8 +3617,7 @@ class _PlayerScreenState extends State<PlayerScreen>
       ),
       const SizedBox(height: 24),
       ElevatedButton.icon(
-        onPressed: () =>
-            _init(_currentChannel, streamUrl: _activeServerUrl),
+        onPressed: () => _init(_currentChannel, streamUrl: _activeServerUrl),
         icon: const Icon(Icons.refresh),
         label: const Text('Reintentar'),
       ),

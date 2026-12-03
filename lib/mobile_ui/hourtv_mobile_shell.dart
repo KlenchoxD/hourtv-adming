@@ -163,7 +163,7 @@ class _HourTvMobileShellState extends State<HourTvMobileShell>
   Object? _indexBuildTicket;
 
   List<Channel> get _allContent {
-    final currentVisibleAll = store.visibleAll;
+    final currentVisibleAll = store.visibleCatalog;
     final currentFavCount = store.favorites.length;
     final currentVisibleSeries = store.visibleSeries;
 

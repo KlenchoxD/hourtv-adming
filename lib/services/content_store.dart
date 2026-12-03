@@ -69,11 +69,12 @@ class ContentStore extends ChangeNotifier {
   ContentStore._();
   static final ContentStore instance = ContentStore._();
 
-  /// Sube este número cuando cambien las listas por defecto para refrescarlas
-  /// sin borrar las fuentes que el usuario haya agregado.
-  static const int defaultsVersion = 9;
+  /// La versión 10 elimina las fuentes personales M3U/Xtream heredadas y
+  /// conserva las listas base administradas por HourTV.
+  static const int defaultsVersion = 10;
 
   List<Channel> all = [];
+  List<Channel> xuperCatalog = [];
   List<XtreamSeries> series = [];
   List<XtreamSeries> animeApiSeries = [];
   final Map<String, XtreamSeries> _extraAnimeApiSeries = {};
@@ -127,6 +128,7 @@ class ContentStore extends ChangeNotifier {
     _initialReadyCompleter = Completer<void>();
     _readiness = const CatalogReadiness(CatalogLoadPhase.restoringSession);
     all = [];
+    xuperCatalog = [];
     series = [];
     animeApiSeries = [];
     _extraAnimeApiSeries.clear();
@@ -141,6 +143,14 @@ class ContentStore extends ChangeNotifier {
     error = null;
     failedSourceNames = {};
     _visibleSeriesCache = null;
+    _visibleXuperCache = null;
+    _visibleXuperSource = null;
+    _visibleXuperLength = -1;
+    _visibleXuperMode = -1;
+    _visibleCatalogCache = null;
+    _visibleCatalogBase = null;
+    _visibleCatalogXuper = null;
+    _visibleCatalogMode = -1;
     _visibleAnimeApiCache = null;
     _visibleAnimeApiSource = null;
     _visibleAnimeApiLength = -1;
@@ -231,6 +241,9 @@ class ContentStore extends ChangeNotifier {
     );
     final needsCatalogMigration =
         storedPipelineVersion != _catalogPipelineVersion;
+    var cachedChannelsForOffline = <Channel>[];
+    var cachedSeriesForOffline = <XtreamSeries>[];
+    var restoredOfflineCache = false;
 
     // Stale-while-revalidate: restaura primero el último resultado parseado.
     // Ninguna petición HTTP forma parte de la ruta del primer render.
@@ -245,6 +258,8 @@ class ContentStore extends ChangeNotifier {
           : StorageService.loadSeries();
       final cachedChannels = await cachedChannelsFuture;
       final cachedSeries = await cachedSeriesFuture;
+      cachedChannelsForOffline = cachedChannels;
+      cachedSeriesForOffline = cachedSeries;
       final cachedVodIsCurrent = !needsCatalogMigration;
       final cachedLiveChannels = cachedChannels
           .where((channel) => channel.type == MediaType.live)
@@ -279,6 +294,9 @@ class ContentStore extends ChangeNotifier {
             (remoteLoader != null || startupSnapshotLoader != null))
         ? const _AssetSources([], [], [], [])
         : await _loadAssetSources(ignoreRemoteCache: needsCatalogMigration);
+    if (localSources.xuperChannels.isNotEmpty) {
+      xuperCatalog = List<Channel>.unmodifiable(localSources.xuperChannels);
+    }
     if (localSources.isAuthoritativeSnapshot) {
       _hasAuthoritativeAdminSnapshot = true;
       final cachedLive = all
@@ -303,7 +321,7 @@ class ContentStore extends ChangeNotifier {
     if (series.isEmpty && localSources.series.isNotEmpty) {
       series = localSources.series;
     }
-    if (all.isNotEmpty || series.isNotEmpty) {
+    if (all.isNotEmpty || series.isNotEmpty || xuperCatalog.isNotEmpty) {
       _recomputeCountries();
     }
     if (kIsWeb && all.any((channel) => channel.type == MediaType.live)) {
@@ -325,7 +343,7 @@ class ContentStore extends ChangeNotifier {
         _legacyLoading = false;
         notifyListeners();
       } catch (e) {
-        if (all.isNotEmpty || series.isNotEmpty) {
+        if (all.isNotEmpty || series.isNotEmpty || xuperCatalog.isNotEmpty) {
           _setReadiness(
             const CatalogReadiness(
               CatalogLoadPhase.offlineReady,
@@ -357,12 +375,6 @@ class ContentStore extends ChangeNotifier {
     // successful result and must clear any remaining old VOD.
     final isNativeTest =
         !kIsWeb && Platform.environment.containsKey('FLUTTER_TEST');
-    if (needsCatalogMigration) {
-      // A pre-migration Drift database may contain prototype titles. Until
-      // this build validates the panel snapshot, do not surface those rows as
-      // an offline fallback; retry the remote catalog instead.
-      _hasAuthoritativeAdminSnapshot = true;
-    }
     var startupSnapshotLoaded = false;
     if (!kIsWeb &&
         !isInitialReady &&
@@ -377,6 +389,7 @@ class ContentStore extends ChangeNotifier {
                           payload.epgUrls,
                           payload.channels,
                           payload.series,
+                          xuperChannels: payload.xuperChannels,
                           isAuthoritativeSnapshot: true,
                         ),
                       )
@@ -384,8 +397,12 @@ class ContentStore extends ChangeNotifier {
                 .timeout(remoteTimeout);
         if (refreshed.isAuthoritativeSnapshot ||
             refreshed.channels.isNotEmpty ||
-            refreshed.series.isNotEmpty) {
+            refreshed.series.isNotEmpty ||
+            refreshed.xuperChannels.isNotEmpty) {
           localSources = refreshed;
+          if (refreshed.xuperChannels.isNotEmpty) {
+            xuperCatalog = List<Channel>.unmodifiable(refreshed.xuperChannels);
+          }
           final live = all
               .where((channel) => channel.type == MediaType.live)
               .toList(growable: false);
@@ -415,16 +432,48 @@ class ContentStore extends ChangeNotifier {
         debugPrint(
           '[CatalogFetch] No se pudo validar el snapshot al iniciar: $exception',
         );
-        // Offline remains usable with the last published snapshot/cache.
+        // If the panel is unreachable during a pipeline migration, preserve
+        // the last usable cache after filtering removed archive entries. A
+        // later successful authoritative snapshot will replace it.
+        if (needsCatalogMigration && !_hasAuthoritativeAdminSnapshot) {
+          all = _restoreOfflineCache(
+            cachedChannelsForOffline,
+            currentChannels: all,
+          );
+          series = cachedSeriesForOffline;
+          restoredOfflineCache = all.isNotEmpty || series.isNotEmpty;
+          if (restoredOfflineCache) _recomputeCountries();
+        }
       }
     }
 
     // Con snapshot local válido, Home aparece de inmediato y la revalidación
     // remota empieza sin la antigua espera de 20 s que dejaba visibles títulos
     // ya borrados del panel durante demasiado tiempo.
-    if (all.isNotEmpty || series.isNotEmpty) {
-      _setReadiness(const CatalogReadiness(CatalogLoadPhase.buildingHome));
-      _setReadiness(const CatalogReadiness(CatalogLoadPhase.ready));
+    if (needsCatalogMigration &&
+        !_hasAuthoritativeAdminSnapshot &&
+        (cachedChannelsForOffline.isNotEmpty ||
+            cachedSeriesForOffline.isNotEmpty)) {
+      all = _restoreOfflineCache(
+        cachedChannelsForOffline,
+        currentChannels: all,
+      );
+      series = cachedSeriesForOffline;
+      restoredOfflineCache = all.isNotEmpty || series.isNotEmpty;
+      if (restoredOfflineCache) _recomputeCountries();
+    }
+    if (all.isNotEmpty || series.isNotEmpty || xuperCatalog.isNotEmpty) {
+      if (restoredOfflineCache) {
+        _setReadiness(
+          const CatalogReadiness(
+            CatalogLoadPhase.offlineReady,
+            message: 'Modo sin conexión',
+          ),
+        );
+      } else {
+        _setReadiness(const CatalogReadiness(CatalogLoadPhase.buildingHome));
+        _setReadiness(const CatalogReadiness(CatalogLoadPhase.ready));
+      }
       _legacyLoading = false;
       notifyListeners();
       // Con caché visible, la revisión en red (descargas, isolates, huella,
@@ -455,12 +504,38 @@ class ContentStore extends ChangeNotifier {
       // El timeout normal (10 s) es demasiado corto: hay que descargar el
       // catálogo + ~20 listas M3U en paralelo.
       try {
-        await _refreshContent(localSources).timeout(
-          const Duration(seconds: 30),
-        );
-        if (all.isNotEmpty || series.isNotEmpty) {
-          _setReadiness(const CatalogReadiness(CatalogLoadPhase.buildingHome));
-          _setReadiness(const CatalogReadiness(CatalogLoadPhase.ready));
+        await _refreshContent(
+          localSources,
+        ).timeout(const Duration(seconds: 30));
+        if (needsCatalogMigration &&
+            !_hasAuthoritativeAdminSnapshot &&
+            (cachedChannelsForOffline.isNotEmpty ||
+                cachedSeriesForOffline.isNotEmpty)) {
+          final cachedLive = all
+              .where((channel) => channel.type == MediaType.live)
+              .toList(growable: false);
+          all = _restoreOfflineCache(
+            cachedChannelsForOffline,
+            currentChannels: cachedLive,
+          );
+          series = cachedSeriesForOffline;
+          restoredOfflineCache = all.isNotEmpty || series.isNotEmpty;
+          if (restoredOfflineCache) _recomputeCountries();
+        }
+        if (all.isNotEmpty || series.isNotEmpty || xuperCatalog.isNotEmpty) {
+          if (restoredOfflineCache) {
+            _setReadiness(
+              const CatalogReadiness(
+                CatalogLoadPhase.offlineReady,
+                message: 'Modo sin conexión',
+              ),
+            );
+          } else {
+            _setReadiness(
+              const CatalogReadiness(CatalogLoadPhase.buildingHome),
+            );
+            _setReadiness(const CatalogReadiness(CatalogLoadPhase.ready));
+          }
         } else {
           _setReadiness(
             const CatalogReadiness(
@@ -471,7 +546,7 @@ class ContentStore extends ChangeNotifier {
           );
         }
       } catch (e) {
-        if (all.isNotEmpty || series.isNotEmpty) {
+        if (all.isNotEmpty || series.isNotEmpty || xuperCatalog.isNotEmpty) {
           _setReadiness(
             const CatalogReadiness(
               CatalogLoadPhase.offlineReady,
@@ -615,16 +690,16 @@ class ContentStore extends ChangeNotifier {
     _networkLoadRunning = true;
     final failed = <String>{};
     try {
-      final saved = StorageService.loadLists();
-      final userLists = saved.where((list) => !list.isDefault).toList();
-      List<M3UList> lists;
-      if (saved.isEmpty ||
+      final savedLists = StorageService.loadLists();
+      var lists = M3UParserService.getDefaultLists();
+      if (savedLists.any((list) => !list.isDefault) ||
+          savedLists.isEmpty ||
           StorageService.getSetting('defaultsVersion') != defaultsVersion) {
-        lists = [...M3UParserService.getDefaultLists(), ...userLists];
+        // Las fuentes personales M3U/Xtream se retiraron de la app. Al
+        // migrar, se eliminan también de almacenamiento local las URLs y
+        // credenciales guardadas y se conservan únicamente las fuentes base.
         await StorageService.saveLists(lists);
         await StorageService.saveSetting('defaultsVersion', defaultsVersion);
-      } else {
-        lists = saved;
       }
 
       final refreshedSources = refreshSources
@@ -635,6 +710,9 @@ class ContentStore extends ChangeNotifier {
           : refreshedSources.isEmpty
           ? fallbackSources
           : refreshedSources;
+      if (assetSources.xuperChannels.isNotEmpty) {
+        xuperCatalog = List<Channel>.unmodifiable(assetSources.xuperChannels);
+      }
       if (assetSources.isAuthoritativeSnapshot) {
         _hasAuthoritativeAdminSnapshot = true;
       }
@@ -801,7 +879,7 @@ class ContentStore extends ChangeNotifier {
       unawaited(_enrichMovies(all));
     } catch (exception) {
       debugPrint('[CatalogFetch] _refreshContent falló: $exception');
-      if (all.isEmpty && series.isEmpty) {
+      if (all.isEmpty && series.isEmpty && xuperCatalog.isEmpty) {
         error = exception.toString();
         _setReadiness(
           CatalogReadiness(
@@ -1085,6 +1163,7 @@ class ContentStore extends ChangeNotifier {
         (StorageService.getSetting('remoteSourcesUrl', defaultValue: '') ?? '')
             .toString()
             .trim();
+    if (_isNativeFlutterTest && configured.isEmpty) return null;
     // El JSON de GitHub es la publicación canónica del panel. El snapshot de
     // Supabase puede quedarse atrás si una publicación no pudo sincronizarse
     // (por ejemplo, porque el panel no tenía sesión); por eso solo se usa como
@@ -1108,10 +1187,7 @@ class ContentStore extends ChangeNotifier {
               fresh,
               headers: kIsWeb
                   ? null
-                  : {
-                      'User-Agent': 'Mozilla/5.0',
-                      'Cache-Control': 'no-cache',
-                    },
+                  : {'User-Agent': 'Mozilla/5.0', 'Cache-Control': 'no-cache'},
             )
             .timeout(const Duration(seconds: 12));
         final result = (
@@ -1180,15 +1256,26 @@ class ContentStore extends ChangeNotifier {
           raw = await rootBundle.loadString('assets/data/sources.json');
         } catch (_) {}
       }
-      if (raw == null) return const _AssetSources([], [], [], []);
-      final rawForHash = raw;
+      String? xuperRaw;
+      try {
+        xuperRaw = await rootBundle.loadString(
+          'assets/data/xuper_catalog.json',
+        );
+      } catch (_) {
+        // Older local checkouts can run without the generated Xuper snapshot.
+      }
+      if (raw == null && xuperRaw == null) {
+        return const _AssetSources([], [], [], []);
+      }
+      final parserInput = raw ?? '{}';
+      final rawForHash = '${raw ?? ''}\n${xuperRaw ?? ''}';
       // ponytail: bypass compute() on iOS — isolate failures cause silent
       // catalog load failure; the payload is small enough for the main thread.
       final fingerprint = fingerprintString(rawForHash);
       final parse = isAuthoritativeSnapshot
           ? _parseSourcesInIsolate
           : _parseBundledSourcesInIsolate;
-      final parsed = parse(raw);
+      final parsed = parse(parserInput, xuperRaw: xuperRaw);
       return _AssetSources(
         parsed.lists,
         parsed.epgUrls,
@@ -1198,6 +1285,7 @@ class ContentStore extends ChangeNotifier {
         ],
         parsed.series,
         fingerprint: fingerprint,
+        xuperChannels: parsed.xuperChannels,
         isAuthoritativeSnapshot: isAuthoritativeSnapshot,
       );
     } catch (_) {
@@ -1205,17 +1293,47 @@ class ContentStore extends ChangeNotifier {
     }
   }
 
-  static CatalogPayload _parseSourcesInIsolate(String raw) {
-    final payload = CatalogParser.parse(jsonDecode(raw));
+  bool get _isNativeFlutterTest =>
+      !kIsWeb && Platform.environment.containsKey('FLUTTER_TEST');
+
+  List<Channel> _restoreOfflineCache(
+    List<Channel> cachedChannels, {
+    required List<Channel> currentChannels,
+  }) {
+    final urls = cachedChannels.map((channel) => channel.url).toSet();
+    return _withoutArchiveMovies([
+      ...cachedChannels,
+      ...currentChannels.where((channel) => !urls.contains(channel.url)),
+    ]);
+  }
+
+  static CatalogPayload _parseSourcesInIsolate(String raw, {String? xuperRaw}) {
+    final payload = CatalogParser.parse(
+      jsonDecode(raw),
+      xuperCatalog: xuperRaw == null ? null : jsonDecode(xuperRaw),
+    );
     for (final channel in payload.channels) {
+      channel.warmDerivedFields();
+    }
+    for (final channel in payload.xuperChannels) {
       channel.warmDerivedFields();
     }
     return payload;
   }
 
-  static CatalogPayload _parseBundledSourcesInIsolate(String raw) {
-    final payload = CatalogParser.parse(jsonDecode(raw), includeVod: false);
+  static CatalogPayload _parseBundledSourcesInIsolate(
+    String raw, {
+    String? xuperRaw,
+  }) {
+    final payload = CatalogParser.parse(
+      jsonDecode(raw),
+      includeVod: false,
+      xuperCatalog: xuperRaw == null ? null : jsonDecode(xuperRaw),
+    );
     for (final channel in payload.channels) {
+      channel.warmDerivedFields();
+    }
+    for (final channel in payload.xuperChannels) {
       channel.warmDerivedFields();
     }
     return payload;
@@ -1288,6 +1406,14 @@ class ContentStore extends ChangeNotifier {
   List<Channel>? _visibleAllSource;
   int _visibleAllLength = -1;
   int _visibleAllMode = -1;
+  List<Channel>? _visibleXuperCache;
+  List<Channel>? _visibleXuperSource;
+  int _visibleXuperLength = -1;
+  int _visibleXuperMode = -1;
+  List<Channel>? _visibleCatalogCache;
+  List<Channel>? _visibleCatalogBase;
+  List<Channel>? _visibleCatalogXuper;
+  int _visibleCatalogMode = -1;
 
   /// Se memoriza porque la UI lee este getter varias veces por build y filtrar
   /// el catalogo completo en cada lectura era lo que trababa el modo
@@ -1308,6 +1434,44 @@ class ContentStore extends ChangeNotifier {
     _visibleAllLength = all.length;
     _visibleAllMode = mode;
     return filtered;
+  }
+
+  List<Channel> get visibleXuperCatalog {
+    final mode = ParentalControlService.filterMode;
+    final cached = _visibleXuperCache;
+    if (cached != null &&
+        identical(_visibleXuperSource, xuperCatalog) &&
+        _visibleXuperLength == xuperCatalog.length &&
+        _visibleXuperMode == mode) {
+      return cached;
+    }
+    final filtered = ParentalControlService.filterChannels(xuperCatalog);
+    _visibleXuperSource = xuperCatalog;
+    _visibleXuperLength = xuperCatalog.length;
+    _visibleXuperMode = mode;
+    _visibleXuperCache = filtered;
+    return filtered;
+  }
+
+  /// Catálogo de la app más el catálogo MovieZone, sin fusionar ambas fuentes
+  /// en los canales almacenados ni en el snapshot del panel.
+  List<Channel> get visibleCatalog {
+    final base = visibleAll;
+    final xuper = visibleXuperCatalog;
+    final mode = ParentalControlService.filterMode;
+    final cached = _visibleCatalogCache;
+    if (cached != null &&
+        identical(_visibleCatalogBase, base) &&
+        identical(_visibleCatalogXuper, xuper) &&
+        _visibleCatalogMode == mode) {
+      return cached;
+    }
+    final merged = List<Channel>.unmodifiable([...base, ...xuper]);
+    _visibleCatalogBase = base;
+    _visibleCatalogXuper = xuper;
+    _visibleCatalogMode = mode;
+    _visibleCatalogCache = merged;
+    return merged;
   }
 
   List<XtreamSeries>? _visibleSeriesCache;
@@ -1975,6 +2139,7 @@ class _AssetSources {
   final List<String> epgUrls;
   final List<Channel> channels;
   final List<XtreamSeries> series;
+  final List<Channel> xuperChannels;
 
   /// Huella del/los JSON crudos de los que salió (null si no se conoce).
   final int? fingerprint;
@@ -1987,9 +2152,14 @@ class _AssetSources {
     this.channels,
     this.series, {
     this.fingerprint,
+    this.xuperChannels = const [],
     this.isAuthoritativeSnapshot = false,
   });
 
   bool get isEmpty =>
-      lists.isEmpty && epgUrls.isEmpty && channels.isEmpty && series.isEmpty;
+      lists.isEmpty &&
+      epgUrls.isEmpty &&
+      channels.isEmpty &&
+      series.isEmpty &&
+      xuperChannels.isEmpty;
 }

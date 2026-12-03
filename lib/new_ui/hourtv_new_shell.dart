@@ -138,7 +138,7 @@ class _HourTvNewShellState extends State<HourTvNewShell> {
         ((_moviesPageSource != null && _moviesPageSource!.items.isNotEmpty) ||
             (_seriesPageSource != null && _seriesPageSource!.items.isNotEmpty));
     if (hasDrift) return false;
-    return !_loaded && store.movies.isEmpty && store.visibleAll.isEmpty;
+    return !_loaded && store.movies.isEmpty && store.visibleCatalog.isEmpty;
   }
 
   @override
@@ -191,8 +191,13 @@ class _HourTvNewShellState extends State<HourTvNewShell> {
               .map(CatalogRepository.titleToChannel)
               .toList()
         : const <Channel>[];
-    if (!store.hasAuthoritativeAdminSnapshot && drift.isNotEmpty) return drift;
-    return store.movies;
+    final catalogMovies = store.visibleCatalog
+        .where((item) => item.type == MediaType.movie)
+        .toList();
+    if (!store.hasAuthoritativeAdminSnapshot && drift.isNotEmpty) {
+      return [...drift, ...catalogMovies];
+    }
+    return catalogMovies;
   }
 
   List<Channel> get series {
@@ -204,9 +209,7 @@ class _HourTvNewShellState extends State<HourTvNewShell> {
               .map(CatalogRepository.titleToChannel)
               .toList()
         : const <Channel>[];
-    if (!store.hasAuthoritativeAdminSnapshot && drift.isNotEmpty) return drift;
-
-    final direct = store.visibleAll
+    final direct = store.visibleCatalog
         .where((item) => item.type == MediaType.series)
         .toList();
     final favoriteUrls = store.favorites.map((item) => item.url).toSet();
@@ -217,7 +220,11 @@ class _HourTvNewShellState extends State<HourTvNewShell> {
         );
     final seen = <String>{};
     final real = <Channel>[
-      for (final item in [...direct, ...converted])
+      for (final item in [
+        if (!store.hasAuthoritativeAdminSnapshot) ...drift,
+        ...direct,
+        ...converted,
+      ])
         if (seen.add(item.displayName.trim().toLowerCase())) item,
     ];
     return real;
@@ -228,7 +235,9 @@ class _HourTvNewShellState extends State<HourTvNewShell> {
       return false;
     return !store.hasAuthoritativeAdminSnapshot &&
         store.visibleSeries.isEmpty &&
-        store.visibleAll.where((item) => item.type == MediaType.series).isEmpty;
+        store.visibleCatalog
+            .where((item) => item.type == MediaType.series)
+            .isEmpty;
   }
 
   List<Channel> get live {
@@ -405,7 +414,7 @@ class _HourTvNewShellState extends State<HourTvNewShell> {
         if (none != null) return none;
         return HourTvLivePage(
           channels: live,
-          preview: store.visibleAll
+          preview: store.visibleCatalog
               .where((c) => c.type == MediaType.live)
               .isEmpty,
           phone: phone,
