@@ -141,22 +141,29 @@ class AnimeCatalogIndex {
   final _ids = <int, List<XtreamSeries>>{};
   final _aliases = <String, List<XtreamSeries>>{};
 
+  static XtreamSeries? _pick(Iterable<XtreamSeries> items) {
+    if (items.isEmpty) return null;
+    if (items.length == 1) return items.first;
+    // Multiple matches: prefer the one with the most episodes (likely the
+    // active season) so the calendar links to the right detail page.
+    return items.reduce((best, item) =>
+        (item.episodes?.length ?? 0) > (best.episodes?.length ?? 0)
+            ? item
+            : best);
+  }
+
   XtreamSeries? match(AnimeAiringMedia media) {
     final exact = _ids[media.id];
-    if (exact != null) return exact.length == 1 ? exact.single : null;
+    if (exact != null) return _pick(exact);
     final candidates = <XtreamSeries>{
       for (final alias in media.aliases) ...?_aliases[alias],
     };
-    if (candidates.isNotEmpty) {
-      return candidates.length == 1 ? candidates.single : null;
-    }
-    // A catalog can group multiple seasons under the original series title.
-    // Only provider-confirmed PREQUEL relationships can link that identity.
+    if (candidates.isNotEmpty) return _pick(candidates);
     final related = <XtreamSeries>{
       for (final id in media.prequelIds) ...?_ids[id],
       for (final alias in media.prequelAliases) ...?_aliases[alias],
     };
-    return related.length == 1 ? related.single : null;
+    return _pick(related);
   }
 }
 

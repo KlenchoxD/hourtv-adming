@@ -67,9 +67,8 @@ android {
 
     buildTypes {
         release {
-            // Rhino exposes optional JavaBeans converters that Android does
-            // not provide. Suppress only those absent desktop-only classes
-            // so R8 can finish the release build without weakening shrinking.
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
