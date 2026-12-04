@@ -1,3 +1,5 @@
+import '../services/openplayer_service.dart';
+import '../services/provider_channel_merge.dart';
 import 'dart:async';
 import 'hourtv_web_feedback.dart';
 
@@ -18,11 +20,18 @@ import '../services/recommendations/related_content_engine.dart';
 import '../services/share_service.dart';
 import '../services/tmdb_service.dart';
 import '../services/xtream_service.dart';
+import '../services/xuper_moviezone_service.dart';
+import '../services/series_channel_projection.dart';
+export '../services/series_channel_projection.dart' show hourTvSeriesChannel;
 import 'hourtv_detail_parts.dart';
 import 'hourtv_web_related.dart';
 import 'hourtv_web_detail_overview.dart';
 import 'hourtv_play_button.dart';
+import 'hourtv_episode_tiles.dart';
 import 'hourtv_focusable.dart';
+import 'hourtv_anime_status_badge.dart';
+import '../services/anime1v_service.dart';
+import '../services/anime_schedule_service.dart';
 import 'hourtv_parental_gate.dart';
 import 'hourtv_player_screen.dart';
 import '../services/catalog/series_title_sanitizer.dart';
@@ -39,29 +48,6 @@ const _red = Color(0xFF00C781); // Emerald Brand Color
 const _textSecondary = Color(0xFFC4C8C6);
 const _muted = Color(0xFFA8ADAB);
 
-String _seriesKey(XtreamSeries series) =>
-    'hourtv-series:${Uri.encodeComponent(series.host)}:${Uri.encodeComponent(series.seriesId)}';
-
-Channel hourTvSeriesChannel(XtreamSeries series) => Channel(
-  name: series.name,
-  url: _seriesKey(series),
-  logo: series.cover,
-  backdrop: series.backdrop ?? series.cover,
-  plot: series.plot,
-  year: series.year,
-  rating: series.rating,
-  duration: series.duration,
-  genre: series.genre,
-  cast: series.cast,
-  castPhotos: series.castPhotos,
-  director: series.director,
-  writer: series.writer,
-  releaseDate: series.releaseDate,
-  category: 'series',
-  forcedType: 'series',
-  categories: [if ((series.genre ?? '').trim().isNotEmpty) series.genre!],
-);
-
 XtreamSeries? hourTvResolveSeries(
   Channel channel,
   Iterable<XtreamSeries> series, {
@@ -70,7 +56,7 @@ XtreamSeries? hourTvResolveSeries(
   // 1. Coincidencia directa por clave url de serie
   if (channel.url.startsWith('hourtv-series:')) {
     for (final item in series) {
-      if (_seriesKey(item) == channel.url) return item;
+      if (hourTvSeriesKey(item) == channel.url) return item;
     }
   }
 
@@ -174,6 +160,9 @@ class _HourTvSeriesDetailPageState extends State<HourTvSeriesDetailPage> {
   String? season;
   bool _opening = false;
   List<Channel>? _publishedEpisodes;
+  XtreamSeries? _detailedSeries;
+
+  XtreamSeries get _series => _detailedSeries ?? widget.series;
 
   /// Resultado de RelatedContentEngine, precalculado fuera de build().
   /// Se invalida cuando cambia la serie, el control parental o el catálogo.
@@ -269,12 +258,9 @@ class _HourTvSeriesDetailPageState extends State<HourTvSeriesDetailPage> {
     if (current.isEmpty) return 'Reproducir';
     final sNum = _seasonNumber(currentSeasonKey);
     final next = _nextUnfinishedEpisode;
-    if (next != null && next.tvgId != null) {
-      final marker = RegExp(r'S\d+:\s*E?(\d+)|:(\d+)$').firstMatch(next.tvgId!);
-      final episodeNumber = marker?.group(1) ?? marker?.group(2);
-      if (episodeNumber != null) {
-        return '${_hasProgress(next) ? 'Continuar' : 'Reproducir'} T$sNum:E$episodeNumber';
-      }
+    if (next != null) {
+      final number = next.episodeNumberOr(current.indexOf(next) + 1);
+      return '${_hasProgress(next) ? 'Continuar' : 'Reproducir'} T$sNum:E$number';
     }
     return 'Reproducir T$sNum:E1';
   }
@@ -309,11 +295,16 @@ class _HourTvSeriesDetailPageState extends State<HourTvSeriesDetailPage> {
 
   void _refresh() {
     if (mounted) {
-      final published = hourTvResolveSeries(
+      final isAnimeApi = Anime1vService.isAnime1vSeries(widget.series);
+      final publishedSeries = hourTvResolveSeries(
         hourTvSeriesChannel(widget.series),
-        store.visibleSeries,
+        isAnimeApi ? store.visibleAllAnimeApiSeries : store.visibleSeries,
         allowSynthetic: false,
-      )?.episodes;
+      );
+      final published = publishedSeries?.episodes;
+      if (isAnimeApi && publishedSeries != null) {
+        _detailedSeries = publishedSeries;
+      }
       if (published != null &&
           published.isNotEmpty &&
           !identical(published, _publishedEpisodes)) {
@@ -331,16 +322,28 @@ class _HourTvSeriesDetailPageState extends State<HourTvSeriesDetailPage> {
   /// Clave de invalidación: serie actual + perfil infantil + tamaño del catálogo.
   void _rebuildRelated() {
     final isKids = ParentalControlService.isEnabled;
-    final seriesKey = widget.series.seriesId;
-    final catalogRevision = store.visibleAll.length;
+    final currentSeries = _series;
+    final seriesKey = currentSeries.seriesId;
+    final isAnimeApi = Anime1vService.isAnime1vSeries(currentSeries);
+    final catalogRevision =
+        store.visibleCatalog.length + (isAnimeApi ? store.anime.length : 0);
     final newKey = '$seriesKey|$isKids|$catalogRevision';
     if (newKey == _relatedCacheKey) return;
     _relatedCacheKey = newKey;
 
-    final target = hourTvSeriesChannel(widget.series);
-    final candidates = store.visibleAll
-        .where((c) => c.type == MediaType.series || c.forcedType == 'series')
-        .toList();
+    final target = hourTvSeriesChannel(currentSeries);
+    final candidates = isAnimeApi
+        ? [
+            ...store.anime,
+            ...store.visibleCatalog.where(
+              (c) => c.type == MediaType.series || c.forcedType == 'series',
+            ),
+          ]
+        : store.visibleCatalog
+              .where(
+                (c) => c.type == MediaType.series || c.forcedType == 'series',
+              )
+              .toList();
 
     _relatedChannels = RelatedContentEngine.instance.getRelated(
       target: target,
@@ -352,28 +355,129 @@ class _HourTvSeriesDetailPageState extends State<HourTvSeriesDetailPage> {
 
   Future<void> _load() async {
     try {
-      final published = hourTvResolveSeries(
+      final isAnimeApi = Anime1vService.isAnime1vSeries(widget.series);
+      final isXuperSeries =
+          XuperMovieZoneService.seriesIdFromContentId(widget.series.seriesId) !=
+          null;
+      final ownSource = widget.series.seriesId.startsWith('openplayer:')
+          ? 'openplayer://series/${widget.series.seriesId.split(':').skip(1).join('/')}'
+          : null;
+      final matches = store.visibleCatalog
+          .where(
+            (item) =>
+                item.type == MediaType.series &&
+                (item.tvgId == widget.series.seriesId ||
+                    (item.year != null &&
+                        item.year == widget.series.year &&
+                        ProviderChannelMerge.title(item.name) ==
+                            ProviderChannelMerge.title(widget.series.name))),
+          )
+          .toList();
+      final backupSource =
+          ownSource ??
+          (matches.length == 1
+              ? OpenPlayerService.seriesSource(matches.single)
+              : null);
+      final resolvedSeries = hourTvResolveSeries(
         hourTvSeriesChannel(widget.series),
-        store.visibleSeries,
+        isAnimeApi ? store.visibleAllAnimeApiSeries : store.visibleSeries,
         allowSynthetic: false,
-      )?.episodes;
+      );
+      final published = resolvedSeries?.episodes;
       _publishedEpisodes = published;
       final existingEpisodes = published?.isNotEmpty == true
           ? published
           : widget.series.episodes;
-      final result = (existingEpisodes != null && existingEpisodes.isNotEmpty)
-          ? existingEpisodes
-          : (widget.series.host.isNotEmpty
-                ? await XtreamService.fetchEpisodes(
-                    widget.series.host,
-                    widget.series.username,
-                    widget.series.password,
-                    widget.series.seriesId,
-                  )
-                : const <Channel>[]);
+      XtreamSeries? loadedDetails =
+          isAnimeApi || isXuperSeries || ownSource != null
+          ? (resolvedSeries ?? widget.series)
+          : null;
+      List<Channel> result;
+      if (ownSource != null) {
+        result = [];
+      } else if (isXuperSeries) {
+        try {
+          final catalog = await XuperMovieZoneService.fetchEpisodes(
+            widget.series.seriesId,
+            overrides: store.xuperMetadataOverrides,
+          );
+          result = catalog.episodes;
+        } catch (_) {
+          if (backupSource == null) rethrow;
+          result = [];
+        }
+        final base = loadedDetails!;
+        loadedDetails = XtreamSeries(
+          seriesId: base.seriesId,
+          name: base.name,
+          cover: base.cover,
+          plot: base.plot,
+          host: '',
+          username: '',
+          password: '',
+          episodes: result,
+          year: base.year,
+          rating: base.rating,
+          duration: base.duration,
+          genre: base.genre,
+          cast: base.cast,
+          director: base.director,
+          writer: base.writer,
+          releaseDate: base.releaseDate,
+          backdrop: base.backdrop,
+          categories: base.categories,
+          isFeatured: base.isFeatured,
+        );
+      } else if (isAnimeApi) {
+        final needsDetails =
+            existingEpisodes == null ||
+            existingEpisodes.isEmpty ||
+            ((loadedDetails ?? widget.series).plot?.trim().isEmpty ?? true);
+        if (needsDetails) {
+          final detailed = await Anime1vService.instance.fetchSeriesDetails(
+            loadedDetails ?? widget.series,
+          );
+          if (detailed != null) {
+            store.rememberAnimeApiSeries(detailed);
+            loadedDetails = detailed;
+          }
+        }
+        result = loadedDetails?.episodes?.isNotEmpty == true
+            ? loadedDetails!.episodes!
+            : (existingEpisodes ?? const <Channel>[]);
+      } else {
+        result = (existingEpisodes != null && existingEpisodes.isNotEmpty)
+            ? existingEpisodes
+            : (widget.series.host.isNotEmpty
+                  ? await XtreamService.fetchEpisodes(
+                      widget.series.host,
+                      widget.series.username,
+                      widget.series.password,
+                      widget.series.seriesId,
+                    )
+                  : const <Channel>[]);
+      }
+      if (backupSource != null) {
+        try {
+          final backup = await OpenPlayerService.episodes(
+            backupSource,
+            overrides: Map<String, dynamic>.from(
+              (store.xuperMetadataOverrides[widget.series.seriesId]
+                          as Map?)?['episodes']
+                      as Map? ??
+                  {},
+            ),
+          );
+          result = result.isEmpty
+              ? backup
+              : OpenPlayerService.attachEpisodes(result, backup);
+        } catch (_) {
+          if (result.isEmpty) rethrow;
+        }
+      }
       var finalEpisodes = List<Channel>.from(result);
-      if (finalEpisodes.isEmpty) {
-        final matching = store.visibleAll
+      if (!isAnimeApi && !isXuperSeries && finalEpisodes.isEmpty) {
+        final matching = store.visibleCatalog
             .where(
               (item) =>
                   item.type == MediaType.series &&
@@ -390,13 +494,21 @@ class _HourTvSeriesDetailPageState extends State<HourTvSeriesDetailPage> {
       }
       if (!mounted) return;
       setState(() {
+        if (loadedDetails != null) {
+          _detailedSeries = loadedDetails;
+          _relatedCacheKey = null;
+        }
         // Una actualización del catálogo pudo llegar durante fetchEpisodes.
-        episodes = _publishedEpisodes?.isNotEmpty == true
+        episodes =
+            (!isAnimeApi &&
+                backupSource == null &&
+                _publishedEpisodes?.isNotEmpty == true)
             ? List<Channel>.from(_publishedEpisodes!)
             : finalEpisodes;
         loading = false;
         season = seasons.keys.isEmpty ? null : seasons.keys.first;
       });
+      if (loadedDetails != null) _rebuildRelated();
     } catch (_) {
       if (!mounted) return;
       setState(() {
@@ -451,6 +563,7 @@ class _HourTvSeriesDetailPageState extends State<HourTvSeriesDetailPage> {
       );
     } finally {
       _opening = false;
+      if (mounted) setState(() {});
     }
   }
 
@@ -478,16 +591,16 @@ class _HourTvSeriesDetailPageState extends State<HourTvSeriesDetailPage> {
         slivers: [
           SliverToBoxAdapter(
             child: HourTvDetailPhoneHeader(
-              title: SeriesTitleSanitizer.sanitize(widget.series.name),
+              title: SeriesTitleSanitizer.sanitize(_series.name),
               meta: HourTvDetailMeta(
-                rating: widget.series.rating,
-                year: widget.series.year,
+                rating: _series.rating,
+                year: _series.year,
                 extra: seasonCount == 0
                     ? null
                     : '$seasonCount temporada${seasonCount == 1 ? '' : 's'}',
               ),
-              backdropUrl: widget.series.backdrop,
-              posterUrl: widget.series.cover,
+              backdropUrl: _series.backdrop,
+              posterUrl: _series.cover,
             ),
           ),
           SliverToBoxAdapter(
@@ -508,13 +621,13 @@ class _HourTvSeriesDetailPageState extends State<HourTvSeriesDetailPage> {
                   ),
                   const SizedBox(height: 20),
                   HourTvDetailInfo(
-                    plot: widget.series.plot,
-                    director: widget.series.director,
-                    writer: widget.series.writer,
-                    genre: widget.series.genre,
-                    releaseDate: widget.series.releaseDate,
-                    year: widget.series.year,
-                    rating: widget.series.rating,
+                    plot: _series.plot,
+                    director: _series.director,
+                    writer: _series.writer,
+                    genre: _series.genre,
+                    releaseDate: _series.releaseDate,
+                    year: _series.year,
+                    rating: _series.rating,
                     duration: seasonCount == 0 ? null : '$seasonCount',
                     durationLabel: 'Temporadas',
                   ),
@@ -577,8 +690,21 @@ class _HourTvSeriesDetailPageState extends State<HourTvSeriesDetailPage> {
               sliver: SliverList.builder(
                 key: const ValueKey('hourtv-series-episodes-sliver-list'),
                 itemCount: epList.length,
-                itemBuilder: (context, index) =>
-                    _episodeCard(epList[index], index),
+                itemBuilder: (context, index) => Column(
+                  children: [
+                    HourTvEpisodeTile(
+                      episode: epList[index],
+                      number: _episodeNumber(epList[index], index),
+                      saved: PlaybackProgress.load(epList[index]),
+                      seriesCover: widget.series.cover,
+                      seriesBackdrop: widget.series.backdrop,
+                      onPlay: () =>
+                          unawaited(_play(epList[index], index: index)),
+                    ),
+                    if (index < epList.length - 1)
+                      const Divider(color: _line, height: 1),
+                  ],
+                ),
               ),
             ),
           SliverToBoxAdapter(
@@ -682,9 +808,7 @@ class _HourTvSeriesDetailPageState extends State<HourTvSeriesDetailPage> {
 
   /// Número del episodio ("S1:E4" o "serie:1:4" en tvgId); si no, su orden.
   static int _episodeNumber(Channel episode, int index) {
-    final id = episode.tvgId ?? '';
-    final match = RegExp(r'E(\d+)$|:(\d+)$').firstMatch(id);
-    return int.tryParse(match?.group(1) ?? match?.group(2) ?? '') ?? index + 1;
+    return episode.episodeNumberOr(index + 1);
   }
 
   // "Episodios" y el selector de temporada estilo Netflix: botón gris
@@ -694,59 +818,124 @@ class _HourTvSeriesDetailPageState extends State<HourTvSeriesDetailPage> {
     final several = seasons.length > 1;
     return Padding(
       padding: const EdgeInsets.only(top: 28, bottom: 6),
-      child: Row(
-        children: [
-          const Expanded(
-            child: Text(
-              'Episodios',
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 18,
-                fontWeight: FontWeight.w900,
+      child: SizedBox(
+        width: double.infinity,
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final children = <Widget>[
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Episodios',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 20,
+                      fontWeight: FontWeight.w900,
+                    ),
+                  ),
+                  if (!loading && error == null) ...[
+                    const SizedBox(height: 4),
+                    Text(
+                      '${currentSeasonEpisodes.length} episodio${currentSeasonEpisodes.length == 1 ? '' : 's'}',
+                      style: const TextStyle(color: _muted, fontSize: 12),
+                    ),
+                  ],
+                ],
               ),
-            ),
-          ),
-          if (!several)
-            Text(
-              label,
-              style: const TextStyle(
-                color: _muted,
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-              ),
-            )
-          else
-            Material(
-              color: const Color(0xFF2A2A2A),
-              borderRadius: BorderRadius.circular(4),
-              child: InkWell(
-                onTap: () => unawaited(_openSeasonSelector(context)),
-                borderRadius: BorderRadius.circular(4),
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(14, 9, 10, 9),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        label,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w700,
-                        ),
+              if (!several)
+                Text(
+                  label,
+                  style: const TextStyle(
+                    color: _muted,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                  ),
+                )
+              else
+                Material(
+                  color: const Color(0xFF101412),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                    side: const BorderSide(color: _line),
+                  ),
+                  child: InkWell(
+                    onTap: () => unawaited(_openSeasonSelector(context)),
+                    borderRadius: BorderRadius.circular(8),
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(14, 9, 10, 9),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Flexible(
+                            child: Text(
+                              label,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 6),
+                          const Icon(
+                            Icons.keyboard_arrow_down_rounded,
+                            size: 20,
+                            color: Colors.white,
+                          ),
+                        ],
                       ),
-                      const SizedBox(width: 6),
-                      const Icon(
-                        Icons.keyboard_arrow_down_rounded,
-                        size: 20,
-                        color: Colors.white,
-                      ),
-                    ],
+                    ),
                   ),
                 ),
-              ),
-            ),
-        ],
+            ];
+            double textWidth(String text, TextStyle style) {
+              final painter = TextPainter(
+                text: TextSpan(
+                  text: text,
+                  style: DefaultTextStyle.of(context).style.merge(style),
+                ),
+                textDirection: Directionality.of(context),
+                textScaler: MediaQuery.textScalerOf(context),
+              )..layout();
+              final width = painter.width;
+              painter.dispose();
+              return width;
+            }
+
+            final needed =
+                textWidth(
+                  'Episodios',
+                  const TextStyle(fontSize: 20, fontWeight: FontWeight.w900),
+                ) +
+                textWidth(
+                  label,
+                  TextStyle(
+                    fontSize: 14,
+                    fontWeight: several ? FontWeight.w700 : FontWeight.w600,
+                  ),
+                ) +
+                (several ? 50 : 0) +
+                12;
+            if (needed > constraints.maxWidth) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  children.first,
+                  const SizedBox(height: 12),
+                  Align(alignment: Alignment.centerRight, child: children.last),
+                ],
+              );
+            }
+            return Row(
+              children: [
+                Expanded(child: children.first),
+                children.last,
+              ],
+            );
+          },
+        ),
       ),
     );
   }
@@ -1001,50 +1190,82 @@ class _HourTvSeriesDetailPageState extends State<HourTvSeriesDetailPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SizedBox(height: 24),
+        const SizedBox(height: 16),
         const Text(
           'También te puede gustar',
           style: TextStyle(
-            fontSize: 14,
+            fontSize: 16,
             fontWeight: FontWeight.bold,
             color: Colors.white,
           ),
         ),
-        const SizedBox(height: 12),
-        GridView.builder(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          itemCount: related.length,
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 3,
-            crossAxisSpacing: 10,
-            mainAxisSpacing: 10,
-            childAspectRatio: 2 / 3,
-          ),
-          itemBuilder: (context, index) {
-            final item = related[index];
-            // Cuadro vertical: la portada, no el fondo horizontal recortado.
-            final posterUrl = item.logo ?? item.backdrop;
-            return ClipRRect(
-              borderRadius: BorderRadius.circular(8),
-              child: Material(
-                color: _surfaceControl,
-                child: InkWell(
-                  onTap: () {
-                    CatalogDetailNavigator.openDetails(
-                      context,
-                      item,
-                      store: store,
-                    );
-                  },
-                  child: posterUrl != null && posterUrl.isNotEmpty
-                      ? HourTvArtwork(url: posterUrl)
-                      : Container(
-                          color: _surfaceControl,
-                          child: const Icon(Icons.tv_rounded, color: _line),
-                        ),
-                ),
+        const SizedBox(height: 8),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            const columns = 3;
+            const spacing = 10.0;
+            const posterHeightPerWidth = 1.5;
+            const titleSpace = 42.0;
+            final cellWidth =
+                (constraints.maxWidth - spacing * (columns - 1)) / columns;
+            final aspectRatio =
+                cellWidth / (cellWidth * posterHeightPerWidth + titleSpace);
+            return GridView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemCount: related.length,
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: columns,
+                crossAxisSpacing: spacing,
+                mainAxisSpacing: spacing,
+                childAspectRatio: aspectRatio,
               ),
+              itemBuilder: (context, index) {
+                final item = related[index];
+                final posterUrl = item.logo ?? item.backdrop;
+                return ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: Material(
+                    color: _surfaceControl,
+                    child: InkWell(
+                      onTap: () {
+                        CatalogDetailNavigator.openDetails(
+                          context,
+                          item,
+                          store: store,
+                        );
+                      },
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Expanded(
+                            child: posterUrl != null && posterUrl.isNotEmpty
+                                ? HourTvArtwork(url: posterUrl)
+                                : const ColoredBox(
+                                    color: _surfaceControl,
+                                    child: Icon(Icons.tv_rounded, color: _line),
+                                  ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.fromLTRB(5, 5, 5, 6),
+                            child: Text(
+                              item.displayName,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 11.5,
+                                fontWeight: FontWeight.w600,
+                                height: 1.2,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              },
             );
           },
         ),
@@ -1056,9 +1277,9 @@ class _HourTvSeriesDetailPageState extends State<HourTvSeriesDetailPage> {
   // HERO: Backdrop cinematográfico
   // ─────────────────────────────────────────────────────────────────────────
   Widget _heroBackdrop() {
-    final backdrop = widget.series.backdrop;
+    final backdrop = _series.backdrop;
     final hasBackdrop = backdrop != null && backdrop.isNotEmpty;
-    final cover = widget.series.cover;
+    final cover = _series.cover;
     final url = hasBackdrop ? backdrop : cover;
 
     if (url == null || url.trim().isEmpty) {
@@ -1162,7 +1383,7 @@ class _HourTvSeriesDetailPageState extends State<HourTvSeriesDetailPage> {
                   child: ConstrainedBox(
                     constraints: BoxConstraints(maxWidth: tablet ? 700 : 900),
                     child: hourTvWideHeroWithPoster(
-                      posterUrl: widget.series.cover,
+                      posterUrl: _series.cover,
                       width: tablet ? 110 : 150,
                       info: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1194,13 +1415,13 @@ class _HourTvSeriesDetailPageState extends State<HourTvSeriesDetailPage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     HourTvDetailInfo(
-                      plot: widget.series.plot,
-                      director: widget.series.director,
-                      writer: widget.series.writer,
-                      genre: widget.series.genre,
-                      releaseDate: widget.series.releaseDate,
-                      year: widget.series.year,
-                      rating: widget.series.rating,
+                      plot: _series.plot,
+                      director: _series.director,
+                      writer: _series.writer,
+                      genre: _series.genre,
+                      releaseDate: _series.releaseDate,
+                      year: _series.year,
+                      rating: _series.rating,
                       duration: seasons.isEmpty ? null : '${seasons.length}',
                       durationLabel: 'Temporadas',
                     ),
@@ -1341,10 +1562,10 @@ class _HourTvSeriesDetailPageState extends State<HourTvSeriesDetailPage> {
         _heroTitle(52),
         const SizedBox(height: 10),
         _heroMeta(),
-        if ((widget.series.plot ?? '').trim().isNotEmpty) ...[
+        if ((_series.plot ?? '').trim().isNotEmpty) ...[
           const SizedBox(height: 12),
           Text(
-            widget.series.plot!,
+            _series.plot!,
             maxLines: 3,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(color: _textSecondary, height: 1.45),
@@ -1510,7 +1731,7 @@ class _HourTvSeriesDetailPageState extends State<HourTvSeriesDetailPage> {
   }
 
   Widget _heroTitle(double size) => Text(
-    SeriesTitleSanitizer.sanitize(widget.series.name),
+    SeriesTitleSanitizer.sanitize(_series.name),
     maxLines: 2,
     overflow: TextOverflow.ellipsis,
     style: TextStyle(
@@ -1526,8 +1747,8 @@ class _HourTvSeriesDetailPageState extends State<HourTvSeriesDetailPage> {
   );
 
   Widget _heroMeta() {
-    final rating = widget.series.rating?.trim();
-    final year = widget.series.year?.trim();
+    final rating = _series.rating?.trim();
+    final year = _series.year?.trim();
     final parts = <Widget>[
       if (rating != null && rating.isNotEmpty)
         Row(
@@ -1563,6 +1784,8 @@ class _HourTvSeriesDetailPageState extends State<HourTvSeriesDetailPage> {
           if (i > 0) const Text('•', style: TextStyle(color: _muted)),
           parts[i],
         ],
+        if (isCalendarAnime(widget.series))
+          HourTvAnimeStatusBadge(series: widget.series),
       ],
     );
   }

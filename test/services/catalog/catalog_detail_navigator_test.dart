@@ -259,6 +259,82 @@ void main() {
   );
 
   testWidgets(
+    'continuar viendo con el ID de un episodio abre la ficha de su anime',
+    (tester) async {
+      await db.catalogDao.upsertTitle(
+        LocalTitlesCompanion.insert(
+          id: 'anime_123',
+          mediaType: 'series',
+          title: 'Tokyo Revengers',
+          normalizedTitle: 'tokyo revengers',
+          createdAt: DateTime.now(),
+          updatedAt: DateTime.now(),
+        ),
+      );
+      await db.catalogDao.upsertSeason(
+        LocalSeasonsCompanion.insert(
+          id: 'anime_123_s1',
+          titleId: 'anime_123',
+          seasonNumber: 1,
+          name: const Value('Temporada 1'),
+        ),
+      );
+      await db.catalogDao.upsertEpisode(
+        LocalEpisodesCompanion.insert(
+          id: 'anime_123_e1',
+          seasonId: 'anime_123_s1',
+          episodeNumber: 1,
+          title: 'Episodio 1',
+        ),
+      );
+      await db.catalogDao.upsertSource(
+        LocalSourcesCompanion.insert(
+          id: 'anime_123_source',
+          episodeId: const Value('anime_123_e1'),
+          name: 'Fuente principal',
+          url: 'https://stream.example.com/anime/e1.mp4',
+        ),
+      );
+      final episodeCard = Channel(
+        name: 'Tokyo Revengers · Episodio 1',
+        url: 'catalog://anime_123_e1',
+        catalogTitleId: 'anime_123_e1',
+        forcedType: 'anime',
+      );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Builder(
+              builder: (context) => ElevatedButton(
+                onPressed: () => CatalogDetailNavigator.openDetails(
+                  context,
+                  episodeCard,
+                  repository: repo,
+                  fromContinueWatching: true,
+                ),
+                child: const Text('Continuar anime'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('Continuar anime'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+
+      final page = tester.widget<HourTvSeriesDetailPage>(
+        find.byType(HourTvSeriesDetailPage),
+      );
+      expect(page.series.seriesId, 'anime_123');
+      expect(
+        page.series.episodes?.single.url,
+        'https://stream.example.com/anime/e1.mp4',
+      );
+    },
+  );
+
+  testWidgets(
     'CatalogDetailNavigator ante fallo de hidratación muestra Reintentar y no navega',
     (tester) async {
       // Tarjeta con ID inexistente en Drift

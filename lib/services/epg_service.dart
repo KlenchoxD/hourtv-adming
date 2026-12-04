@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'dart:io' show gzip;
-import 'package:flutter/foundation.dart' show compute;
+
 import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
@@ -32,10 +32,9 @@ class EpgService {
         final gz = url.toLowerCase().endsWith('.gz');
         // Guías de varios MB: descarga (TLS), gunzip y regex en un isolate;
         // en el hilo principal trababan la app al arrancar.
-        final programs = await compute((_) async {
-          final bytes = await _fetchBytes(url);
-          return _parsePrograms(_decodeBody(bytes, gz), wanted, now);
-        }, null);
+        // ponytail: direct call — compute() async closures fail on iOS AOT.
+        final bytes = await _fetchBytes(url);
+        final programs = _parsePrograms(_decodeBody(bytes, gz), wanted, now);
         if (programs.isEmpty) continue;
         _mergeGuide(programs);
         _attach(channels, programs, now);

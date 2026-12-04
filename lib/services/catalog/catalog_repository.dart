@@ -104,6 +104,13 @@ class CatalogRepository extends ChangeNotifier {
     if (hasLocalData) {
       _status = CatalogRepositoryStatus.offlineReady;
       notifyListeners();
+      unawaited(
+        migrateProviderCatalog().catchError((Object error) {
+          debugPrint(
+            'Catalog: provider index migration failed (${error.runtimeType}).',
+          );
+        }),
+      );
       if (syncEngine != null) {
         unawaited(_triggerBackgroundSync());
       }
@@ -123,22 +130,42 @@ class CatalogRepository extends ChangeNotifier {
           notifyListeners();
           return _status;
         }
-      } catch (_) {
-        // Supabase caído o sin conectividad
+      } catch (error) {
+        debugPrint(
+          'Catalog: initial remote sync failed (${error.runtimeType}).',
+        );
       }
+    } else {
+      debugPrint(
+        'Catalog: remote sync unavailable (sync engine not configured).',
+      );
     }
 
     // 3. Fallback de emergencia a JSON/Payload si continúa vacía
     if (fallbackPayloadLoader != null) {
       try {
         final payload = await fallbackPayloadLoader!();
-        if (payload.channels.isNotEmpty || payload.series.isNotEmpty) {
+        if (payload.channels.isNotEmpty ||
+            payload.series.isNotEmpty ||
+            payload.xuperChannels.isNotEmpty) {
           await populateFromPayload(payload);
+          if (_hasOpenPlayer(payload)) {
+            await dao.setLastCatalogRevision(
+              1,
+              syncKey: 'openplayer_bundle_v1',
+            );
+          }
+          debugPrint(
+            'Catalog: local fallback imported '
+            '${payload.xuperChannels.length} Xuper titles.',
+          );
           _status = CatalogRepositoryStatus.offlineReady;
           notifyListeners();
           return _status;
         }
-      } catch (_) {}
+      } catch (error) {
+        debugPrint('Catalog: payload fallback failed (${error.runtimeType}).');
+      }
     } else if (fallbackJsonLoader != null) {
       try {
         final fallbackChannels = await fallbackJsonLoader!();
@@ -148,7 +175,9 @@ class CatalogRepository extends ChangeNotifier {
           notifyListeners();
           return _status;
         }
-      } catch (_) {}
+      } catch (error) {
+        debugPrint('Catalog: JSON fallback failed (${error.runtimeType}).');
+      }
     }
 
     _status = hasLocalData
@@ -156,6 +185,49 @@ class CatalogRepository extends ChangeNotifier {
         : CatalogRepositoryStatus.failed;
     notifyListeners();
     return _status;
+  }
+
+  bool _hasOpenPlayer(CatalogPayload payload) => payload.xuperChannels.any(
+    (item) =>
+        item.url.startsWith('https://openplayer.sbs/') ||
+        item.url.startsWith('openplayer:') ||
+        item.servers.any(
+          (s) =>
+              s.url.startsWith('https://openplayer.sbs/') ||
+              s.url.startsWith('openplayer:'),
+        ),
+  );
+
+  /// Top up existing installs once without replacing their catalog or user data.
+  Future<void> migrateProviderCatalog() async {
+    if (fallbackPayloadLoader == null ||
+        await dao.getLastCatalogRevision(syncKey: 'openplayer_bundle_v1') >=
+            1) {
+      return;
+    }
+    final payload = await fallbackPayloadLoader!();
+    if (!_hasOpenPlayer(payload)) return;
+    final progress = await dao.getLastCatalogRevision(
+      syncKey: 'openplayer_bundle_progress_v1',
+    );
+    for (
+      var start = progress;
+      start < payload.xuperChannels.length;
+      start += 200
+    ) {
+      final end = math.min(start + 200, payload.xuperChannels.length);
+      await populateFromPayload(
+        CatalogPayload(
+          xuperChannels: payload.xuperChannels.sublist(start, end),
+        ),
+      );
+      await dao.setLastCatalogRevision(
+        end,
+        syncKey: 'openplayer_bundle_progress_v1',
+      );
+      await Future<void>.delayed(Duration.zero);
+    }
+    await dao.setLastCatalogRevision(1, syncKey: 'openplayer_bundle_v1');
   }
 
   /// Ejecuta un ciclo de sincronización explícito notificando observadores.
@@ -185,6 +257,7 @@ class CatalogRepository extends ChangeNotifier {
       notifyListeners();
       return result;
     } catch (e) {
+      debugPrint('Catalog: requested sync failed (${e.runtimeType}).');
       final hasLocal = (await dao.getPage(limit: 1)).isNotEmpty;
       _status = hasLocal
           ? CatalogRepositoryStatus.offlineReady
@@ -204,8 +277,8 @@ class CatalogRepository extends ChangeNotifier {
         _status = CatalogRepositoryStatus.ready;
         notifyListeners();
       }
-    } catch (_) {
-      // En background no bloquea la navegación local
+    } catch (error) {
+      debugPrint('Catalog: background sync failed (${error.runtimeType}).');
     }
   }
 
@@ -233,20 +306,32 @@ class CatalogRepository extends ChangeNotifier {
         raw = await rootBundle.loadString(path);
       } catch (_) {}
     }
-    if (raw == null) return const CatalogPayload();
-    final isTestEnv =
-        !kIsWeb && Platform.environment.containsKey('FLUTTER_TEST');
-    return isTestEnv
-        ? _parseAssetFallbackPayloadInIsolate(raw)
-        : compute(_parseAssetFallbackPayloadInIsolate, raw);
-  }
-
-  static CatalogPayload _parseAssetFallbackPayloadInIsolate(String raw) {
-    return CatalogParser.parse(jsonDecode(raw), includeVod: false);
+    String? xuperRaw;
+    try {
+      xuperRaw = await rootBundle
+          .loadString('assets/data/provider_catalog.json')
+          .catchError(
+            (_) => rootBundle.loadString('assets/data/xuper_catalog.json'),
+          );
+    } catch (error) {
+      debugPrint(
+        'Catalog: bundled Xuper asset unavailable (${error.runtimeType}).',
+      );
+    }
+    return CatalogParser.parse(
+      jsonDecode(raw ?? '{}'),
+      includeVod: false,
+      xuperCatalog: xuperRaw == null ? null : jsonDecode(xuperRaw),
+    );
   }
 
   /// Puebla la base de datos Drift a partir de un CatalogPayload completo (películas + series + temporadas + episodios + fuentes).
   Future<void> populateFromPayload(CatalogPayload payload) async {
+    // Xuper titles resolve streams/episodes on demand; retain their stable IDs
+    // and xuper:// sources when importing into the paginated Drift catalog.
+    if (payload.xuperChannels.isNotEmpty) {
+      await _populateFromFallback(payload.xuperChannels);
+    }
     await dao.transaction(() async {
       final now = DateTime.now();
 
@@ -580,6 +665,15 @@ class CatalogRepository extends ChangeNotifier {
       episodes: episodeChannels,
       isFeatured: title.isFeatured,
     );
+  }
+
+  /// Acepta el ID de una serie o de uno de sus episodios guardados.
+  /// Continuar viendo guarda el ID del episodio, pero la ficha necesita la serie.
+  Future<XtreamSeries?> hydrateSeriesForTitleOrEpisode(String id) async {
+    final title = await dao.getTitleById(id);
+    final titleId = title == null ? await dao.getTitleIdForEpisode(id) : id;
+    if (titleId == null) return null;
+    return hydrateSeries(titleId);
   }
 
   LocalSourcesCompanion _sourceCompanionFromServer({

@@ -143,6 +143,50 @@ void main() {
       expect(payload.lists.single.mediaType, 'movie');
     });
 
+    test('maps Xuper metadata into browseable titles without stream URLs', () {
+      final payload = CatalogParser.parse(
+        const {'version': 1},
+        xuperCatalog: {
+          'schemaVersion': 1,
+          'items': [
+            {
+              'id': 'xuper:animes:42',
+              'mediaType': 'series',
+              'category': 'anime',
+              'title': 'Tokyo Story',
+              'year': '2026',
+              'rating': '8.2',
+              'duration': '24 min',
+              'synopsis': 'A short synopsis.',
+              'genres': [
+                'Anime',
+                33,
+                {'id': 1, 'name': 'Acción'},
+              ],
+              'poster': 'https://images.test/poster.jpg',
+              'backdrop': 'https://images.test/backdrop.jpg',
+            },
+          ],
+        },
+      );
+
+      expect(payload.channels, isEmpty);
+      expect(payload.xuperChannels, hasLength(1));
+      final item = payload.xuperChannels.single;
+      expect(item.type, MediaType.series);
+      expect(item.url, 'xuper://title/xuper%3Aanimes%3A42');
+      expect(item.name, 'Tokyo Story');
+      expect(item.year, '2026');
+      expect(item.genre, 'Anime, Acción');
+      expect(item.plot, 'A short synopsis.');
+      expect(item.logo, 'https://images.test/poster.jpg');
+      expect(item.backdrop, 'https://images.test/backdrop.jpg');
+      expect(item.servers, hasLength(1));
+      expect(item.servers.first.name, 'MovieZone');
+      expect(item.isDriftCatalog, isFalse);
+      expect(payload.series, isEmpty);
+    });
+
     test('keeps the legacy flat source format', () {
       final payload = CatalogParser.parse([
         {

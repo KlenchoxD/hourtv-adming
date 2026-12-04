@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'package:flutter/foundation.dart' show compute;
+
 import 'content_fingerprint.dart';
 import 'package:http/http.dart' as http;
 import '../models/channel.dart';
@@ -132,31 +132,30 @@ class M3UParserService {
       // Descarga + parseo en un isolate: el TLS y los MB de listas de
       // IPTV-org corrían en el mismo hilo que dibuja y recibe el scroll
       // (Flutter 3.29+ fusiona el hilo de UI con el de Android).
-      return await compute((_) async {
-        final response = await http
-            .get(Uri.parse(url), headers: {'User-Agent': ua})
-            .timeout(
-              const Duration(seconds: 30),
-              onTimeout: () => throw Exception('Tiempo de espera agotado'),
-            );
-        if (response.statusCode != 200) {
-          throw Exception('HTTP ${response.statusCode}');
-        }
-        final bytes = response.bodyBytes;
-        return (
-          channels: [
-            for (final channel in parseM3U(
-              _decodeBytes(bytes),
-              listName: listName,
-              genre: genre,
-              mediaType: mediaType,
-              userAgent: userAgent,
-            ))
-              channel..warmDerivedFields(),
-          ],
-          fingerprint: fingerprintBytes(bytes),
-        );
-      }, null);
+      // ponytail: direct call — compute() async closures fail on iOS AOT.
+      final response = await http
+          .get(Uri.parse(url), headers: {'User-Agent': ua})
+          .timeout(
+            const Duration(seconds: 30),
+            onTimeout: () => throw Exception('Tiempo de espera agotado'),
+          );
+      if (response.statusCode != 200) {
+        throw Exception('HTTP ${response.statusCode}');
+      }
+      final bytes = response.bodyBytes;
+      return (
+        channels: [
+          for (final channel in parseM3U(
+            _decodeBytes(bytes),
+            listName: listName,
+            genre: genre,
+            mediaType: mediaType,
+            userAgent: userAgent,
+          ))
+            channel..warmDerivedFields(),
+        ],
+        fingerprint: fingerprintBytes(bytes),
+      );
     } catch (e) {
       throw Exception('Error cargando M3U: $e');
     }

@@ -24,6 +24,7 @@ import '../new_ui/hourtv_settings_language_page.dart';
 import '../new_ui/hourtv_settings_page.dart';
 import '../new_ui/hourtv_settings_parental_page.dart';
 import '../new_ui/hourtv_settings_playback_page.dart';
+import '../services/anime1v_service.dart';
 import '../services/catalog_presentation_index.dart';
 import '../services/content_store.dart';
 import '../services/device_type.dart';
@@ -36,6 +37,7 @@ import 'hourtv_compact_filter_selector.dart';
 import 'hourtv_genre_service.dart';
 import 'hourtv_mobile_components.dart';
 import 'hourtv_mobile_theme.dart';
+import 'hourtv_anime_calendar_page.dart';
 import '../services/recommendations/recommendation_engine.dart';
 import '../services/catalog/catalog_dtos.dart';
 import '../services/catalog/catalog_repository.dart';
@@ -161,7 +163,7 @@ class _HourTvMobileShellState extends State<HourTvMobileShell>
   Object? _indexBuildTicket;
 
   List<Channel> get _allContent {
-    final currentVisibleAll = store.visibleAll;
+    final currentVisibleAll = store.visibleCatalog;
     final currentFavCount = store.favorites.length;
     final currentVisibleSeries = store.visibleSeries;
 
@@ -209,7 +211,10 @@ class _HourTvMobileShellState extends State<HourTvMobileShell>
           _memoizedIndex = index;
           // Misma regla que al abrir (destacados + relleno), para que el
           // carrusel no cambie de orden cuando llega el índice.
-          final featured = _quickFeatured(content);
+          final featured = _quickFeatured(
+            content,
+            recentlyWatched: store.continueWatching,
+          );
           // Mismos títulos: se conserva la lista para no reiniciar el carrusel.
           if (!_sameUrls(featured, _memoizedFeatured)) {
             _memoizedFeatured = featured;
@@ -242,15 +247,22 @@ class _HourTvMobileShellState extends State<HourTvMobileShell>
     // solo cuando esté listo (ver _scheduleIndexRebuild).
     // Sin esperar al índice: el hero llegaba tarde y empujaba todo el
     // Inicio hacia abajo justo al abrir. Filtrar es barato (sin normalizar).
-    return _memoizedFeatured ??= _quickFeatured(_allContent);
+    return _memoizedFeatured ??= _quickFeatured(
+      _allContent,
+      recentlyWatched: store.continueWatching,
+    );
   }
 
   static const _heroSlots = 5;
 
-  /// Como Xuper, siempre 5 en el banner: primero lo marcado "Destacado" en
-  /// el panel; si hay menos, se completa con los estrenos más recientes que
-  /// tengan imagen horizontal. Nunca entra algo sin imagen o sin fuente.
-  static List<Channel> _quickFeatured(List<Channel> content) {
+  /// Siempre 5 en el banner. Prioridad:
+  /// 1. Contenido que el usuario está viendo (continueWatching con backdrop).
+  /// 2. Lo marcado "Destacado" en el panel.
+  /// 3. Estrenos más recientes con imagen horizontal.
+  static List<Channel> _quickFeatured(
+    List<Channel> content, {
+    List<Channel> recentlyWatched = const [],
+  }) {
     bool heroReady(Channel c) =>
         c.type != MediaType.live &&
         (c.backdrop ?? '').trim().isNotEmpty &&
@@ -264,27 +276,46 @@ class _HourTvMobileShellState extends State<HourTvMobileShell>
           : a.name.toLowerCase().compareTo(b.name.toLowerCase());
     }
 
+    final urls = <String>{};
+    final result = <Channel>[];
+
+    // 1. Recently watched items (up to 2 so the banner stays fresh).
+    for (final c in recentlyWatched) {
+      if (result.length >= 2) break;
+      if (heroReady(c) && urls.add(c.url)) result.add(c);
+    }
+
+    // 2. Curated (panel "Destacado").
     final curated = [
       for (final c in content)
-        if (c.isFeatured && heroReady(c)) c,
+        if (c.isFeatured && heroReady(c) && !urls.contains(c.url)) c,
     ]..sort(newestFirst);
-    if (curated.length >= _heroSlots) {
-      return curated.take(_heroSlots).toList(growable: false);
+    for (final c in curated) {
+      if (result.length >= _heroSlots) break;
+      if (urls.add(c.url)) result.add(c);
     }
-    // Relleno: los que el panel marcó "estrenos" primero, luego por año.
+    if (result.length >= _heroSlots) {
+      return result.take(_heroSlots).toList(growable: false);
+    }
+
+    // 3. Fill: premieres first, then by year.
     bool isPremiere(Channel c) =>
         c.categories.any((cat) => cat.toLowerCase() == 'estrenos');
     final fill =
         [
           for (final c in content)
-            if (!c.isFeatured && heroReady(c)) c,
+            if (!c.isFeatured && heroReady(c) && !urls.contains(c.url)) c,
         ]..sort((a, b) {
           final premiere = (isPremiere(a) ? 0 : 1).compareTo(
             isPremiere(b) ? 0 : 1,
           );
           return premiere != 0 ? premiere : newestFirst(a, b);
         });
-    return [...curated, ...fill.take(_heroSlots - curated.length)];
+    for (final c in fill) {
+      if (result.length >= _heroSlots) break;
+      if (urls.add(c.url)) result.add(c);
+    }
+    return result;
   }
 
   void _openDetails(Channel channel, {bool fromContinueWatching = false}) {
@@ -323,13 +354,11 @@ class _HourTvMobileShellState extends State<HourTvMobileShell>
   }
 
   void _openSetting(BuildContext context, String label) {
-    if (label == 'Historial') {
-      // Es la pestaña Historial de Mi Biblioteca (con sus filtros).
-      HourTvMobileLibrary.openTab.value = 'Historial';
-      _setDestination(HourTvMobileDestination.library);
-      return;
-    }
     final page = switch (label) {
+      'Calendario de anime' => HourTvAnimeCalendarPage(
+        store: store,
+        onOpenAnime: (series) => _openDetails(hourTvSeriesChannel(series)),
+      ),
       'Reproducción y calidad' => const HourTvPlaybackSettingsPage(),
       'Idioma y subtítulos' => const HourTvLanguageSettingsPage(),
       'Control parental' => const HourTvParentalSettingsPage(),
@@ -396,6 +425,9 @@ class _HourTvMobileShellState extends State<HourTvMobileShell>
         listenable: Listenable.merge([store, _indexRevision]),
         builder: (context, _) => HourTvMobileSearch(
           content: _allContent,
+          animeContent: [
+            for (final s in store.visibleAnimeApiSeries) hourTvSeriesChannel(s),
+          ],
           presentationIndex: _memoizedIndex,
           indexPending: _memoizedIndex == null && _indexBuildTicket != null,
           onOpen: _openDetails,
@@ -527,19 +559,6 @@ class _HourTvMobileHomeState extends State<HourTvMobileHome> {
   List<(String, int)> _topLiked = const [];
   Object? _mostLikedSource;
   List<Channel> _mostLikedCache = const [];
-  Object? _publishedSeriesSource;
-  List<Channel> _publishedSeriesCache = const [];
-
-  List<Channel> _publishedSeriesFor(List<Channel> allContent) {
-    if (identical(_publishedSeriesSource, allContent)) {
-      return _publishedSeriesCache;
-    }
-    _publishedSeriesSource = allContent;
-    _publishedSeriesCache = List<Channel>.unmodifiable(
-      allContent.where((item) => item.type == MediaType.series),
-    );
-    return _publishedSeriesCache;
-  }
 
   Future<void> _loadTopLiked() async {
     final top = await LikesService.topLiked();
@@ -587,7 +606,7 @@ class _HourTvMobileHomeState extends State<HourTvMobileHome> {
       return _memoizedFallbackFeatured!;
     }
     _lastAllContentRef = allContent;
-    _memoizedFallbackFeatured = const [];
+    // Keep the last complete hero until its replacement index is ready.
     compute(CatalogPresentationIndex.build, allContent)
         .then((index) {
           if (!mounted || !identical(_lastAllContentRef, allContent)) return;
@@ -596,7 +615,7 @@ class _HourTvMobileHomeState extends State<HourTvMobileHome> {
         .catchError((Object error) {
           debugPrint('Featured index failed: ${error.runtimeType}');
         });
-    return const [];
+    return _memoizedFallbackFeatured ?? const [];
   }
 
   @override
@@ -722,7 +741,7 @@ class _HourTvMobileHomeState extends State<HourTvMobileHome> {
 
   @override
   Widget build(BuildContext context) {
-    final continueWatching = widget.store.continueWatching;
+    final continueWatching = widget.store.continueWatchingEntries;
     final activeProfile = StorageService.getSetting(
       'activeProfile',
       defaultValue: 'Invitado',
@@ -744,10 +763,9 @@ class _HourTvMobileHomeState extends State<HourTvMobileHome> {
     final effectiveMovies = publishedMovies.isNotEmpty || !canUseDriftFallback
         ? publishedMovies
         : driftMovies;
-    // Mantén la identidad mientras no cambie el catálogo: _mostLiked usa
-    // esta referencia para no volver a rankear miles de títulos en cada
-    // rebuild de Inicio (por ejemplo, cuando el store notifica paginación).
-    final publishedSeries = _publishedSeriesFor(widget.allContent);
+    final publishedSeries = widget.allContent
+        .where((item) => item.type == MediaType.series)
+        .toList(growable: false);
     final effectiveSeries = publishedSeries.isNotEmpty || !canUseDriftFallback
         ? publishedSeries
         : driftSeries;
@@ -763,14 +781,16 @@ class _HourTvMobileHomeState extends State<HourTvMobileHome> {
             driftSeries.isEmpty);
 
     final isLoading =
-        (_moviesPageSource != null &&
-            _moviesPageSource!.isLoading &&
-            driftMovies.isEmpty &&
-            driftSeries.isEmpty) ||
-        (widget.store.loading &&
-            widget.movies.isEmpty &&
-            driftMovies.isEmpty &&
-            driftSeries.isEmpty);
+        effectiveMovies.isEmpty &&
+        effectiveSeries.isEmpty &&
+        ((_moviesPageSource != null &&
+                _moviesPageSource!.isLoading &&
+                driftMovies.isEmpty &&
+                driftSeries.isEmpty) ||
+            (widget.store.loading &&
+                widget.movies.isEmpty &&
+                driftMovies.isEmpty &&
+                driftSeries.isEmpty));
 
     return NotificationListener<ScrollNotification>(
       onNotification: (notification) {
@@ -793,14 +813,7 @@ class _HourTvMobileHomeState extends State<HourTvMobileHome> {
                 onAvatarTap: widget.onProfile,
                 profileName: activeProfile,
                 avatarSeed: StorageService.activeProfileAvatarId,
-                trailing: IconButton(
-                  tooltip: 'Buscar',
-                  onPressed: widget.onSearch,
-                  icon: const Icon(
-                    Icons.search_rounded,
-                    color: HourTvMobileTokens.textSecondary,
-                  ),
-                ),
+                trailing: HourTvHeaderSearchButton(onPressed: widget.onSearch),
               ),
             ),
           if (hasError)
@@ -907,10 +920,12 @@ class _HourTvMobileHomeState extends State<HourTvMobileHome> {
                   storageKey: 'hourtv-home-continue-watching',
                   itemCount: continueWatching.length,
                   itemBuilder: (_, index, width) {
-                    final item = continueWatching[index];
+                    final entry = continueWatching[index];
+                    final item = entry.channel;
                     return HourTvPosterCard(
                       key: ValueKey('continue-${item.url}'),
                       channel: item,
+                      artworkUrl: entry.posterUrl,
                       width: width,
                       progress: item.progressFraction,
                       secondaryProgressLabel: remainingLabel(item),
@@ -928,7 +943,6 @@ class _HourTvMobileHomeState extends State<HourTvMobileHome> {
                 sliver: SliverToBoxAdapter(
                   child: HourTvSectionHeader(
                     title: 'Recomendado para ti',
-                    actionLabel: _recommendations.first.reason,
                   ),
                 ),
               ),
@@ -983,8 +997,9 @@ class _HourTvMobileHomeState extends State<HourTvMobileHome> {
       ('Lo que más gusta', _mostLiked(effectiveMovies, effectiveSeries)),
       ('Películas', effectiveMovies),
       ('Series', effectiveSeries),
-      if (genreRowsReady) ...[
+      if (genreRowsReady || widget.store.anime.isNotEmpty)
         ('Animes', widget.store.anime),
+      if (genreRowsReady) ...[
         ('K-Drama', widget.store.kDramas),
         ('Tendencia', widget.store.trending),
       ],
@@ -1148,7 +1163,6 @@ class _HeroCarouselState extends State<_HeroCarousel> {
   final _controller = PageController();
   Timer? _timer;
   var _page = 0;
-  var _markedFirstHeroFrame = false;
 
   @override
   void initState() {
@@ -1220,12 +1234,6 @@ class _HeroCarouselState extends State<_HeroCarousel> {
   @override
   Widget build(BuildContext context) {
     if (widget.channels.isEmpty) return const SizedBox.shrink();
-    if (!_markedFirstHeroFrame) {
-      _markedFirstHeroFrame = true;
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) HourTvStartupCover.markHeroFrameVisible();
-      });
-    }
     if (hourTvWideLayout(context)) return _desktop(context);
     // Antes 430px fijos en _HourTvHero: en pantallas cortas (celulares de
     // gama media/baja) ocupaba demasiado del alto visible y el titulo/
@@ -1736,15 +1744,6 @@ class _HourTvHero extends StatelessWidget {
         HourTvArtwork(
           url: channel.backdrop ?? channel.logo,
           asset: 'assets/figma/phase-3-1/hero-el-ultimo-amanecer.png',
-          placeholder: const DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [Color(0xFF18211D), Color(0xFF080A09)],
-              ),
-            ),
-          ),
           alignment: Alignment.topCenter,
           variant: ImageResolutionVariant.heroBackdrop,
           memCacheWidth: 780,
@@ -1785,6 +1784,7 @@ class HourTvMobileSearch extends StatefulWidget {
     super.key,
     required this.content,
     required this.onOpen,
+    this.animeContent = const [],
     this.presentationIndex,
     this.indexPending = false,
     this.historyStore,
@@ -1793,6 +1793,7 @@ class HourTvMobileSearch extends StatefulWidget {
     this.authoritativeCatalog = false,
   });
   final List<Channel> content;
+  final List<Channel> animeContent;
   final ValueChanged<Channel> onOpen;
   final CatalogPresentationIndex? presentationIndex;
   final bool indexPending;
@@ -1818,6 +1819,11 @@ class _HourTvMobileSearchState extends State<HourTvMobileSearch> {
   List<Channel> _currentResults = const [];
   int _queryGeneration = 0;
   Timer? _debounce;
+  Timer? _animeSearchDebounce;
+  int _animeSearchTicket = 0;
+  String _liveAnimeQuery = '';
+  List<Channel> _liveAnimeResults = const [];
+  bool _liveAnimeSearching = false;
   List<String> _history = const <String>[];
   var _query = '';
   var _type = 'Todo';
@@ -1923,6 +1929,8 @@ class _HourTvMobileSearchState extends State<HourTvMobileSearch> {
       }
       _query = controller.text.trim();
       _executeSearchSync();
+    } else if (!identical(widget.animeContent, oldWidget.animeContent)) {
+      _cachedGenres = _availableGenresForType(_type);
     }
   }
 
@@ -1955,6 +1963,7 @@ class _HourTvMobileSearchState extends State<HourTvMobileSearch> {
   @override
   void dispose() {
     _debounce?.cancel();
+    _animeSearchDebounce?.cancel();
     controller.dispose();
     _scrollController
       ..removeListener(_onScroll)
@@ -1993,6 +2002,142 @@ class _HourTvMobileSearchState extends State<HourTvMobileSearch> {
     sort: _toCatalogSort(_sort),
   );
 
+  bool get _allowsAnimeApi => _type == 'Todo' || _type == 'Anime';
+
+  void _scheduleLiveAnimeSearch(String queryText, {bool immediate = false}) {
+    _animeSearchDebounce?.cancel();
+    final trimmed = queryText.trim();
+    if (!_allowsAnimeApi || trimmed.length < 2) {
+      if (_liveAnimeSearching ||
+          _liveAnimeResults.isNotEmpty ||
+          _liveAnimeQuery.isNotEmpty) {
+        setState(() {
+          _animeSearchTicket++;
+          _liveAnimeSearching = false;
+          _liveAnimeQuery = '';
+          _liveAnimeResults = const [];
+        });
+      }
+      return;
+    }
+
+    final normalized = trimmed.toLowerCase();
+    if (_liveAnimeQuery == normalized && !_liveAnimeSearching) return;
+
+    final ticket = ++_animeSearchTicket;
+    setState(() {
+      _liveAnimeSearching = true;
+    });
+
+    Future<void> runSearch() async {
+      try {
+        final raw = await Anime1vService.instance.searchAnime(trimmed);
+        final filteredSeries = ParentalControlService.filterSeries(raw);
+        for (final item in filteredSeries) {
+          ContentStore.instance.rememberAnimeApiSeries(item);
+        }
+        final channels = [
+          for (final s in filteredSeries) hourTvSeriesChannel(s),
+        ];
+        if (!mounted || ticket != _animeSearchTicket) return;
+        setState(() {
+          _liveAnimeQuery = normalized;
+          _liveAnimeResults = channels;
+          _liveAnimeSearching = false;
+        });
+      } catch (_) {
+        if (!mounted || ticket != _animeSearchTicket) return;
+        setState(() {
+          _liveAnimeSearching = false;
+        });
+      }
+    }
+
+    if (immediate) {
+      unawaited(runSearch());
+    } else {
+      _animeSearchDebounce = Timer(
+        const Duration(milliseconds: 280),
+        runSearch,
+      );
+    }
+  }
+
+  static String _normalizedTitleKey(Channel channel) =>
+      HourTvGenreService.normalize(channel.displayName);
+
+  bool _matchesQueryAndGenre(Channel channel, String queryLower) {
+    if (queryLower.isNotEmpty) {
+      final hay = '${channel.displayName} ${channel.genre ?? ''}'.toLowerCase();
+      final tokens = queryLower
+          .split(RegExp(r'\s+'))
+          .where((t) => t.isNotEmpty);
+      for (final token in tokens) {
+        if (!hay.contains(token)) return false;
+      }
+    }
+    if (_genre != HourTvGenreService.defaultGenre) {
+      final selectedNorm = HourTvGenreService.normalize(_genre);
+      final genres = [
+        ...?channel.genre?.split(','),
+        ...channel.categories,
+      ].map(HourTvGenreService.normalize);
+      if (!genres.contains(selectedNorm)) return false;
+    }
+    return true;
+  }
+
+  List<Channel> _mergeWithAnimeResults(List<Channel> baseResults) {
+    if (!_allowsAnimeApi) return baseResults;
+    final queryLower = _query.trim().toLowerCase();
+    final includeCatalogAnime = _type == 'Anime' || queryLower.isNotEmpty;
+    final liveMatches = _liveAnimeQuery == queryLower && queryLower.length >= 2
+        ? _liveAnimeResults
+              .where((c) => _matchesQueryAndGenre(c, queryLower))
+              .toList(growable: false)
+        : const <Channel>[];
+    final catalogAnimeMatches = includeCatalogAnime
+        ? widget.animeContent
+              .where((c) => _matchesQueryAndGenre(c, queryLower))
+              .toList(growable: false)
+        : const <Channel>[];
+
+    if (liveMatches.isEmpty && catalogAnimeMatches.isEmpty) {
+      return baseResults;
+    }
+
+    final merged = <Channel>[];
+    final seen = <String>{};
+    void addUnique(Channel ch) {
+      if (seen.add(_normalizedTitleKey(ch))) {
+        merged.add(ch);
+      }
+    }
+
+    if (_type == 'Anime') {
+      for (final ch in liveMatches) {
+        addUnique(ch);
+      }
+      for (final ch in catalogAnimeMatches) {
+        addUnique(ch);
+      }
+      for (final ch in baseResults) {
+        addUnique(ch);
+      }
+    } else {
+      for (final ch in baseResults) {
+        addUnique(ch);
+      }
+      for (final ch in liveMatches) {
+        addUnique(ch);
+      }
+      for (final ch in catalogAnimeMatches) {
+        addUnique(ch);
+      }
+    }
+    return merged;
+  }
+
   void _executeSearchSync() {
     final currentGen = ++_queryGeneration;
     final results = _index?.search(_currentQuery()) ?? const <Channel>[];
@@ -2011,6 +2156,7 @@ class _HourTvMobileSearchState extends State<HourTvMobileSearch> {
       if (!mounted || currentGen != _queryGeneration) return;
       _query = value.trim();
       _visibleCount = _initialVisible;
+      _scheduleLiveAnimeSearch(_query);
       if (_driftPageSource != null) _executeDriftSearch();
       final index = _index;
       if (index == null) {
@@ -2059,6 +2205,7 @@ class _HourTvMobileSearchState extends State<HourTvMobileSearch> {
         _executeDriftSearch();
       }
     });
+    _scheduleLiveAnimeSearch(queryText, immediate: true);
     debugPrint(
       '[PERF_SEARCH] QUERY_SUBMITTED: "$queryText" time=${DateTime.now().millisecondsSinceEpoch}',
     );
@@ -2084,7 +2231,7 @@ class _HourTvMobileSearchState extends State<HourTvMobileSearch> {
       }
       return;
     }
-    final total = _currentResults.length;
+    final total = _mergeWithAnimeResults(_currentResults).length;
     if (_visibleCount >= total) return;
     setState(() {
       _visibleCount = math.min(_visibleCount + _revealStep, total);
@@ -2110,6 +2257,7 @@ class _HourTvMobileSearchState extends State<HourTvMobileSearch> {
         _executeDriftSearch();
       }
     });
+    _scheduleLiveAnimeSearch(_query, immediate: true);
   }
 
   void _onGenreChanged(String newGenre) {
@@ -2160,7 +2308,7 @@ class _HourTvMobileSearchState extends State<HourTvMobileSearch> {
     final bool useDrift = _useDriftForVisibleResults;
     final List<Channel> resultsList = useDrift
         ? _cachedDriftResults
-        : _currentResults;
+        : _mergeWithAnimeResults(_currentResults);
     final visible = useDrift
         ? resultsList
         : resultsList.take(_visibleCount).toList(growable: false);
@@ -2367,7 +2515,7 @@ class _HourTvMobileSearchState extends State<HourTvMobileSearch> {
             ),
           ),
         ),
-        if (_index == null && !useDrift)
+        if (_index == null && !useDrift && resultsList.isEmpty)
           SliverFillRemaining(
             hasScrollBody: false,
             child: Center(
@@ -2391,7 +2539,9 @@ class _HourTvMobileSearchState extends State<HourTvMobileSearch> {
               ),
             ),
           )
-        else if (useDrift && _driftPageSource!.isLoading && resultsList.isEmpty)
+        else if (((useDrift && _driftPageSource!.isLoading) ||
+                _liveAnimeSearching) &&
+            resultsList.isEmpty)
           const SliverFillRemaining(
             hasScrollBody: false,
             child: Center(
@@ -2955,7 +3105,7 @@ class _HourTvMobileLibraryState extends State<HourTvMobileLibrary> {
   @override
   Widget build(BuildContext context) {
     final items = _items;
-    if (kIsWeb)
+    if (kIsWeb) {
       return HourTvWebLibrary(
         items: _tabItems,
         tab: tab,
@@ -2966,6 +3116,7 @@ class _HourTvMobileLibraryState extends State<HourTvMobileLibrary> {
         onOpen: widget.onOpen,
         onRemove: (c) => unawaited(widget.store.toggleFavorite(c)),
       );
+    }
     final wide = hourTvWideLayout(context);
     final pad = wide ? hourTvDesktopPadding(context) : 16.0;
     return CustomScrollView(
@@ -3130,7 +3281,11 @@ class HourTvMobileProfile extends StatelessWidget {
           'Cuenta',
           email ?? 'Iniciar sesión o crear cuenta',
         ),
-      (Icons.history_rounded, 'Historial', 'Películas y episodios que viste'),
+      (
+        Icons.calendar_month_rounded,
+        'Calendario de anime',
+        'Emisiones y próximos episodios',
+      ),
       (
         Icons.high_quality_outlined,
         'Reproducción y calidad',

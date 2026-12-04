@@ -1,3 +1,6 @@
+import 'provider_channel_merge.dart';
+import 'xuper_metadata_overrides.dart';
+import 'catalog/catalog_repository.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io' show File, Platform;
@@ -13,12 +16,15 @@ import 'storage_service.dart';
 import 'm3u_parser_service.dart';
 import 'parental_control_service.dart';
 import 'xtream_service.dart';
+import 'series_channel_projection.dart';
 import 'stalker_service.dart';
 import 'catalog_parser.dart';
+import 'catalog/catalog_legacy_duplicate_filter.dart';
 import 'epg_service.dart';
 import 'content_fingerprint.dart';
 import 'tmdb_service.dart';
 import 'supabase_bootstrap.dart';
+import 'anime1v_service.dart';
 import '../new_ui/hourtv_web_live_policy.dart';
 
 /// Agrupacion de canales por país (para el selector EN VIVO).
@@ -41,6 +47,13 @@ enum CatalogLoadPhase {
   failed,
 }
 
+/// A resume tile's artwork is independent of its playable episode identity.
+class ContinueWatchingEntry {
+  const ContinueWatchingEntry({required this.channel, required this.posterUrl});
+  final Channel channel;
+  final String? posterUrl;
+}
+
 class CatalogReadiness {
   const CatalogReadiness(this.phase, {this.message, this.canRetry = false});
   final CatalogLoadPhase phase;
@@ -59,12 +72,21 @@ class ContentStore extends ChangeNotifier {
   ContentStore._();
   static final ContentStore instance = ContentStore._();
 
-  /// Sube este número cuando cambien las listas por defecto para refrescarlas
-  /// sin borrar las fuentes que el usuario haya agregado.
-  static const int defaultsVersion = 9;
+  /// La versión 10 elimina las fuentes personales M3U/Xtream heredadas y
+  /// conserva las listas base administradas por HourTV.
+  static const int defaultsVersion = 10;
 
   List<Channel> all = [];
+  List<Channel> xuperCatalog = [];
+  Map<String, dynamic> xuperMetadataOverrides = const {};
   List<XtreamSeries> series = [];
+  List<XtreamSeries> animeApiSeries = [];
+  final Map<String, XtreamSeries> _extraAnimeApiSeries = {};
+  List<XtreamSeries>? _visibleAnimeApiCache;
+  Object? _visibleAnimeApiSource;
+  int _visibleAnimeApiLength = -1;
+  int _visibleAnimeApiMode = -1;
+  Future<void>? _animeApiLoadInFlight;
   List<CountryBucket> countries = [];
   bool _legacyLoading = false;
   // Web-only readiness: a cached movie catalogue does not mean TV lists
@@ -110,7 +132,11 @@ class ContentStore extends ChangeNotifier {
     _initialReadyCompleter = Completer<void>();
     _readiness = const CatalogReadiness(CatalogLoadPhase.restoringSession);
     all = [];
+    xuperCatalog = [];
+    xuperMetadataOverrides = const {};
     series = [];
+    animeApiSeries = [];
+    _extraAnimeApiSeries.clear();
     countries = [];
     _started = false;
     _refreshing = false;
@@ -122,7 +148,22 @@ class ContentStore extends ChangeNotifier {
     error = null;
     failedSourceNames = {};
     _visibleSeriesCache = null;
+    _visibleXuperCache = null;
+    _visibleXuperSource = null;
+    _visibleXuperLength = -1;
+    _visibleXuperMode = -1;
+    _visibleCatalogCache = null;
+    _visibleCatalogBase = null;
+    _visibleCatalogXuper = null;
+    _visibleCatalogMode = -1;
+    _visibleAnimeApiCache = null;
+    _visibleAnimeApiSource = null;
+    _visibleAnimeApiLength = -1;
+    _visibleAnimeApiMode = -1;
+    _animeApiLoadInFlight = null;
     _genreCategoryCache.clear();
+    _genreAnimeSource = null;
+    _genreAnimeLength = -1;
     _trendingCache = null;
     _catalogFromSnapshot = false;
     _snapshotFingerprint = null;
@@ -146,7 +187,7 @@ class ContentStore extends ChangeNotifier {
 
   Future<void> reload() async {
     _started = true;
-    await load();
+    await load(refreshAnime: true);
   }
 
   Future<void> retry({
@@ -192,6 +233,7 @@ class ContentStore extends ChangeNotifier {
     Future<List<Channel>> Function()? remoteLoader,
     Future<CatalogPayload> Function()? startupSnapshotLoader,
     Duration remoteTimeout = const Duration(seconds: 10),
+    bool refreshAnime = false,
   }) async {
     error = null;
     if (kIsWeb) _webLiveLoading = true;
@@ -204,6 +246,9 @@ class ContentStore extends ChangeNotifier {
     );
     final needsCatalogMigration =
         storedPipelineVersion != _catalogPipelineVersion;
+    var cachedChannelsForOffline = <Channel>[];
+    var cachedSeriesForOffline = <XtreamSeries>[];
+    var restoredOfflineCache = false;
 
     // Stale-while-revalidate: restaura primero el último resultado parseado.
     // Ninguna petición HTTP forma parte de la ruta del primer render.
@@ -218,6 +263,8 @@ class ContentStore extends ChangeNotifier {
           : StorageService.loadSeries();
       final cachedChannels = await cachedChannelsFuture;
       final cachedSeries = await cachedSeriesFuture;
+      cachedChannelsForOffline = cachedChannels;
+      cachedSeriesForOffline = cachedSeries;
       final cachedVodIsCurrent = !needsCatalogMigration;
       final cachedLiveChannels = cachedChannels
           .where((channel) => channel.type == MediaType.live)
@@ -252,6 +299,9 @@ class ContentStore extends ChangeNotifier {
             (remoteLoader != null || startupSnapshotLoader != null))
         ? const _AssetSources([], [], [], [])
         : await _loadAssetSources(ignoreRemoteCache: needsCatalogMigration);
+    if (localSources.xuperChannels.isNotEmpty) {
+      xuperCatalog = List<Channel>.unmodifiable(localSources.xuperChannels);
+    }
     if (localSources.isAuthoritativeSnapshot) {
       _hasAuthoritativeAdminSnapshot = true;
       final cachedLive = all
@@ -276,7 +326,7 @@ class ContentStore extends ChangeNotifier {
     if (series.isEmpty && localSources.series.isNotEmpty) {
       series = localSources.series;
     }
-    if (all.isNotEmpty || series.isNotEmpty) {
+    if (all.isNotEmpty || series.isNotEmpty || xuperCatalog.isNotEmpty) {
       _recomputeCountries();
     }
     if (kIsWeb && all.any((channel) => channel.type == MediaType.live)) {
@@ -298,7 +348,7 @@ class ContentStore extends ChangeNotifier {
         _legacyLoading = false;
         notifyListeners();
       } catch (e) {
-        if (all.isNotEmpty || series.isNotEmpty) {
+        if (all.isNotEmpty || series.isNotEmpty || xuperCatalog.isNotEmpty) {
           _setReadiness(
             const CatalogReadiness(
               CatalogLoadPhase.offlineReady,
@@ -330,12 +380,6 @@ class ContentStore extends ChangeNotifier {
     // successful result and must clear any remaining old VOD.
     final isNativeTest =
         !kIsWeb && Platform.environment.containsKey('FLUTTER_TEST');
-    if (needsCatalogMigration) {
-      // A pre-migration Drift database may contain prototype titles. Until
-      // this build validates the panel snapshot, do not surface those rows as
-      // an offline fallback; retry the remote catalog instead.
-      _hasAuthoritativeAdminSnapshot = true;
-    }
     var startupSnapshotLoaded = false;
     if (!kIsWeb &&
         !isInitialReady &&
@@ -350,6 +394,7 @@ class ContentStore extends ChangeNotifier {
                           payload.epgUrls,
                           payload.channels,
                           payload.series,
+                          xuperChannels: payload.xuperChannels,
                           isAuthoritativeSnapshot: true,
                         ),
                       )
@@ -357,8 +402,12 @@ class ContentStore extends ChangeNotifier {
                 .timeout(remoteTimeout);
         if (refreshed.isAuthoritativeSnapshot ||
             refreshed.channels.isNotEmpty ||
-            refreshed.series.isNotEmpty) {
+            refreshed.series.isNotEmpty ||
+            refreshed.xuperChannels.isNotEmpty) {
           localSources = refreshed;
+          if (refreshed.xuperChannels.isNotEmpty) {
+            xuperCatalog = List<Channel>.unmodifiable(refreshed.xuperChannels);
+          }
           final live = all
               .where((channel) => channel.type == MediaType.live)
               .toList(growable: false);
@@ -388,16 +437,48 @@ class ContentStore extends ChangeNotifier {
         debugPrint(
           '[CatalogFetch] No se pudo validar el snapshot al iniciar: $exception',
         );
-        // Offline remains usable with the last published snapshot/cache.
+        // If the panel is unreachable during a pipeline migration, preserve
+        // the last usable cache after filtering removed archive entries. A
+        // later successful authoritative snapshot will replace it.
+        if (needsCatalogMigration && !_hasAuthoritativeAdminSnapshot) {
+          all = _restoreOfflineCache(
+            cachedChannelsForOffline,
+            currentChannels: all,
+          );
+          series = cachedSeriesForOffline;
+          restoredOfflineCache = all.isNotEmpty || series.isNotEmpty;
+          if (restoredOfflineCache) _recomputeCountries();
+        }
       }
     }
 
     // Con snapshot local válido, Home aparece de inmediato y la revalidación
     // remota empieza sin la antigua espera de 20 s que dejaba visibles títulos
     // ya borrados del panel durante demasiado tiempo.
-    if (all.isNotEmpty || series.isNotEmpty) {
-      _setReadiness(const CatalogReadiness(CatalogLoadPhase.buildingHome));
-      _setReadiness(const CatalogReadiness(CatalogLoadPhase.ready));
+    if (needsCatalogMigration &&
+        !_hasAuthoritativeAdminSnapshot &&
+        (cachedChannelsForOffline.isNotEmpty ||
+            cachedSeriesForOffline.isNotEmpty)) {
+      all = _restoreOfflineCache(
+        cachedChannelsForOffline,
+        currentChannels: all,
+      );
+      series = cachedSeriesForOffline;
+      restoredOfflineCache = all.isNotEmpty || series.isNotEmpty;
+      if (restoredOfflineCache) _recomputeCountries();
+    }
+    if (all.isNotEmpty || series.isNotEmpty || xuperCatalog.isNotEmpty) {
+      if (restoredOfflineCache) {
+        _setReadiness(
+          const CatalogReadiness(
+            CatalogLoadPhase.offlineReady,
+            message: 'Modo sin conexión',
+          ),
+        );
+      } else {
+        _setReadiness(const CatalogReadiness(CatalogLoadPhase.buildingHome));
+        _setReadiness(const CatalogReadiness(CatalogLoadPhase.ready));
+      }
       _legacyLoading = false;
       notifyListeners();
       // Con caché visible, la revisión en red (descargas, isolates, huella,
@@ -424,12 +505,42 @@ class ContentStore extends ChangeNotifier {
       _legacyLoading = false;
       notifyListeners();
     } else {
-      // Primera instalación sin fuentes previas: espera la sincronización inicial
+      // Primera instalación sin fuentes previas: espera la sincronización inicial.
+      // El timeout normal (10 s) es demasiado corto: hay que descargar el
+      // catálogo + ~20 listas M3U en paralelo.
       try {
-        await _refreshContent(localSources).timeout(remoteTimeout);
-        if (all.isNotEmpty || series.isNotEmpty) {
-          _setReadiness(const CatalogReadiness(CatalogLoadPhase.buildingHome));
-          _setReadiness(const CatalogReadiness(CatalogLoadPhase.ready));
+        await _refreshContent(
+          localSources,
+        ).timeout(const Duration(seconds: 30));
+        if (needsCatalogMigration &&
+            !_hasAuthoritativeAdminSnapshot &&
+            (cachedChannelsForOffline.isNotEmpty ||
+                cachedSeriesForOffline.isNotEmpty)) {
+          final cachedLive = all
+              .where((channel) => channel.type == MediaType.live)
+              .toList(growable: false);
+          all = _restoreOfflineCache(
+            cachedChannelsForOffline,
+            currentChannels: cachedLive,
+          );
+          series = cachedSeriesForOffline;
+          restoredOfflineCache = all.isNotEmpty || series.isNotEmpty;
+          if (restoredOfflineCache) _recomputeCountries();
+        }
+        if (all.isNotEmpty || series.isNotEmpty || xuperCatalog.isNotEmpty) {
+          if (restoredOfflineCache) {
+            _setReadiness(
+              const CatalogReadiness(
+                CatalogLoadPhase.offlineReady,
+                message: 'Modo sin conexión',
+              ),
+            );
+          } else {
+            _setReadiness(
+              const CatalogReadiness(CatalogLoadPhase.buildingHome),
+            );
+            _setReadiness(const CatalogReadiness(CatalogLoadPhase.ready));
+          }
         } else {
           _setReadiness(
             const CatalogReadiness(
@@ -440,7 +551,7 @@ class ContentStore extends ChangeNotifier {
           );
         }
       } catch (e) {
-        if (all.isNotEmpty || series.isNotEmpty) {
+        if (all.isNotEmpty || series.isNotEmpty || xuperCatalog.isNotEmpty) {
           _setReadiness(
             const CatalogReadiness(
               CatalogLoadPhase.offlineReady,
@@ -462,6 +573,9 @@ class ContentStore extends ChangeNotifier {
     // recién abierta espera a que el usuario suelte la pantalla.
     final isTestEnv =
         !kIsWeb && Platform.environment.containsKey('FLUTTER_TEST');
+    if (!isTestEnv) {
+      unawaited(loadAnimeCatalog(refresh: refreshAnime));
+    }
     unawaited(() async {
       if (!isTestEnv) {
         await _waitForTouchIdle();
@@ -581,16 +695,16 @@ class ContentStore extends ChangeNotifier {
     _networkLoadRunning = true;
     final failed = <String>{};
     try {
-      final saved = StorageService.loadLists();
-      final userLists = saved.where((list) => !list.isDefault).toList();
-      List<M3UList> lists;
-      if (saved.isEmpty ||
+      final savedLists = StorageService.loadLists();
+      var lists = M3UParserService.getDefaultLists();
+      if (savedLists.any((list) => !list.isDefault) ||
+          savedLists.isEmpty ||
           StorageService.getSetting('defaultsVersion') != defaultsVersion) {
-        lists = [...M3UParserService.getDefaultLists(), ...userLists];
+        // Las fuentes personales M3U/Xtream se retiraron de la app. Al
+        // migrar, se eliminan también de almacenamiento local las URLs y
+        // credenciales guardadas y se conservan únicamente las fuentes base.
         await StorageService.saveLists(lists);
         await StorageService.saveSetting('defaultsVersion', defaultsVersion);
-      } else {
-        lists = saved;
       }
 
       final refreshedSources = refreshSources
@@ -601,6 +715,9 @@ class ContentStore extends ChangeNotifier {
           : refreshedSources.isEmpty
           ? fallbackSources
           : refreshedSources;
+      if (assetSources.xuperChannels.isNotEmpty) {
+        xuperCatalog = List<Channel>.unmodifiable(assetSources.xuperChannels);
+      }
       if (assetSources.isAuthoritativeSnapshot) {
         _hasAuthoritativeAdminSnapshot = true;
       }
@@ -767,7 +884,7 @@ class ContentStore extends ChangeNotifier {
       unawaited(_enrichMovies(all));
     } catch (exception) {
       debugPrint('[CatalogFetch] _refreshContent falló: $exception');
-      if (all.isEmpty && series.isEmpty) {
+      if (all.isEmpty && series.isEmpty && xuperCatalog.isEmpty) {
         error = exception.toString();
         _setReadiness(
           CatalogReadiness(
@@ -986,8 +1103,13 @@ class ContentStore extends ChangeNotifier {
   /// aparezcan, y limpia las que ya hubieran quedado guardadas de una
   /// version anterior.
   List<Channel> _withoutArchiveMovies(List<Channel> channels) {
-    final kept = channels.where((c) => !c.url.startsWith('archive:')).toList();
-    return kIsWeb ? HourTvWebLivePolicy.instance.filter(kept) : kept;
+    final withoutArchive = channels
+        .where((channel) => !channel.url.startsWith('archive:'))
+        .toList(growable: false);
+    final visible = CatalogLegacyDuplicateFilter.withoutCuratedAliases(
+      withoutArchive,
+    );
+    return kIsWeb ? HourTvWebLivePolicy.instance.filter(visible) : visible;
   }
 
   /// Última versión buena del catálogo remoto, disponible sin red.
@@ -1032,10 +1154,21 @@ class ContentStore extends ChangeNotifier {
         await StorageService.saveRemoteSourcesCache(content);
         return content;
       }
-    } catch (e) {
-      debugPrint('[CatalogFetch] Falló Supabase catalog_snapshot: $e');
+    } catch (error) {
+      debugPrint(
+        '[CatalogFetch] Supabase catalog_snapshot falló (${error.runtimeType}).',
+      );
     }
     return null;
+  }
+
+  static String _catalogHostLabel(String value) {
+    try {
+      final host = Uri.parse(value).host;
+      return host.isEmpty ? 'unknown host' : host;
+    } catch (_) {
+      return 'unknown host';
+    }
   }
 
   /// Descarga una nueva versión sin bloquear el primer render.
@@ -1044,6 +1177,7 @@ class ContentStore extends ChangeNotifier {
         (StorageService.getSetting('remoteSourcesUrl', defaultValue: '') ?? '')
             .toString()
             .trim();
+    if (_isNativeFlutterTest && configured.isEmpty) return null;
     // El JSON de GitHub es la publicación canónica del panel. El snapshot de
     // Supabase puede quedarse atrás si una publicación no pudo sincronizarse
     // (por ejemplo, porque el panel no tenía sesión); por eso solo se usa como
@@ -1060,42 +1194,40 @@ class ContentStore extends ChangeNotifier {
             '_': DateTime.now().millisecondsSinceEpoch.toString(),
           },
         );
-        // Descarga (TLS de ~6 MB) y decodificación en un isolate: en el
-        // isolate principal comparten hilo con el dibujo y el scroll.
-        final result = await compute((_) async {
-          final response = await http
-              .get(
-                fresh,
-                // En el navegador esas cabeceras obligan a una consulta CORS
-                // previa que GitHub rechaza; el "_=" de la URL ya evita la
-                // caché.
-                headers: kIsWeb
-                    ? null
-                    : {
-                        'User-Agent': 'Mozilla/5.0',
-                        'Cache-Control': 'no-cache',
-                      },
-              )
-              .timeout(const Duration(seconds: 12));
-          return (
-            status: response.statusCode,
-            length: response.bodyBytes.length,
-            body: utf8.decode(response.bodyBytes, allowMalformed: true),
-          );
-        }, null);
+        // ponytail: direct HTTP instead of compute() isolate — the async
+        // closure fails silently on iOS AOT; 400 KB decode is negligible.
+        final response = await http
+            .get(
+              fresh,
+              headers: kIsWeb
+                  ? null
+                  : {'User-Agent': 'Mozilla/5.0', 'Cache-Control': 'no-cache'},
+            )
+            .timeout(const Duration(seconds: 12));
+        final result = (
+          status: response.statusCode,
+          length: response.bodyBytes.length,
+          body: utf8.decode(response.bodyBytes, allowMalformed: true),
+        );
         final body = result.body;
         if (result.status == 200 && body.trim().isNotEmpty) {
           debugPrint(
-            '[CatalogFetch] OK $url status=${result.status} bytes=${result.length}',
+            '[CatalogFetch] OK host=${_catalogHostLabel(url)} '
+            'status=${result.status} bytes=${result.length}',
           );
           await StorageService.saveRemoteSourcesCache(body);
           return body;
         }
         debugPrint(
-          '[CatalogFetch] Respuesta no válida $url status=${result.status} bodyLen=${result.length}',
+          '[CatalogFetch] Respuesta no válida '
+          'host=${_catalogHostLabel(url)} status=${result.status} '
+          'bodyLen=${result.length}',
         );
       } catch (e) {
-        debugPrint('[CatalogFetch] Falló $url: $e');
+        debugPrint(
+          '[CatalogFetch] Falló host=${_catalogHostLabel(url)} '
+          '(${e.runtimeType}).',
+        );
       }
     }
     // Si el usuario configuró una URL propia, no sustituirla por otra fuente.
@@ -1144,18 +1276,53 @@ class ContentStore extends ChangeNotifier {
           raw = await rootBundle.loadString('assets/data/sources.json');
         } catch (_) {}
       }
-      if (raw == null) return const _AssetSources([], [], [], []);
-      final rawForHash = raw;
-      var fingerprint = isTestEnv
-          ? fingerprintString(rawForHash)
-          : await compute(fingerprintString, rawForHash);
-      // Bundled sources.json belongs to the old prototype and is not the
-      // admin catalog. It may provide linear channels/EPG only; never merge
-      // its VOD into a published or cached admin snapshot.
+      String? xuperRaw;
+      try {
+        xuperRaw = await rootBundle
+            .loadString('assets/data/provider_catalog.json')
+            .catchError(
+              (_) => rootBundle.loadString('assets/data/xuper_catalog.json'),
+            );
+      } catch (error) {
+        // Older local checkouts can run without the generated Xuper snapshot.
+        debugPrint(
+          '[CatalogFetch] No se pudo leer el catálogo Xuper incluido '
+          '(${error.runtimeType}).',
+        );
+      }
+      if (raw == null && xuperRaw == null) {
+        return const _AssetSources([], [], [], []);
+      }
+      final parserInput = raw ?? '{}';
+      final rawForHash = '${raw ?? ''}\n${xuperRaw ?? ''}';
+      // ponytail: bypass compute() on iOS — isolate failures cause silent
+      // catalog load failure; the payload is small enough for the main thread.
+      final fingerprint = fingerprintString(rawForHash);
       final parse = isAuthoritativeSnapshot
           ? _parseSourcesInIsolate
           : _parseBundledSourcesInIsolate;
-      final parsed = isTestEnv ? parse(raw) : await compute(parse, raw);
+      final parsed = parse(parserInput, xuperRaw: xuperRaw);
+      xuperMetadataOverrides = XuperMetadataOverrides.read(
+        XuperMetadataOverrides.read(jsonDecode(parserInput))['xuperOverrides'],
+      );
+      if (xuperMetadataOverrides.isNotEmpty && CatalogRepository.hasInstance) {
+        await CatalogRepository.instance.populateFromPayload(
+          CatalogPayload(
+            xuperChannels: parsed.xuperChannels
+                .where((item) => xuperMetadataOverrides.containsKey(item.tvgId))
+                .toList(),
+          ),
+        );
+      }
+
+      if (xuperRaw != null) {
+        debugPrint(
+          '[CatalogFetch] Catálogo cargado: '
+          'canales=${parsed.channels.length} '
+          'títulosXuper=${parsed.xuperChannels.length} '
+          'series=${parsed.series.length}.',
+        );
+      }
       return _AssetSources(
         parsed.lists,
         parsed.epgUrls,
@@ -1165,24 +1332,59 @@ class ContentStore extends ChangeNotifier {
         ],
         parsed.series,
         fingerprint: fingerprint,
+        xuperChannels: parsed.xuperChannels,
         isAuthoritativeSnapshot: isAuthoritativeSnapshot,
       );
-    } catch (_) {
+    } catch (error) {
+      debugPrint(
+        '[CatalogFetch] Falló la lectura del catálogo local '
+        '(${error.runtimeType}).',
+      );
       return const _AssetSources([], [], [], []);
     }
   }
 
-  static CatalogPayload _parseSourcesInIsolate(String raw) {
-    final payload = CatalogParser.parse(jsonDecode(raw));
+  bool get _isNativeFlutterTest =>
+      !kIsWeb && Platform.environment.containsKey('FLUTTER_TEST');
+
+  List<Channel> _restoreOfflineCache(
+    List<Channel> cachedChannels, {
+    required List<Channel> currentChannels,
+  }) {
+    final urls = cachedChannels.map((channel) => channel.url).toSet();
+    return _withoutArchiveMovies([
+      ...cachedChannels,
+      ...currentChannels.where((channel) => !urls.contains(channel.url)),
+    ]);
+  }
+
+  static CatalogPayload _parseSourcesInIsolate(String raw, {String? xuperRaw}) {
+    final payload = CatalogParser.parse(
+      jsonDecode(raw),
+      xuperCatalog: xuperRaw == null ? null : jsonDecode(xuperRaw),
+    );
     for (final channel in payload.channels) {
+      channel.warmDerivedFields();
+    }
+    for (final channel in payload.xuperChannels) {
       channel.warmDerivedFields();
     }
     return payload;
   }
 
-  static CatalogPayload _parseBundledSourcesInIsolate(String raw) {
-    final payload = CatalogParser.parse(jsonDecode(raw), includeVod: false);
+  static CatalogPayload _parseBundledSourcesInIsolate(
+    String raw, {
+    String? xuperRaw,
+  }) {
+    final payload = CatalogParser.parse(
+      jsonDecode(raw),
+      includeVod: false,
+      xuperCatalog: xuperRaw == null ? null : jsonDecode(xuperRaw),
+    );
     for (final channel in payload.channels) {
+      channel.warmDerivedFields();
+    }
+    for (final channel in payload.xuperChannels) {
       channel.warmDerivedFields();
     }
     return payload;
@@ -1255,6 +1457,14 @@ class ContentStore extends ChangeNotifier {
   List<Channel>? _visibleAllSource;
   int _visibleAllLength = -1;
   int _visibleAllMode = -1;
+  List<Channel>? _visibleXuperCache;
+  List<Channel>? _visibleXuperSource;
+  int _visibleXuperLength = -1;
+  int _visibleXuperMode = -1;
+  List<Channel>? _visibleCatalogCache;
+  List<Channel>? _visibleCatalogBase;
+  List<Channel>? _visibleCatalogXuper;
+  int _visibleCatalogMode = -1;
 
   /// Se memoriza porque la UI lee este getter varias veces por build y filtrar
   /// el catalogo completo en cada lectura era lo que trababa el modo
@@ -1269,12 +1479,54 @@ class ContentStore extends ChangeNotifier {
         _visibleAllMode == mode) {
       return cached;
     }
-    final filtered = ParentalControlService.filterChannels(all);
+    final filtered = ParentalControlService.filterChannels(
+      ProviderChannelMerge.coalesceLive(all),
+    );
     _visibleAllCache = filtered;
     _visibleAllSource = all;
     _visibleAllLength = all.length;
     _visibleAllMode = mode;
     return filtered;
+  }
+
+  List<Channel> get visibleXuperCatalog {
+    final mode = ParentalControlService.filterMode;
+    final cached = _visibleXuperCache;
+    if (cached != null &&
+        identical(_visibleXuperSource, xuperCatalog) &&
+        _visibleXuperLength == xuperCatalog.length &&
+        _visibleXuperMode == mode) {
+      return cached;
+    }
+    final filtered = ParentalControlService.filterChannels(xuperCatalog);
+    _visibleXuperSource = xuperCatalog;
+    _visibleXuperLength = xuperCatalog.length;
+    _visibleXuperMode = mode;
+    _visibleXuperCache = filtered;
+    return filtered;
+  }
+
+  /// Catálogo de la app más el catálogo MovieZone, sin fusionar ambas fuentes
+  /// en los canales almacenados ni en el snapshot del panel.
+  List<Channel> get visibleCatalog {
+    final base = visibleAll;
+    final xuper = visibleXuperCatalog;
+    final mode = ParentalControlService.filterMode;
+    final cached = _visibleCatalogCache;
+    if (cached != null &&
+        identical(_visibleCatalogBase, base) &&
+        identical(_visibleCatalogXuper, xuper) &&
+        _visibleCatalogMode == mode) {
+      return cached;
+    }
+    final merged = List<Channel>.unmodifiable(
+      ProviderChannelMerge.merge(base, xuper),
+    );
+    _visibleCatalogBase = base;
+    _visibleCatalogXuper = xuper;
+    _visibleCatalogMode = mode;
+    _visibleCatalogCache = merged;
+    return merged;
   }
 
   List<XtreamSeries>? _visibleSeriesCache;
@@ -1299,11 +1551,101 @@ class ContentStore extends ChangeNotifier {
     return filtered;
   }
 
-  bool get hasRawMovies => all.any((item) => item.type == MediaType.movie);
+  bool get hasRawMovies =>
+      all.any((item) => item.type == MediaType.movie) ||
+      xuperCatalog.any((item) => item.type == MediaType.movie);
 
   void refreshParentalFilter() {
     _recomputeCountries();
     notifyListeners();
+  }
+
+  /// Animes cargados en vivo desde `anime1v-api`. Se mantienen separados de
+  /// [series] / [visibleSeries] para no alterar Películas, Series o Tendencias.
+  List<XtreamSeries> get visibleAnimeApiSeries {
+    final mode = ParentalControlService.filterMode;
+    final cached = _visibleAnimeApiCache;
+    if (cached != null &&
+        identical(_visibleAnimeApiSource, animeApiSeries) &&
+        _visibleAnimeApiLength == animeApiSeries.length &&
+        _visibleAnimeApiMode == mode) {
+      return cached;
+    }
+    final filtered = ParentalControlService.filterSeries(animeApiSeries);
+    _visibleAnimeApiSource = animeApiSeries;
+    _visibleAnimeApiLength = animeApiSeries.length;
+    _visibleAnimeApiMode = mode;
+    _visibleAnimeApiCache = filtered;
+    return filtered;
+  }
+
+  /// Incluye también animes resueltos por búsqueda o detalles para navegación y
+  /// calendario sin mezclarse con [visibleSeries].
+  List<XtreamSeries> get visibleAllAnimeApiSeries {
+    final primary = visibleAnimeApiSeries;
+    if (_extraAnimeApiSeries.isEmpty) return primary;
+    final seen = {for (final s in primary) s.seriesId};
+    final extraVisible = ParentalControlService.filterSeries(
+      _extraAnimeApiSeries.values
+          .where((s) => !seen.contains(s.seriesId))
+          .toList(growable: false),
+    );
+    if (extraVisible.isEmpty) return primary;
+    return List.of([...primary, ...extraVisible], growable: false);
+  }
+
+  void rememberAnimeApiSeries(XtreamSeries item) {
+    if (!Anime1vService.isAnime1vSeries(item)) return;
+    _extraAnimeApiSeries[item.seriesId] = item;
+    final idx = animeApiSeries.indexWhere((s) => s.seriesId == item.seriesId);
+    if (idx >= 0) {
+      final updated = List<XtreamSeries>.of(animeApiSeries);
+      updated[idx] = item;
+      animeApiSeries = updated;
+      _visibleAnimeApiCache = null;
+    }
+  }
+
+  Future<void> loadAnimeCatalog({
+    bool refresh = false,
+    Anime1vService? service,
+  }) {
+    final active = _animeApiLoadInFlight;
+    if (!refresh && active != null) return active;
+    final future = () async {
+      try {
+        final items = await (service ?? Anime1vService.instance)
+            .fetchInitialCatalog(forceRefresh: refresh);
+        if (items.isEmpty && animeApiSeries.isNotEmpty) return;
+        animeApiSeries = List.of(items, growable: false);
+        _visibleAnimeApiCache = null;
+        notifyListeners();
+      } catch (e) {
+        debugPrint('[Anime1v] Error cargando catálogo de anime: $e');
+      } finally {
+        _animeApiLoadInFlight = null;
+      }
+    }();
+    _animeApiLoadInFlight = future;
+    return future;
+  }
+
+  List<Channel> _mergeAnimeApiWith(List<Channel> catalogAnime) {
+    final apiSeries = visibleAnimeApiSeries;
+    if (apiSeries.isEmpty) return catalogAnime;
+    final merged = <Channel>[];
+    final seenNames = <String>{};
+    for (final s in apiSeries) {
+      final ch = hourTvSeriesChannel(s);
+      seenNames.add(_normalizedTitle(ch.displayName));
+      merged.add(ch);
+    }
+    for (final ch in catalogAnime) {
+      if (seenNames.add(_normalizedTitle(ch.displayName))) {
+        merged.add(ch);
+      }
+    }
+    return List.of(merged, growable: false);
   }
 
   void refreshProfileData() {
@@ -1319,14 +1661,14 @@ class ContentStore extends ChangeNotifier {
   Object? _moviesSource;
   List<Channel> _moviesCache = const [];
 
-  // Se lee en cada build de Inicio y de la ficha; filtrar todo visibleAll
+  // Se lee en cada build de Inicio y de la ficha; filtrar todo el catálogo
   // (miles de canales en vivo) cada vez trababa la UI.
   List<Channel> get movies {
-    final all = visibleAll;
-    if (!identical(all, _moviesSource)) {
-      _moviesSource = all;
+    final catalog = visibleCatalog;
+    if (!identical(catalog, _moviesSource)) {
+      _moviesSource = catalog;
       _moviesCache = List.unmodifiable(
-        all.where((c) => c.type == MediaType.movie),
+        catalog.where((c) => c.type == MediaType.movie),
       );
     }
     return _moviesCache;
@@ -1473,38 +1815,71 @@ class ContentStore extends ChangeNotifier {
   // `series` (arriba) ya es la lista cruda de XtreamSeries: esta es la
   // proyeccion como Channel VOD, igual a como Mi Biblioteca filtra series.
   List<Channel> get seriesChannels =>
-      visibleAll.where((c) => c.type == MediaType.series).toList();
+      visibleCatalog.where((c) => c.type == MediaType.series).toList();
 
   final Map<String, List<Channel>> _genreCategoryCache = {};
   List<Channel>? _trendingCache;
   Object? _genreCategorySource;
+  Object? _genreCategorySeriesSource;
+  Object? _genreAnimeSource;
   int _genreCategoryLength = -1;
-  bool _genreCategoryRestricted = false;
+  int _genreCategorySeriesLength = -1;
+  int _genreAnimeLength = -1;
+  int _genreCategoryFilterMode = -1;
   int _trendingTitlesCount = -1;
 
   void _checkAndInvalidateGenreCache() {
-    final restricted = ParentalControlService.isEnabled;
-    if (!identical(_genreCategorySource, all) ||
-        _genreCategoryLength != all.length ||
-        _genreCategoryRestricted != restricted ||
+    final filterMode = ParentalControlService.filterMode;
+    final catalog = visibleCatalog;
+    if (!identical(_genreCategorySource, catalog) ||
+        !identical(_genreCategorySeriesSource, series) ||
+        _genreCategoryLength != catalog.length ||
+        _genreCategorySeriesLength != series.length ||
+        _genreCategoryFilterMode != filterMode ||
         _trendingTitlesCount != _trendingTitles.length) {
       _genreCategoryCache.clear();
+      _genreAnimeSource = null;
+      _genreAnimeLength = -1;
       _trendingCache = null;
-      _genreCategorySource = all;
-      _genreCategoryLength = all.length;
-      _genreCategoryRestricted = restricted;
+      _genreCategorySource = catalog;
+      _genreCategorySeriesSource = series;
+      _genreCategoryLength = catalog.length;
+      _genreCategorySeriesLength = series.length;
+      _genreCategoryFilterMode = filterMode;
       _trendingTitlesCount = _trendingTitles.length;
     }
   }
 
-  /// Calcula anime, kDramas y trending en UNA pasada por el catálogo, en
-  /// tandas con un frame entre ellas. Antes eran tres recorridos completos de
-  /// un tirón (~50 ms cada uno) sobre el mismo hilo que dibuja y recibe el
-  /// scroll (Flutter 3.29+ fusiona el hilo de UI con el de Android).
+  /// The published series live separately from [all]. Include their title
+  /// cards, not individual episodes, using the same metadata as search.
+  Iterable<Channel> _homeGenreContent() sync* {
+    final seen = <String>{};
+    for (final item in visibleSeries) {
+      final channel = hourTvSeriesChannel(item);
+      if (seen.add(
+        '${channel.type.index}:${channel.displayName.trim().toLowerCase()}',
+      )) {
+        yield channel;
+      }
+    }
+    for (final channel in visibleCatalog) {
+      if (channel.type != MediaType.live &&
+          seen.add(
+            '${channel.type.index}:${channel.displayName.trim().toLowerCase()}',
+          )) {
+        yield channel;
+      }
+    }
+  }
+
+  /// Calcula anime, kDramas y trending en una pasada, cediendo entre tandas
+  /// para no bloquear el dibujo ni el scroll durante la clasificación.
   Future<void> warmHomeGenreRows() async {
     if (homeGenreRowsReady) return;
-    final source = visibleAll;
-    final sourceAll = all;
+    final source = _homeGenreContent();
+    final sourceCatalog = visibleCatalog;
+    final sourceSeries = series;
+    final filterMode = ParentalControlService.filterMode;
     final anime = <Channel>[];
     final kDramas = <Channel>[];
     final byTmdb = <Channel>[];
@@ -1512,8 +1887,7 @@ class ContentStore extends ChangeNotifier {
     // Presupuesto por tiempo, no por cantidad: la primera vez cada título
     // pasa por varias regex y 250 por tanda eran 30-48 ms seguidos.
     final budget = Stopwatch()..start();
-    for (var i = 0; i < source.length; i++) {
-      final c = source[i];
+    for (final c in source) {
       if (c.type != MediaType.live) {
         final genres = _genresForMovie(c);
         if (genres.contains('Anime')) anime.add(c);
@@ -1524,13 +1898,27 @@ class ContentStore extends ChangeNotifier {
       }
       if (budget.elapsedMilliseconds >= 6) {
         await SchedulerBinding.instance.endOfFrame;
-        if (!identical(all, sourceAll)) return;
+        if (!identical(visibleCatalog, sourceCatalog) ||
+            !identical(series, sourceSeries) ||
+            filterMode != ParentalControlService.filterMode) {
+          return;
+        }
         budget.reset();
       }
     }
     _checkAndInvalidateGenreCache();
-    if (!identical(_genreCategorySource, sourceAll)) return;
-    _genreCategoryCache['Anime'] ??= List.of(anime, growable: false);
+    if (!identical(_genreCategorySource, sourceCatalog) ||
+        !identical(_genreCategorySeriesSource, sourceSeries) ||
+        filterMode != ParentalControlService.filterMode) {
+      return;
+    }
+    if (!_genreCategoryCache.containsKey('Anime')) {
+      _genreCategoryCache['Anime'] = _mergeAnimeApiWith(
+        List.of(anime, growable: false),
+      );
+      _genreAnimeSource = animeApiSeries;
+      _genreAnimeLength = animeApiSeries.length;
+    }
     _genreCategoryCache['K-Drama'] ??= List.of(kDramas, growable: false);
     if (_trendingCache == null &&
         identical(_trendingTitles, trendingTitlesSnapshot)) {
@@ -1552,8 +1940,7 @@ class ContentStore extends ChangeNotifier {
     final cached = _genreCategoryCache[genre];
     if (cached != null) return cached;
 
-    final computed = visibleAll
-        .where((c) => c.type != MediaType.live)
+    final computed = _homeGenreContent()
         .where((c) => _genresForMovie(c).contains(genre))
         .toList(growable: false);
     _genreCategoryCache[genre] = computed;
@@ -1563,7 +1950,27 @@ class ContentStore extends ChangeNotifier {
   /// Anime y K-Drama pueden venir como película o como serie: a diferencia
   /// de `moviesByGenre` (solo películas), estas dos filas del Inicio buscan
   /// en todo el catálogo VOD.
-  List<Channel> get anime => _nonLiveByCanonicalGenre('Anime');
+  List<Channel> get anime {
+    _checkAndInvalidateGenreCache();
+    final cached = _genreCategoryCache['Anime'];
+    if (cached != null &&
+        identical(_genreAnimeSource, animeApiSeries) &&
+        _genreAnimeLength == animeApiSeries.length) {
+      return cached;
+    }
+    final catalogOnly = cached != null
+        ? cached
+              .where((c) => !Anime1vService.isAnime1vChannel(c))
+              .toList(growable: false)
+        : _homeGenreContent()
+              .where((c) => _genresForMovie(c).contains('Anime'))
+              .toList(growable: false);
+    final merged = _mergeAnimeApiWith(catalogOnly);
+    _genreAnimeSource = animeApiSeries;
+    _genreAnimeLength = animeApiSeries.length;
+    _genreCategoryCache['Anime'] = merged;
+    return merged;
+  }
 
   List<Channel> get kDramas => _nonLiveByCanonicalGenre('K-Drama');
 
@@ -1580,7 +1987,7 @@ class ContentStore extends ChangeNotifier {
     if (_trendingCache != null) return _trendingCache!;
 
     if (_trendingTitles.isNotEmpty) {
-      final byTmdb = visibleAll
+      final byTmdb = visibleCatalog
           .where((c) => c.type != MediaType.live)
           .where(
             (c) => _trendingTitles.contains(_normalizedTitle(c.displayName)),
@@ -1620,10 +2027,18 @@ class ContentStore extends ChangeNotifier {
         add(episode);
       }
     }
+    for (final item in [...animeApiSeries, ..._extraAnimeApiSeries.values]) {
+      references.add('id:${item.seriesId}');
+      references.add('url:${hourTvSeriesKey(item)}');
+      for (final episode in item.episodes ?? const <Channel>[]) {
+        add(episode);
+      }
+    }
     return references;
   }
 
   bool _matchesPublishedCatalog(Channel item, Set<String> references) =>
+      Anime1vService.isAnime1vChannel(item) ||
       (item.url.isNotEmpty && references.contains('url:${item.url}')) ||
       ((item.tvgId?.isNotEmpty ?? false) &&
           references.contains('id:${item.tvgId}'));
@@ -1665,7 +2080,7 @@ class ContentStore extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Todo lo reproducido recientemente, mas nuevo primero (para "Historial").
+  /// Películas y episodios reproducidos, más nuevos primero (sin TV en vivo).
   List<Channel> get history {
     final saved = StorageService.loadRecent();
     final publishedReferences = _hasAuthoritativeAdminSnapshot
@@ -1690,6 +2105,7 @@ class ContentStore extends ChangeNotifier {
       }
       final active = activeByUrl[item.url];
       final merged = active ?? item;
+      if (merged.type == MediaType.live) continue;
       merged.lastWatched = item.lastWatched;
       merged.progressFraction = item.progressFraction;
       if (seen.add(merged.url)) result.add(merged);
@@ -1699,9 +2115,13 @@ class ContentStore extends ChangeNotifier {
 
   /// VOD empezado pero no terminado, para la fila "Continuar viendo". En Vivo
   /// no aplica: no tiene sentido "continuar" un canal en directo.
-  List<Channel> get continueWatching {
+  List<Channel> get continueWatching => [
+    for (final entry in continueWatchingEntries) entry.channel,
+  ];
+
+  List<ContinueWatchingEntry> get continueWatchingEntries {
     final seen = <String>{};
-    final result = <Channel>[];
+    final result = <ContinueWatchingEntry>[];
     final publishedReferences = _hasAuthoritativeAdminSnapshot
         ? _publishedCatalogReferences()
         : null;
@@ -1714,14 +2134,23 @@ class ContentStore extends ChangeNotifier {
         continue;
       }
       var key = 'video:${item.url}';
+      String? seriesPoster;
       if (item.type == MediaType.series) {
-        final id = item.tvgId ?? '';
-        for (final parent in series) {
-          if ((id.isNotEmpty && id.startsWith('${parent.seriesId}:')) ||
+        final id = item.stableTitleId ?? '';
+        for (final parent in [
+          ...series,
+          ...animeApiSeries,
+          ..._extraAnimeApiSeries.values,
+        ]) {
+          if ((id.isNotEmpty &&
+                  (id == parent.seriesId ||
+                      id.startsWith('${parent.seriesId}:'))) ||
               (parent.episodes ?? const <Channel>[]).any(
                 (episode) => item.url.isNotEmpty && episode.url == item.url,
               )) {
             key = 'series:${parent.seriesId}';
+            final cover = parent.cover?.trim();
+            if (cover != null && cover.isNotEmpty) seriesPoster = cover;
             break;
           }
         }
@@ -1733,7 +2162,12 @@ class ContentStore extends ChangeNotifier {
       if (!seen.add(key)) continue;
       final fraction = item.progressFraction;
       if (fraction != null && fraction > 0.02 && fraction < 0.95) {
-        result.add(item);
+        result.add(
+          ContinueWatchingEntry(
+            channel: item,
+            posterUrl: seriesPoster ?? item.logo,
+          ),
+        );
       }
     }
     return result;
@@ -1763,13 +2197,12 @@ class _AssetSources {
   final List<String> epgUrls;
   final List<Channel> channels;
   final List<XtreamSeries> series;
+  final List<Channel> xuperChannels;
 
   /// Huella del/los JSON crudos de los que salió (null si no se conoce).
   final int? fingerprint;
 
-  /// True only for a current/previously validated admin catalog snapshot.
-  /// Such a snapshot is authoritative even when it intentionally contains no
-  /// movies or series.
+  /// Snapshot del panel (actual o última copia remota válida). Puede ser vacío.
   final bool isAuthoritativeSnapshot;
   const _AssetSources(
     this.lists,
@@ -1777,9 +2210,14 @@ class _AssetSources {
     this.channels,
     this.series, {
     this.fingerprint,
+    this.xuperChannels = const [],
     this.isAuthoritativeSnapshot = false,
   });
 
   bool get isEmpty =>
-      lists.isEmpty && epgUrls.isEmpty && channels.isEmpty && series.isEmpty;
+      lists.isEmpty &&
+      epgUrls.isEmpty &&
+      channels.isEmpty &&
+      series.isEmpty &&
+      xuperChannels.isEmpty;
 }
