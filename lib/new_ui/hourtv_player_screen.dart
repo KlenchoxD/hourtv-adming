@@ -147,6 +147,9 @@ class _PlayerScreenState extends State<PlayerScreen>
   bool _verticalGestureOnRight = true;
   String? _gestureLabel;
   String? _activeServerUrl;
+  // URL del servidor del catálogo; puede diferir del CDN temporal al resolver
+  // una fuente interna como MovieZone.
+  String? _selectedServerUrl;
   String? _resolvedPlaybackUrl;
   Future<void> Function()? _releaseResolvedStream;
   // Cabeceras (Referer/User-Agent) que exige el video actual; tambien se
@@ -432,7 +435,7 @@ class _PlayerScreenState extends State<PlayerScreen>
       _recoveryTimer?.cancel();
       _recoveryTimer = null;
       _recoveryAttempt = 0;
-      final activeSource = _activeServerUrl;
+      final activeSource = _selectedServerUrl ?? _activeServerUrl;
       if (activeSource != null) {
         unawaited(
           PlaybackServerPreference.rememberSuccess(
@@ -698,6 +701,9 @@ class _PlayerScreenState extends State<PlayerScreen>
         : isFallbackAttempt
         ? requestedUrl
         : (_sourcePlan?.current ?? requestedUrl);
+    final selectedServerUrl = direct != null
+        ? (_selectedServerUrl ?? targetUrl)
+        : targetUrl;
     if (direct == null && XuperMovieZoneService.isInternalUrl(targetUrl)) {
       try {
         xuperResolved = await XuperMovieZoneService.resolveInternalUrl(
@@ -706,7 +712,7 @@ class _PlayerScreenState extends State<PlayerScreen>
         );
       } catch (error) {
         if (!current()) return;
-        if (await _tryFallback(ch, targetUrl)) return;
+        if (await _tryFallback(ch, selectedServerUrl)) return;
         setState(() {
           _loading = false;
           _err = 'No se pudo resolver esta fuente.';
@@ -750,6 +756,7 @@ class _PlayerScreenState extends State<PlayerScreen>
       _loading = true;
       _err = null;
       _activeServerUrl = targetUrl;
+      _selectedServerUrl = selectedServerUrl;
     });
     if (_vc != null) {
       debugPrint('[PLAYER] controller_replaced');
@@ -870,7 +877,7 @@ class _PlayerScreenState extends State<PlayerScreen>
             resolvedSubtitleTracks = resolved.subtitleTracks;
           } else {
             // Preserve automatic mirror fallback, always with native playback.
-            if (await _tryFallback(ch, targetUrl)) return;
+            if (await _tryFallback(ch, selectedServerUrl)) return;
             // A transient resolver/network failure may recover automatically.
             // A recognized provider with no native stream is terminal for this
             // source: don't poll the same embed forever while the network is up.
@@ -888,7 +895,7 @@ class _PlayerScreenState extends State<PlayerScreen>
             return;
           }
         } else {
-          if (await _tryFallback(ch, targetUrl)) return;
+          if (await _tryFallback(ch, selectedServerUrl)) return;
           _resolvedPlaybackUrl = null;
           _recoveringFromPlaybackError = false;
           setState(() {
@@ -903,7 +910,7 @@ class _PlayerScreenState extends State<PlayerScreen>
         if (!current()) return;
         if (resolved == null) {
           if (!mounted) return;
-          if (await _tryFallback(ch, targetUrl)) return;
+          if (await _tryFallback(ch, selectedServerUrl)) return;
           _schedulePlaybackRecovery(ch);
           return;
         }
@@ -913,7 +920,7 @@ class _PlayerScreenState extends State<PlayerScreen>
         if (!current()) return;
         if (resolved == null) {
           if (!mounted) return;
-          if (await _tryFallback(ch, targetUrl)) return;
+          if (await _tryFallback(ch, selectedServerUrl)) return;
           _schedulePlaybackRecovery(ch);
           return;
         }
@@ -959,7 +966,7 @@ class _PlayerScreenState extends State<PlayerScreen>
           ch,
           // Sobre una variante no hay pistas: se buscan en el maestro.
           activeUrl: Uri.parse(_hlsMasterUrl ?? playUrl),
-          selectedServerUrl: targetUrl,
+          selectedServerUrl: selectedServerUrl,
           headers: playHeaders,
           initialTracks: resolvedSubtitleTracks,
           generation: subtitleGeneration,
@@ -1025,7 +1032,7 @@ class _PlayerScreenState extends State<PlayerScreen>
         if (ch.type != MediaType.live) {
           _armStartupProgressWatchdog(
             ch: ch,
-            sourceUrl: targetUrl,
+            sourceUrl: selectedServerUrl,
             controller: activeController,
             generation: generation,
           );
@@ -1051,7 +1058,7 @@ class _PlayerScreenState extends State<PlayerScreen>
       if (!current()) return;
       debugPrint('[PLAYER] playback_error');
       if (await _tryMpvFallback(ch, targetUrl, e)) return;
-      if (await _tryFallback(ch, targetUrl)) return;
+      if (await _tryFallback(ch, selectedServerUrl)) return;
       debugPrint('[PLAYER] source_cycle_exhausted');
       _schedulePlaybackRecovery(ch);
     }
@@ -1239,7 +1246,7 @@ class _PlayerScreenState extends State<PlayerScreen>
     VideoPlayerController controller,
   ) async {
     final server = channel.servers
-        .where((s) => s.url == _activeServerUrl)
+        .where((s) => s.url == (_selectedServerUrl ?? _activeServerUrl))
         .firstOrNull;
     final label = (server?.language ?? '').toLowerCase();
     if (label.contains('sub') ||
@@ -1277,7 +1284,7 @@ class _PlayerScreenState extends State<PlayerScreen>
     final plan = _sourcePlan;
     if (!mounted ||
         plan == null ||
-        plan.current != failedUrl ||
+        !plan.acceptsFailure(failedUrl, resolvedActiveUrl: _activeServerUrl) ||
         !plan.hasNext) {
       return false;
     }
@@ -1360,18 +1367,19 @@ class _PlayerScreenState extends State<PlayerScreen>
   /// interrumpida): intenta el siguiente mirror antes de rendirse.
   void _handlePlaybackError(VideoPlayerController controller) {
     if (_recoveringFromPlaybackError) return;
-    final failedUrl = _activeServerUrl;
-    if (failedUrl == null) return;
+    final failedPlaybackUrl = _activeServerUrl;
+    final failedSourceUrl = _selectedServerUrl ?? failedPlaybackUrl;
+    if (failedPlaybackUrl == null || failedSourceUrl == null) return;
     _recoveringFromPlaybackError = true;
     unawaited(() async {
       if (await _tryMpvFallback(
         _currentChannel,
-        failedUrl,
+        failedPlaybackUrl,
         controller.value.errorDescription,
       )) {
         return;
       }
-      final handled = await _tryFallback(_currentChannel, failedUrl);
+      final handled = await _tryFallback(_currentChannel, failedSourceUrl);
       if (!handled && mounted) {
         final detail = controller.value.errorDescription;
         debugPrint(
@@ -1418,7 +1426,7 @@ class _PlayerScreenState extends State<PlayerScreen>
     if (_isLive) return;
     final v = _vc;
     if (v == null || !v.value.isInitialized) return;
-    final activeSource = _activeServerUrl;
+    final activeSource = _selectedServerUrl ?? _activeServerUrl;
     if (!v.value.isPlaying && !_isLive && activeSource != null) {
       _armStartupProgressWatchdog(
         ch: _currentChannel,
@@ -2153,10 +2161,14 @@ class _PlayerScreenState extends State<PlayerScreen>
     if (servers.length < 2) return;
     final selected = await showHourTvPlayerDialog<ChannelServer>(
       context: context,
-      builder: (_) =>
-          HourTvServerSelector(servers: servers, activeUrl: _activeServerUrl),
+      builder: (_) => HourTvServerSelector(
+        servers: servers,
+        activeUrl: _selectedServerUrl ?? _activeServerUrl,
+      ),
     );
-    if (!mounted || selected == null || selected.url == _activeServerUrl) {
+    if (!mounted ||
+        selected == null ||
+        selected.url == (_selectedServerUrl ?? _activeServerUrl)) {
       return;
     }
     _persistFinalProgress();
@@ -3043,7 +3055,9 @@ class _PlayerScreenState extends State<PlayerScreen>
     if (names.isEmpty) names.add('Servidor');
     final selected =
         plan?.currentIndex ??
-        servers.indexWhere((server) => server.url == _activeServerUrl);
+        servers.indexWhere(
+          (server) => server.url == (_selectedServerUrl ?? _activeServerUrl),
+        );
     return HourTvServerHandoff(
       names: names,
       activeIndex: selected < 0 ? 0 : selected,
@@ -3554,7 +3568,10 @@ class _PlayerScreenState extends State<PlayerScreen>
       ),
       const SizedBox(height: 24),
       ElevatedButton.icon(
-        onPressed: () => _init(_currentChannel, streamUrl: _activeServerUrl),
+        onPressed: () => _init(
+          _currentChannel,
+          streamUrl: _selectedServerUrl ?? _activeServerUrl,
+        ),
         icon: const Icon(Icons.refresh),
         label: const Text('Reintentar'),
       ),
@@ -3775,7 +3792,7 @@ class _PlayerScreenState extends State<PlayerScreen>
         !DeviceProfile.isTv(context) &&
         !DeviceProfile.isDesktop(context)) {
       final index = ch.servers.indexWhere(
-        (server) => server.url == _activeServerUrl,
+        (server) => server.url == (_selectedServerUrl ?? _activeServerUrl),
       );
       final server = ch.servers.isEmpty
           ? null

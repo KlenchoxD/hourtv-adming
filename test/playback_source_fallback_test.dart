@@ -56,6 +56,27 @@ void main() {
     expect(plan.advance(), isNull);
   });
 
+  test('maps a resolved MovieZone CDN failure to its catalog server', () {
+    const movieZone = 'xuper://title/xuper%3Amovies%3A15887';
+    const resolvedCdn = 'https://cdn.moviezone.test/master.m3u8';
+    final channel = Channel(
+      name: 'Madagascar 3',
+      url: 'https://primary.test/movie.m3u8',
+      servers: const [ChannelServer(name: 'MovieZone', url: movieZone)],
+    );
+    final plan = PlaybackSourcePlan.forChannel(
+      channel,
+      preferredUrl: movieZone,
+    );
+
+    expect(plan.current, movieZone);
+    expect(
+      plan.acceptsFailure(resolvedCdn, resolvedActiveUrl: resolvedCdn),
+      isTrue,
+    );
+    expect(plan.advance(), 'https://primary.test/movie.m3u8');
+  });
+
   test('starts with the server that previously worked for this series', () {
     final firstEpisode = Channel(
       name: 'Black Clover - Capítulo 1',
