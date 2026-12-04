@@ -181,7 +181,8 @@ void main() {
       expect(item.plot, 'A short synopsis.');
       expect(item.logo, 'https://images.test/poster.jpg');
       expect(item.backdrop, 'https://images.test/backdrop.jpg');
-      expect(item.servers, isEmpty);
+      expect(item.servers, hasLength(1));
+      expect(item.servers.first.name, 'MovieZone');
       expect(item.isDriftCatalog, isFalse);
       expect(payload.series, isEmpty);
     });
