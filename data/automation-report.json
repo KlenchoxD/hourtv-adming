@@ -1,121 +1,151 @@
 {
-  "generatedAt": "2026-10-04T00:16:51.430Z",
-  "durationMs": 2503,
+  "generatedAt": "2026-12-03T20:14:14.911Z",
+  "durationMs": 21158,
   "dryRun": false,
-  "moviesFound": 34,
-  "moviesDiscarded": 21,
+  "moviesFound": 32,
+  "moviesDiscarded": 27,
   "moviesAdded": 0,
   "moviesEnriched": 0,
-  "duplicates": 13,
+  "duplicates": 5,
   "tmdbErrors": 0,
   "providerErrors": 0,
   "invalidSources": 0,
   "addedTitles": [],
   "skipped": [
     {
-      "tmdbId": 969681,
-      "title": "Spider-Man: Brand New Day",
-      "reason": "Catálogo alcanzó el tamaño máximo configurado"
+      "tmdbId": 1300968,
+      "title": "Los juegos del hambre: Amanecer en la cosecha",
+      "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1423191,
-      "title": "Resident Evil",
-      "reason": "Catálogo alcanzó el tamaño máximo configurado"
+      "tmdbId": 1153576,
+      "title": "Street Fighter",
+      "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1204680,
-      "title": "Coyote vs. Acme",
-      "reason": "Catálogo alcanzó el tamaño máximo configurado"
-    },
-    {
-      "tmdbId": 1248832,
-      "title": "Digger",
-      "reason": "Catálogo alcanzó el tamaño máximo configurado"
-    },
-    {
-      "tmdbId": 1288445,
-      "title": "El motín",
-      "reason": "Catálogo alcanzó el tamaño máximo configurado"
+      "tmdbId": 1255833,
+      "title": "Whalefall",
+      "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 1263337,
       "title": "En el corazón de la bestia",
-      "reason": "Catálogo alcanzó el tamaño máximo configurado"
+      "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1283515,
-      "title": "Verity. La sombra de un engaño",
-      "reason": "Catálogo alcanzó el tamaño máximo configurado"
+      "tmdbId": 1400940,
+      "title": "Clayface",
+      "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1477712,
-      "title": "Dulce sabor a muerte",
-      "reason": "Catálogo alcanzó el tamaño máximo configurado"
+      "tmdbId": 1423191,
+      "title": "Resident Evil",
+      "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1465063,
-      "title": "La isla olvidada",
-      "reason": "Catálogo alcanzó el tamaño máximo configurado"
+      "tmdbId": 1058424,
+      "title": "Hope",
+      "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1240889,
-      "title": "Adolescencia, sexo y muerte en campamento Miasma",
-      "reason": "Catálogo alcanzó el tamaño máximo configurado"
+      "tmdbId": 1538497,
+      "title": "Hechizo: Bienvenidos a Hexe",
+      "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1101412,
-      "title": "Fall 2: Deadpoint",
-      "reason": "Catálogo alcanzó el tamaño máximo configurado"
+      "tmdbId": 1280115,
+      "title": "El camino del pequeño guerrero",
+      "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1599191,
-      "title": "仙逆剧场版：弑仙之战",
-      "reason": "Catálogo alcanzó el tamaño máximo configurado"
+      "tmdbId": 1400837,
+      "title": "La otra madre",
+      "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1368337,
-      "title": "La Odisea",
-      "reason": "Catálogo alcanzó el tamaño máximo configurado"
+      "tmdbId": 656908,
+      "title": "Ramayana: El Nacimiento de una Leyenda",
+      "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1377237,
-      "title": "Entrega al límite",
-      "reason": "Catálogo alcanzó el tamaño máximo configurado"
+      "tmdbId": 1400336,
+      "title": "Ahora los suegros son ellos",
+      "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1228834,
-      "title": "Operación Teherán",
-      "reason": "Catálogo alcanzó el tamaño máximo configurado"
+      "tmdbId": 1381071,
+      "title": "Godzilla Minus Zero",
+      "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1751701,
-      "title": "After Impact",
-      "reason": "Catálogo alcanzó el tamaño máximo configurado"
+      "tmdbId": 1567605,
+      "title": "Scrooge y los fantasmas de la Navidad",
+      "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1032863,
-      "title": "La hipótesis del amor",
-      "reason": "Catálogo alcanzó el tamaño máximo configurado"
+      "tmdbId": 1244523,
+      "title": "Boiuna: La leyenda del Amazonas",
+      "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1294189,
-      "title": "The Mongoose",
-      "reason": "Catálogo alcanzó el tamaño máximo configurado"
+      "tmdbId": 671,
+      "title": "Harry Potter y la piedra filosofal",
+      "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1375646,
-      "title": "Colony",
-      "reason": "Catálogo alcanzó el tamaño máximo configurado"
+      "tmdbId": 1078446,
+      "title": "Noche de paz 2",
+      "reason": "Votos 11 por debajo del mínimo (50)"
     },
     {
-      "tmdbId": 977942,
-      "title": "El hombre que desafió al rey",
-      "reason": "Catálogo alcanzó el tamaño máximo configurado"
+      "tmdbId": 1288445,
+      "title": "El motín",
+      "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1492640,
-      "title": "Unabomber",
-      "reason": "Catálogo alcanzó el tamaño máximo configurado"
+      "tmdbId": 1422041,
+      "title": "La bola negra",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1003596,
+      "title": "Vengadores: Doomsday",
+      "reason": "Rating 0 por debajo del mínimo (5.5)"
+    },
+    {
+      "tmdbId": 1741617,
+      "title": "Hansel & Gretel's Halloween",
+      "reason": "Votos 10 por debajo del mínimo (50)"
+    },
+    {
+      "tmdbId": 1137888,
+      "title": "En busca del saco mágico",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1765072,
+      "title": "Puedes verlo todo",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1595124,
+      "title": "Hermanastras",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1584720,
+      "title": "Recep İvedik 8: Veresiye",
+      "reason": "Rating 0 por debajo del mínimo (5.5)"
+    },
+    {
+      "tmdbId": 1480665,
+      "title": "Quasimodo, el alma de París",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1458300,
+      "title": "Mosquito Bowl: Un partido en plena guerra",
+      "reason": "Sin fuente autorizada configurada"
     }
   ]
 }
