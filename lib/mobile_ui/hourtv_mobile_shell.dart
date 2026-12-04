@@ -325,12 +325,6 @@ class _HourTvMobileShellState extends State<HourTvMobileShell>
   }
 
   void _openSetting(BuildContext context, String label) {
-    if (label == 'Historial') {
-      // Es la pestaña Historial de Mi Biblioteca (con sus filtros).
-      HourTvMobileLibrary.openTab.value = 'Historial';
-      _setDestination(HourTvMobileDestination.library);
-      return;
-    }
     final page = switch (label) {
       'Calendario de anime' => HourTvAnimeCalendarPage(
         store: store,
@@ -920,7 +914,6 @@ class _HourTvMobileHomeState extends State<HourTvMobileHome> {
                 sliver: SliverToBoxAdapter(
                   child: HourTvSectionHeader(
                     title: 'Recomendado para ti',
-                    actionLabel: _recommendations.first.reason,
                   ),
                 ),
               ),
@@ -3259,7 +3252,6 @@ class HourTvMobileProfile extends StatelessWidget {
           'Cuenta',
           email ?? 'Iniciar sesión o crear cuenta',
         ),
-      (Icons.history_rounded, 'Historial', 'Películas y episodios que viste'),
       (
         Icons.calendar_month_rounded,
         'Calendario de anime',

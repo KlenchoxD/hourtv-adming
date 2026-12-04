@@ -84,22 +84,6 @@ class _HourTvPlaybackSettingsPageState
               }
             },
           ),
-        const SettingsSectionLabel('Servidor y calidad'),
-        const SettingsInfoRow(
-          icon: Icons.dns_rounded,
-          title: 'Servidor',
-          subtitle:
-              'Cuando un canal ofrece varios servidores, cámbialo desde el '
-              'reproductor (ícono de ajustes, arriba a la derecha).',
-        ),
-        const SettingsInfoRow(
-          icon: Icons.high_quality_rounded,
-          title: 'Calidad',
-          subtitle:
-              'Automática: se ajusta a tu conexión. Si la fuente ofrece '
-              'varias calidades, elige una desde el reproductor (ajustes → '
-              'Calidad).',
-        ),
       ],
     );
   }
