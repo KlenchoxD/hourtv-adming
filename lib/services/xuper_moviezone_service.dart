@@ -103,92 +103,106 @@ class XuperMovieZoneService {
     final data = _map(firstPage['data']);
     final seasons = _readSeasons(data?['seasons']);
     final requestedSeasons = seasons.isEmpty ? const [1] : seasons;
-    final allEpisodes = <Channel>[];
-    for (final season in requestedSeasons) {
-      final page = season == 1
-          ? firstPage
-          : await _fetchEpisodePage(seriesId, season, client: client);
-      final seasonData = _map(page['data']);
-      final initialPosts = seasonData?['posts'];
-      if (initialPosts is! List) continue;
-      final posts = List<dynamic>.from(initialPosts);
-      final pagination = _map(seasonData?['pagination']);
-      final pages = _int(pagination?['last_page']) ?? 1;
-      if (pages > 100) {
-        throw const XuperPlaybackException('Demasiadas páginas de episodios.');
-      }
-      for (var pageNumber = 2; pageNumber <= pages; pageNumber++) {
-        final extra = await _fetchEpisodePage(
-          seriesId,
-          season,
-          client: client,
-          page: pageNumber,
-        );
-        final extraPosts = _map(extra['data'])?['posts'];
-        if (extraPosts is! List) {
-          throw const XuperPlaybackException('Página de episodios inválida.');
-        }
-        posts.addAll(extraPosts);
-      }
-      for (var index = 0; index < posts.length; index++) {
-        final episode = _map(posts[index]);
-        if (episode == null) continue;
-        final id = _text(episode['_id']);
-        if (id == null) continue;
-        final number = _int(episode['episode_number']) ?? index + 1;
-        final title = _text(episode['title']) ?? 'Episodio $number';
-        final images = episode['images'];
-        final still =
-            _imageUrl(
-              _map(
-                images is List && images.isNotEmpty ? images.first : images,
-              )?['still'],
-            ) ??
-            (_text(episode['still_path']) == null
-                ? null
-                : 'https://image.tmdb.org/t/p/w500${episode['still_path']}');
-        allEpisodes.add(
-          XuperMetadataOverrides.applyEpisode(
-            Channel(
-              name: title,
-              url: internalUrlForContentId('xuper:episode:$id'),
-              logo: still,
-              group: 'T$season',
-              tvgId: 'xuper:episode:$id',
-              episodeNumber: number,
-              tvgName: title,
-              category: 'xuper',
-              forcedType: 'series',
-              duration: _duration(episode['runtime']),
-              plot: _text(episode['overview'] ?? episode['synopsis']),
-              servers: [
-                ChannelServer(
-                  name: 'MovieZone',
-                  url: internalUrlForContentId('xuper:episode:$id'),
-                ),
-              ],
-            ),
+
+    final ownedClient = client == null;
+    final sharedClient = client ?? http.Client();
+    try {
+      final seasonResults = await Future.wait(
+        requestedSeasons.map((season) async {
+          final page = season == 1
+              ? firstPage
+              : await _fetchEpisodePage(
+                  seriesId, season, client: sharedClient);
+          final seasonData = _map(page['data']);
+          final initialPosts = seasonData?['posts'];
+          if (initialPosts is! List) return <Channel>[];
+          final posts = List<dynamic>.from(initialPosts);
+          final pagination = _map(seasonData?['pagination']);
+          final pages = _int(pagination?['last_page']) ?? 1;
+          if (pages > 100) {
+            throw const XuperPlaybackException(
+                'Demasiadas páginas de episodios.');
+          }
+          if (pages > 1) {
+            final extraPages = await Future.wait([
+              for (var p = 2; p <= pages; p++)
+                _fetchEpisodePage(seriesId, season,
+                    client: sharedClient, page: p),
+            ]);
+            for (final extra in extraPages) {
+              final extraPosts = _map(extra['data'])?['posts'];
+              if (extraPosts is! List) {
+                throw const XuperPlaybackException(
+                    'Página de episodios inválida.');
+              }
+              posts.addAll(extraPosts);
+            }
+          }
+          final episodeOverrides = XuperMetadataOverrides.read(
             XuperMetadataOverrides.read(
-              XuperMetadataOverrides.read(
-                overrides[seriesContentId],
-              )['episodes'],
-            ),
-          ),
-        );
-      }
-    }
-    return XuperEpisodeCatalog(
-      seasons: requestedSeasons,
-      episodes: List<Channel>.unmodifiable(
-        allEpisodes..sort((a, b) {
-          final sa = _int((a.group ?? '').replaceFirst('T', '')) ?? 1;
-          final sb = _int((b.group ?? '').replaceFirst('T', '')) ?? 1;
-          return sa != sb
-              ? sa.compareTo(sb)
-              : a.episodeNumberOr(1).compareTo(b.episodeNumberOr(1));
+              overrides[seriesContentId],
+            )['episodes'],
+          );
+          return <Channel>[
+            for (var index = 0; index < posts.length; index++)
+              if (_map(posts[index]) case final episode?
+                  when _text(episode['_id']) != null)
+                XuperMetadataOverrides.applyEpisode(
+                  Channel(
+                    name: _text(episode['title']) ??
+                        'Episodio ${_int(episode['episode_number']) ?? index + 1}',
+                    url: internalUrlForContentId(
+                        'xuper:episode:${_text(episode['_id'])}'),
+                    logo: _imageUrl(
+                          _map(
+                            episode['images'] is List &&
+                                    (episode['images'] as List).isNotEmpty
+                                ? (episode['images'] as List).first
+                                : episode['images'],
+                          )?['still'],
+                        ) ??
+                        (_text(episode['still_path']) == null
+                            ? null
+                            : 'https://image.tmdb.org/t/p/w500${episode['still_path']}'),
+                    group: 'T$season',
+                    tvgId: 'xuper:episode:${_text(episode['_id'])}',
+                    episodeNumber:
+                        _int(episode['episode_number']) ?? index + 1,
+                    tvgName: _text(episode['title']) ??
+                        'Episodio ${_int(episode['episode_number']) ?? index + 1}',
+                    category: 'xuper',
+                    forcedType: 'series',
+                    duration: _duration(episode['runtime']),
+                    plot: _text(episode['overview'] ?? episode['synopsis']),
+                    servers: [
+                      ChannelServer(
+                        name: 'MovieZone',
+                        url: internalUrlForContentId(
+                            'xuper:episode:${_text(episode['_id'])}'),
+                      ),
+                    ],
+                  ),
+                  episodeOverrides,
+                ),
+          ];
         }),
-      ),
-    );
+      );
+      final allEpisodes = seasonResults.expand((e) => e).toList();
+      return XuperEpisodeCatalog(
+        seasons: requestedSeasons,
+        episodes: List<Channel>.unmodifiable(
+          allEpisodes..sort((a, b) {
+            final sa = _int((a.group ?? '').replaceFirst('T', '')) ?? 1;
+            final sb = _int((b.group ?? '').replaceFirst('T', '')) ?? 1;
+            return sa != sb
+                ? sa.compareTo(sb)
+                : a.episodeNumberOr(1).compareTo(b.episodeNumberOr(1));
+          }),
+        ),
+      );
+    } finally {
+      if (ownedClient) sharedClient.close();
+    }
   }
 
   static Future<ResolvedStream> resolveInternalUrl(
