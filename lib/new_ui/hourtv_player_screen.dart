@@ -27,6 +27,7 @@ import '../services/playback_source_fallback.dart';
 import '../services/playback_startup_watchdog.dart';
 import '../services/playback_engine_fallback_policy.dart';
 import '../services/playback_engine_platform_router.dart';
+import '../services/intro_skip_service.dart';
 import '../services/remote_playback.dart';
 import '../services/sync/profile_sync_engine.dart';
 import '../services/subtitles/hourtv_subtitle_track.dart';
@@ -198,6 +199,7 @@ class _PlayerScreenState extends State<PlayerScreen>
   bool _advancingEpisode = false;
   int _lastProgressSecond = -1;
   final PrerollSession _prerollSession = PrerollSession();
+  List<SkipInterval> _skipIntervals = const [];
   // Posicion (ms) que este canal debe reanudar tras inicializar el video.
   // Se consume en el primer tick de progreso para no pisar el seek con un
   // reporte de posicion 0 del reproductor recien montado.
@@ -311,7 +313,36 @@ class _PlayerScreenState extends State<PlayerScreen>
     if (!mounted) return;
     await StorageService.saveRecent(channel);
     if (!mounted) return;
+    unawaited(_loadSkipIntervals(channel));
     await _init(channel, streamUrl: streamUrl);
+  }
+
+  Future<void> _loadSkipIntervals(Channel channel) async {
+    _skipIntervals = const [];
+    if (channel.type != MediaType.series) return;
+    final episodeNum = channel.episodeNumberOr(0);
+    if (episodeNum <= 0) return;
+    final store = ContentStore.instance;
+    // Find anilistId from any XtreamSeries whose episodes match this channel.
+    final allSeries = [...store.series, ...store.animeApiSeries];
+    for (final s in allSeries) {
+      if (s.anilistId == null) continue;
+      final episodes = s.episodes;
+      if (episodes == null) continue;
+      final match = episodes.any((ep) =>
+          ep.tvgId == channel.tvgId ||
+          ep.url == channel.url ||
+          ep.catalogTitleId == channel.catalogTitleId);
+      if (!match && s.name != channel.name) continue;
+      final intervals = await IntroSkipService.instance.getAnimeSkips(
+        anilistId: s.anilistId!,
+        episode: episodeNum,
+      );
+      if (intervals.isNotEmpty && mounted) {
+        setState(() => _skipIntervals = intervals);
+      }
+      return;
+    }
   }
 
   /// Reanudacion estilo Netflix. Se llama con el controller YA inicializado
@@ -602,6 +633,15 @@ class _PlayerScreenState extends State<PlayerScreen>
     _resetEpisodeUi();
     await controller.seekTo(Duration.zero);
     await controller.play();
+    _showChromeControls();
+  }
+
+  Future<void> _skipToEnd(SkipInterval interval) async {
+    final controller = _vc;
+    if (controller == null || !controller.value.isInitialized) return;
+    final duration = controller.value.duration;
+    final target = interval.endDuration;
+    await controller.seekTo(duration > target ? target : duration);
     _showChromeControls();
   }
 
@@ -3225,9 +3265,37 @@ class _PlayerScreenState extends State<PlayerScreen>
     if (controller == null || !_isSeriesEpisode) {
       return const SizedBox.shrink();
     }
+    final op = _skipIntervals.where((i) => i.type == 'op').toList();
+    if (op.isNotEmpty) {
+      // AniSkip data: show button during the actual opening interval.
+      final interval = op.first;
+      return Positioned(
+        right: 24,
+        bottom: DeviceProfile.isTv(context) ? 160 : 120,
+        child: _VideoSelector(
+          controller: controller,
+          select: (v) => (v.isInitialized, v.position.inSeconds),
+          builder: (context, value) {
+            final pos = value.position.inSeconds.toDouble();
+            if (!value.isInitialized ||
+                pos < interval.startTime - 2 ||
+                pos > interval.endTime - 3 ||
+                _playbackEnded.value) {
+              return const SizedBox.shrink();
+            }
+            return _overlayAction(
+              icon: Icons.skip_next_rounded,
+              label: 'Omitir intro',
+              onTap: () => unawaited(_skipToEnd(interval)),
+            );
+          },
+        ),
+      );
+    }
+    // Fallback: estimated fixed skip for first 70 seconds.
     return Positioned(
       right: 24,
-      bottom: DeviceProfile.isTv(context) ? 138 : 90,
+      bottom: DeviceProfile.isTv(context) ? 160 : 120,
       child: _VideoSelector(
         controller: controller,
         select: (v) =>
@@ -3244,7 +3312,7 @@ class _PlayerScreenState extends State<PlayerScreen>
           }
           return _overlayAction(
             icon: Icons.skip_next_rounded,
-            label: 'Omitir introducci\u00f3n \u00b7 salto estimado 1:25',
+            label: 'Omitir intro \u00b7 estimado',
             onTap: () => unawaited(_skipEstimatedIntro()),
           );
         },
