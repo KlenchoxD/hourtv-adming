@@ -3,6 +3,7 @@ import 'dart:collection';
 import 'dart:convert';
 
 import 'package:flutter/services.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:video_player/video_player.dart';
 
@@ -40,7 +41,11 @@ class OpenPlayerNativeResolver {
     OpenPlayerMediaCapture? capture,
     LocalHlsProxy Function()? createProxy,
   }) : _capture = capture ?? _HeadlessOpenPlayerCapture(),
-       _createProxy = createProxy ?? LocalHlsProxy.new;
+       _createProxy =
+           createProxy ??
+           (() => LocalHlsProxy(
+             onDiagnostic: (message) => debugPrint('[OPENPLAYER] $message'),
+           ));
   final OpenPlayerMediaCapture _capture;
   final LocalHlsProxy Function() _createProxy;
   LocalHlsProxy? _proxy;

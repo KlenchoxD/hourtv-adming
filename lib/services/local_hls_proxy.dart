@@ -26,10 +26,12 @@ class LocalHlsProxy {
     http.Client? client,
     this.cookiesFor,
     this.timeout = const Duration(seconds: 12),
+    this.onDiagnostic,
   }) : _client = client ?? http.Client();
 
   final http.Client _client;
   final Duration timeout;
+  final void Function(String message)? onDiagnostic;
   final Future<String?> Function(Uri)? cookiesFor;
   Future<String?> Function(Uri)? _activeCookiesFor;
   final _resources = <String, _Resource>{};
@@ -258,8 +260,10 @@ class LocalHlsProxy {
   }
 
   Future<void> _serve(HttpRequest request) async {
+    final elapsed = Stopwatch()..start();
     final response = request.response;
     final resource = _resources[request.uri.path];
+    onDiagnostic?.call('request kind=${resource?.kind.name ?? "unknown"}');
     try {
       if (_closed || resource == null) {
         response.statusCode = HttpStatus.notFound;
@@ -328,7 +332,13 @@ class LocalHlsProxy {
         await response.addStream(upstream.stream.timeout(timeout));
       }
       await response.close();
+      onDiagnostic?.call(
+        'response kind=${resource?.kind.name ?? "unknown"} status=${response.statusCode} ms=${elapsed.elapsedMilliseconds}',
+      );
     } catch (error) {
+      onDiagnostic?.call(
+        'failure kind=${resource?.kind.name ?? "unknown"} type=${error.runtimeType} ms=${elapsed.elapsedMilliseconds}',
+      );
       try {
         response.statusCode = error is TimeoutException
             ? HttpStatus.gatewayTimeout

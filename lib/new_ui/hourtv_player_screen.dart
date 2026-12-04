@@ -949,7 +949,9 @@ class _PlayerScreenState extends State<PlayerScreen>
         engine,
         initializingController.initialize,
         isLive: ch.type == MediaType.live,
-      ).timeout(const Duration(seconds: 12));
+      ).timeout(
+        Duration(seconds: OpenPlayerService.isEmbed(targetUrl) ? 30 : 12),
+      );
       if (!current()) return;
       debugPrint('[PLAYER] initialize_done');
       unawaited(
