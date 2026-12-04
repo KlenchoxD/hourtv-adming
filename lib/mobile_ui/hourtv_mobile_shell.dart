@@ -758,14 +758,16 @@ class _HourTvMobileHomeState extends State<HourTvMobileHome> {
             driftSeries.isEmpty);
 
     final isLoading =
-        (_moviesPageSource != null &&
-            _moviesPageSource!.isLoading &&
-            driftMovies.isEmpty &&
-            driftSeries.isEmpty) ||
-        (widget.store.loading &&
-            widget.movies.isEmpty &&
-            driftMovies.isEmpty &&
-            driftSeries.isEmpty);
+        effectiveMovies.isEmpty &&
+        effectiveSeries.isEmpty &&
+        ((_moviesPageSource != null &&
+                _moviesPageSource!.isLoading &&
+                driftMovies.isEmpty &&
+                driftSeries.isEmpty) ||
+            (widget.store.loading &&
+                widget.movies.isEmpty &&
+                driftMovies.isEmpty &&
+                driftSeries.isEmpty));
 
     return NotificationListener<ScrollNotification>(
       onNotification: (notification) {

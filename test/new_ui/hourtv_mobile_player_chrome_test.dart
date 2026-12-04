@@ -3,6 +3,31 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:streamtv/new_ui/hourtv_mobile_player_chrome.dart';
 
 void main() {
+  testWidgets('CC opens HourTV subtitle selector directly', (tester) async {
+    var opened = false;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: HourTvMobilePlayerToolbar(
+            qualityLabel: 'Auto',
+            speedLabel: '1x',
+            landscape: false,
+            onAudio: () {},
+            onSubtitles: () => opened = true,
+            subtitlesEnabled: true,
+            onQuality: () {},
+            onSpeed: () {},
+            onPip: () {},
+            onSettings: () {},
+            onFullscreen: () {},
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.byTooltip('Subtítulos'));
+    expect(opened, isTrue);
+    expect(tester.takeException(), isNull);
+  });
   testWidgets('landscape server pill stays aligned to the right safe inset', (
     tester,
   ) async {

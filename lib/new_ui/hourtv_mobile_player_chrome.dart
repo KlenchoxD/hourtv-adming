@@ -166,6 +166,8 @@ class HourTvMobilePlayerToolbar extends StatelessWidget {
     required this.speedLabel,
     required this.landscape,
     required this.onAudio,
+    this.onSubtitles,
+    this.subtitlesEnabled = false,
     required this.onQuality,
     required this.onSpeed,
     required this.onPip,
@@ -173,6 +175,8 @@ class HourTvMobilePlayerToolbar extends StatelessWidget {
     required this.onFullscreen,
   });
   final String qualityLabel, speedLabel;
+  final VoidCallback? onSubtitles;
+  final bool subtitlesEnabled;
   final bool landscape;
   final VoidCallback onAudio,
       onQuality,
@@ -185,11 +189,18 @@ class HourTvMobilePlayerToolbar extends StatelessWidget {
     builder: (context, constraints) {
       final actions = <Widget>[
         _TextAction(
-          label: 'Audio y subtítulos',
-          icon: Icons.subtitles_outlined,
-          tooltip: 'Audio y subtítulos',
+          label: onSubtitles == null ? 'Audio y subtítulos' : 'Audio',
+          icon: Icons.audiotrack_outlined,
+          tooltip: onSubtitles == null ? 'Audio y subtítulos' : 'Audio',
           onTap: onAudio,
         ),
+        if (onSubtitles != null)
+          PlayerChromeIconButton(
+            icon: Icons.closed_caption_outlined,
+            label: 'Subtítulos',
+            selected: subtitlesEnabled,
+            onPressed: onSubtitles!,
+          ),
         _TextAction(
           label: qualityLabel,
           tooltip: 'Calidad',

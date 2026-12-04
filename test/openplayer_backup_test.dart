@@ -7,7 +7,6 @@ import 'package:streamtv/services/openplayer_service.dart';
 import 'package:streamtv/services/provider_channel_merge.dart';
 import 'package:streamtv/services/catalog_parser.dart';
 import 'package:streamtv/services/playback_source_fallback.dart';
-import 'package:streamtv/new_ui/openplayer_embed_view.dart';
 import 'package:streamtv/database/catalog_database.dart';
 import 'package:streamtv/services/catalog/catalog_repository.dart';
 
@@ -234,21 +233,15 @@ void main() {
       );
     },
   );
-  test(
-    'official player is embedded in iframe and rejects foreign embed URLs',
-    () {
-      expect(
-        OpenPlayerEmbedView.document('https://openplayer.sbs/e/movie/80321'),
-        contains('<iframe src="https://openplayer.sbs/e/movie/80321"'),
-      );
-      expect(
-        () => OpenPlayerEmbedView.document('https://evil.test/e/movie/1'),
-        throwsFormatException,
-      );
-      expect(
-        OpenPlayerService.isEmbed('https://openplayer.sbs@evil.test/e/movie/1'),
-        isFalse,
-      );
-    },
-  );
+  test('provider embed identification rejects foreign origins', () {
+    expect(
+      OpenPlayerService.isEmbed('https://openplayer.sbs/e/movie/80321'),
+      isTrue,
+    );
+    expect(OpenPlayerService.isEmbed('https://evil.test/e/movie/1'), isFalse);
+    expect(
+      OpenPlayerService.isEmbed('https://openplayer.sbs@evil.test/e/movie/1'),
+      isFalse,
+    );
+  });
 }

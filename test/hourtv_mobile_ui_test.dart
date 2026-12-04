@@ -54,22 +54,29 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    await tester.pumpWidget(const HourTVApp());
-    // Pasa la pausa de marca de _LaunchSplash (900ms) antes de que aparezca
-    // la app de verdad.
-    await tester.pump(const Duration(milliseconds: 950));
+    // Navigation is independent of network/bootstrap readiness.
+    var selected = -1;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          bottomNavigationBar: HourTvBottomNavigation(
+            index: 0,
+            onChanged: (index) => selected = index,
+          ),
+        ),
+      ),
+    );
 
     final nav = find.byType(HourTvBottomNavigation);
     expect(find.text('INICIO'), findsOneWidget);
     // "TV" tambien aparece dentro de la pastilla verde del logo HourTV en el
     // header: se busca solo dentro de la barra de navegacion inferior.
-    expect(
-      find.descendant(of: nav, matching: find.text('TV')),
-      findsOneWidget,
-    );
+    expect(find.descendant(of: nav, matching: find.text('TV')), findsOneWidget);
     expect(find.text('BUSCAR'), findsOneWidget);
     expect(find.text('MI BIBLIOTECA'), findsOneWidget);
     expect(find.text('PERFIL'), findsOneWidget);
+    await tester.tap(find.text('BUSCAR'));
+    expect(selected, 2);
   });
 
   testWidgets('mobile search ignores accents and persists submitted history', (
@@ -78,8 +85,18 @@ void main() {
     final history = _MemorySearchHistoryStore();
     Channel? opened;
     final content = <Channel>[
-      Channel(name: 'Álma de cristal', url: 'movie://alma', forcedType: 'movie', year: '2023'),
-      Channel(name: 'Frontera Roja', url: 'series://frontera', forcedType: 'series', year: '2026'),
+      Channel(
+        name: 'Álma de cristal',
+        url: 'movie://alma',
+        forcedType: 'movie',
+        year: '2023',
+      ),
+      Channel(
+        name: 'Frontera Roja',
+        url: 'series://frontera',
+        forcedType: 'series',
+        year: '2026',
+      ),
     ];
     await tester.pumpWidget(
       MaterialApp(

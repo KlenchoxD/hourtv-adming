@@ -207,9 +207,26 @@ class CatalogRepository extends ChangeNotifier {
     }
     final payload = await fallbackPayloadLoader!();
     if (!_hasOpenPlayer(payload)) return;
-    await populateFromPayload(
-      CatalogPayload(xuperChannels: payload.xuperChannels),
+    final progress = await dao.getLastCatalogRevision(
+      syncKey: 'openplayer_bundle_progress_v1',
     );
+    for (
+      var start = progress;
+      start < payload.xuperChannels.length;
+      start += 200
+    ) {
+      final end = math.min(start + 200, payload.xuperChannels.length);
+      await populateFromPayload(
+        CatalogPayload(
+          xuperChannels: payload.xuperChannels.sublist(start, end),
+        ),
+      );
+      await dao.setLastCatalogRevision(
+        end,
+        syncKey: 'openplayer_bundle_progress_v1',
+      );
+      await Future<void>.delayed(Duration.zero);
+    }
     await dao.setLastCatalogRevision(1, syncKey: 'openplayer_bundle_v1');
   }
 

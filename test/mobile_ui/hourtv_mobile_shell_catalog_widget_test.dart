@@ -46,6 +46,12 @@ class TestFailingCatalogDao extends CatalogDao {
   }
 }
 
+class _PendingCatalogPageSource extends CatalogPageSource {
+  _PendingCatalogPageSource({required super.dao});
+  @override
+  bool get isLoading => true;
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -86,6 +92,38 @@ void main() {
   }
 
   group('HourTvMobileShell Catalog Widget Tests', () {
+    testWidgets(
+      'published Home remains visible while provider index is loading',
+      (tester) async {
+        final movie = Channel(
+          name: 'Published movie',
+          url: 'https://video.test/movie.mp4',
+          forcedType: 'movie',
+        );
+        await preparePublishedCatalog([movie]);
+        final pending = _PendingCatalogPageSource(dao: dao);
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: HourTvMobileHome(
+                movies: [movie],
+                allContent: [movie],
+                store: ContentStore.instance,
+                onOpen: (_) {},
+                onSearch: () {},
+                onProfile: () {},
+                catalogRepository: repository,
+                moviesPageSource: pending,
+              ),
+            ),
+          ),
+        );
+        await tester.pump(const Duration(milliseconds: 100));
+        expect(find.text('Published movie'), findsWidgets);
+        expect(find.byType(CircularProgressIndicator), findsNothing);
+        await tester.pumpWidget(const SizedBox.shrink());
+      },
+    );
     testWidgets('Inicio no pagina previews durante el scroll', (tester) async {
       final now = DateTime.utc(2026, 9, 10, 12);
       for (var i = 1; i <= 45; i++) {

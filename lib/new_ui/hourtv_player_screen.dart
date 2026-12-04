@@ -1,4 +1,4 @@
-import 'openplayer_embed_view.dart';
+import '../services/openplayer_native_resolver.dart';
 import '../services/openplayer_service.dart';
 import 'dart:async';
 import 'package:flutter/foundation.dart';
@@ -161,7 +161,6 @@ class _PlayerScreenState extends State<PlayerScreen>
   // llamada "fresca" a _init (cambio de canal, seleccion manual de servidor,
   // botón Reintentar) y se recorre sola cuando un mirror falla en caliente.
   PlaybackSourcePlan? _sourcePlan;
-  String? _officialEmbedUrl;
   PlaybackEngineBackend _activePlaybackEngine = PlaybackEngineBackend.media3;
   Duration _lastStablePosition = Duration.zero;
   Duration _lastStableDuration = Duration.zero;
@@ -720,7 +719,6 @@ class _PlayerScreenState extends State<PlayerScreen>
       }
       targetUrl = xuperResolved.url;
     }
-    _officialEmbedUrl = null;
     final sourcePosition = _sourcePlan == null
         ? ''
         : ' server=${_sourcePlan!.currentIndex + 1}/${_sourcePlan!.sources.length}';
@@ -786,13 +784,6 @@ class _PlayerScreenState extends State<PlayerScreen>
     if (xuperResolved != null) {
       _releaseResolvedStream = xuperResolved.release;
     }
-    if (OpenPlayerService.isEmbed(targetUrl)) {
-      setState(() {
-        _officialEmbedUrl = targetUrl;
-        _loading = false;
-      });
-      return;
-    }
     // D.E: avanzar epoch para invalidar descargas en vuelo del vídeo anterior
     _subtitleController.advanceEpoch();
     final subtitleGeneration = ++_subtitleDiscoveryGeneration;
@@ -817,7 +808,22 @@ class _PlayerScreenState extends State<PlayerScreen>
       // VOD cuyo servidor es una pagina embed (streamwish, vidhide, dood...):
       // como Xuper, se intenta extraer el .m3u8/.mp4 directo y reproducirlo
       // nativo en ExoPlayer con su Referer. En Vivo nunca entra aqui.
-      if (direct == null &&
+      if (direct == null && OpenPlayerService.isEmbed(targetUrl)) {
+        final resolver = OpenPlayerNativeResolver();
+        final resolved = await resolver.resolve(
+          targetUrl,
+          request: extractionRequest,
+        );
+        if (!current()) {
+          await resolved.release?.call();
+          return;
+        }
+        _releaseResolvedStream = resolved.release;
+        playUrl = resolved.url;
+        playHeaders = resolved.headers;
+        resolvedFormatHint = resolved.formatHint;
+        resolvedSubtitleTracks = resolved.subtitleTracks;
+      } else if (direct == null &&
           TemporaryPlaybackLinks.instance.manages(targetUrl)) {
         final ticket = await TemporaryPlaybackLinks.instance.resolve(targetUrl);
         if (!current()) return;
@@ -2366,65 +2372,6 @@ class _PlayerScreenState extends State<PlayerScreen>
     if (mounted) _screenFocus.requestFocus();
   }
 
-  Future<void> _showAudioAndSubtitles() async {
-    final selection = await showModalBottomSheet<String>(
-      context: context,
-      backgroundColor: _hourSurface,
-      showDragHandle: true,
-      useSafeArea: true,
-      constraints: const BoxConstraints(maxWidth: 520),
-      builder: (sheetContext) => Padding(
-        padding: const EdgeInsets.only(bottom: 16),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Padding(
-              padding: EdgeInsets.fromLTRB(24, 0, 24, 12),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  'Audio y subtítulos',
-                  style: TextStyle(
-                    fontFamily: 'Roboto',
-                    fontSize: 20,
-                    color: Colors.white,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-            ),
-            ListTile(
-              leading: const Icon(
-                Icons.audiotrack_rounded,
-                color: Colors.white,
-              ),
-              title: const Text(
-                'Audio',
-                style: TextStyle(fontFamily: 'Roboto', color: Colors.white),
-              ),
-              onTap: () => Navigator.pop(sheetContext, 'audio'),
-            ),
-            ListTile(
-              leading: const Icon(
-                Icons.subtitles_outlined,
-                color: Colors.white,
-              ),
-              title: const Text(
-                'Subtítulos',
-                style: TextStyle(fontFamily: 'Roboto', color: Colors.white),
-              ),
-              onTap: () => Navigator.pop(sheetContext, 'subtitles'),
-            ),
-          ],
-        ),
-      ),
-    );
-    if (!mounted) return;
-    if (selection == 'audio') await _showAudioSelector();
-    if (selection == 'subtitles') await _showSubtitleSelector();
-    if (mounted) _screenFocus.requestFocus();
-  }
-
   Future<void> _showSpeedSelector() async {
     final controller = _vc;
     if (controller == null || !controller.value.isInitialized || _isLive) {
@@ -2571,232 +2518,219 @@ class _PlayerScreenState extends State<PlayerScreen>
   }
 
   @override
-  Widget build(BuildContext context) => _officialEmbedUrl != null
-      ? OpenPlayerEmbedView(
-          url: _officialEmbedUrl!,
-          title: _currentChannel.name,
-          onServers: _showServerSelector,
-        )
-      : PopScope(
-          canPop: !_showList && !_chromeVisible,
-          onPopInvokedWithResult: (didPop, _) {
-            if (didPop) return;
-            if (_showList) {
-              setState(() => _showList = false);
-            } else if (_chromeVisible) {
-              setState(() => _chromeVisible = false);
-            }
-          },
-          child: Focus(
-            focusNode: _screenFocus,
-            autofocus: true,
-            onKeyEvent: _onKey,
-            child: Scaffold(
-              backgroundColor: Colors.black,
-              body: GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: _toggleChrome,
-                onDoubleTapDown: _onDoubleTapDown,
-                onDoubleTap: _onDoubleTapSeek,
-                onHorizontalDragEnd: _onHorizontalDragEnd,
-                onVerticalDragStart: _onVerticalDragStart,
-                onVerticalDragUpdate: _onVerticalDragUpdate,
-                child: Stack(
-                  children: [
-                    // El video va FUERA del SafeArea, a sangre: dentro, el
-                    // inset del recorte de camara le dejaba franjas negras a
-                    // los lados en horizontal. Los controles si respetan el
-                    // SafeArea, para no quedar debajo del notch.
-                    //
-                    // OJO: en Android el video va dentro de un `Center` con
-                    // restricciones SUELTAS. Se intento unificarlo con el
-                    // resto de plataformas usando Positioned.fill +
-                    // SizedBox.expand (restricciones ajustadas) y la pantalla
-                    // volvio a quedarse en negro con el audio sonando: el
-                    // decodificador seguia entregando fotogramas (logcat:
-                    // queueBuffer fps=30) pero la textura externa no se
-                    // componia. Verificado en el Infinix. No cambiar sin
-                    // probar en dispositivo.
-                    if (defaultTargetPlatform == TargetPlatform.android)
-                      Positioned.fill(
-                        child: RepaintBoundary(
-                          child: Center(
-                            child: _loading
-                                ? _androidLoadingSurface()
-                                : _err != null
-                                ? _ew()
-                                : _cc != null
-                                ? _androidVideoStage()
-                                : const SizedBox(),
-                          ),
-                        ),
-                      )
-                    else
-                      Positioned.fill(
-                        child: RepaintBoundary(
-                          child: _loading
-                              ? Center(child: _lw())
-                              : _err != null
-                              ? Center(child: _ew())
-                              : _vc != null
-                              ? _videoStage()
-                              : const SizedBox(),
-                        ),
-                      ),
-                    if (!DeviceProfile.isTv(context) &&
-                        !DeviceProfile.isDesktop(context))
-                      Positioned.fill(
-                        child: HourTvPlayerScrim(visible: _chromeVisible),
-                      ),
-                    // Positioned.fill obligatorio: como hijo sin posicionar,
-                    // este SafeArea se dimensionaba a su contenido, y el Stack
-                    // de dentro solo tiene hijos Positioned, asi que colapsaba
-                    // a 0x0 y arrastraba al Stack exterior. Resultado: pantalla
-                    // completamente negra, sin video y sin controles.
-                    Positioned.fill(
-                      child: RepaintBoundary(
-                        child: SafeArea(
-                          minimum: EdgeInsets.symmetric(
-                            horizontal: DeviceProfile.isTv(context) ? 12 : 0,
-                          ),
-                          child: Stack(
-                            children: [
-                              if (_screenDim > 0)
-                                Positioned.fill(
-                                  child: IgnorePointer(
-                                    child: ColoredBox(
-                                      color: Colors.black.withValues(
-                                        alpha: _screenDim,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              if (_vc != null) _subtitleOverlay(_vc!),
-                              // One fullscreen handoff surface owns the artwork,
-                              // source wheel and the single fade after playback is
-                              // really advancing. Never cross-fade duplicate layers.
-                              if (_useServerHandoff &&
-                                  _handoffStarted &&
-                                  _err == null)
-                                Positioned.fill(
-                                  child: ValueListenableBuilder<bool>(
-                                    valueListenable: _handoffReady,
-                                    builder: (_, ready, _) =>
-                                        _serverHandoff(ready),
-                                  ),
-                                ),
-                              Positioned.fill(child: _playbackCenter()),
-                              Positioned(
-                                top: 0,
-                                left: 0,
-                                right: 0,
-                                child: PlayerChromeVisibility(
-                                  visible: _chromeVisible,
-                                  child: _tb(),
+  Widget build(BuildContext context) => PopScope(
+    canPop: !_showList && !_chromeVisible,
+    onPopInvokedWithResult: (didPop, _) {
+      if (didPop) return;
+      if (_showList) {
+        setState(() => _showList = false);
+      } else if (_chromeVisible) {
+        setState(() => _chromeVisible = false);
+      }
+    },
+    child: Focus(
+      focusNode: _screenFocus,
+      autofocus: true,
+      onKeyEvent: _onKey,
+      child: Scaffold(
+        backgroundColor: Colors.black,
+        body: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: _toggleChrome,
+          onDoubleTapDown: _onDoubleTapDown,
+          onDoubleTap: _onDoubleTapSeek,
+          onHorizontalDragEnd: _onHorizontalDragEnd,
+          onVerticalDragStart: _onVerticalDragStart,
+          onVerticalDragUpdate: _onVerticalDragUpdate,
+          child: Stack(
+            children: [
+              // El video va FUERA del SafeArea, a sangre: dentro, el
+              // inset del recorte de camara le dejaba franjas negras a
+              // los lados en horizontal. Los controles si respetan el
+              // SafeArea, para no quedar debajo del notch.
+              //
+              // OJO: en Android el video va dentro de un `Center` con
+              // restricciones SUELTAS. Se intento unificarlo con el
+              // resto de plataformas usando Positioned.fill +
+              // SizedBox.expand (restricciones ajustadas) y la pantalla
+              // volvio a quedarse en negro con el audio sonando: el
+              // decodificador seguia entregando fotogramas (logcat:
+              // queueBuffer fps=30) pero la textura externa no se
+              // componia. Verificado en el Infinix. No cambiar sin
+              // probar en dispositivo.
+              if (defaultTargetPlatform == TargetPlatform.android)
+                Positioned.fill(
+                  child: RepaintBoundary(
+                    child: Center(
+                      child: _loading
+                          ? _androidLoadingSurface()
+                          : _err != null
+                          ? _ew()
+                          : _cc != null
+                          ? _androidVideoStage()
+                          : const SizedBox(),
+                    ),
+                  ),
+                )
+              else
+                Positioned.fill(
+                  child: RepaintBoundary(
+                    child: _loading
+                        ? Center(child: _lw())
+                        : _err != null
+                        ? Center(child: _ew())
+                        : _vc != null
+                        ? _videoStage()
+                        : const SizedBox(),
+                  ),
+                ),
+              if (!DeviceProfile.isTv(context) &&
+                  !DeviceProfile.isDesktop(context))
+                Positioned.fill(
+                  child: HourTvPlayerScrim(visible: _chromeVisible),
+                ),
+              // Positioned.fill obligatorio: como hijo sin posicionar,
+              // este SafeArea se dimensionaba a su contenido, y el Stack
+              // de dentro solo tiene hijos Positioned, asi que colapsaba
+              // a 0x0 y arrastraba al Stack exterior. Resultado: pantalla
+              // completamente negra, sin video y sin controles.
+              Positioned.fill(
+                child: RepaintBoundary(
+                  child: SafeArea(
+                    minimum: EdgeInsets.symmetric(
+                      horizontal: DeviceProfile.isTv(context) ? 12 : 0,
+                    ),
+                    child: Stack(
+                      children: [
+                        if (_screenDim > 0)
+                          Positioned.fill(
+                            child: IgnorePointer(
+                              child: ColoredBox(
+                                color: Colors.black.withValues(
+                                  alpha: _screenDim,
                                 ),
                               ),
-                              if (_chromeVisible &&
-                                  DeviceProfile.isTv(context) &&
-                                  !_showList)
-                                Positioned(
-                                  left: 46,
-                                  right: 46,
-                                  bottom: 34,
-                                  child: _tvTransport(),
-                                ),
-                              if (!DeviceProfile.isDesktop(context) &&
-                                  !DeviceProfile.isTv(context) &&
-                                  !_showList) ...[
-                                Positioned(
-                                  left: 16,
-                                  right: 16,
-                                  bottom: 8,
-                                  child: PlayerChromeVisibility(
-                                    visible: _chromeVisible,
-                                    child: _touchTransport(),
-                                  ),
-                                ),
-                              ],
-                              if (_chromeVisible &&
-                                  DeviceProfile.isDesktop(context) &&
-                                  !_showList)
-                                Positioned.fill(
-                                  child: IgnorePointer(
-                                    child: Center(
-                                      child: _desktopShortcutHint(),
-                                    ),
-                                  ),
-                                ),
-                              if (_gestureLabel != null)
-                                Positioned.fill(
-                                  child: IgnorePointer(
-                                    child: Center(
-                                      child: Container(
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 18,
-                                          vertical: 10,
-                                        ),
-                                        decoration: BoxDecoration(
-                                          color: Colors.black87,
-                                          borderRadius: BorderRadius.circular(
-                                            12,
-                                          ),
-                                        ),
-                                        child: Text(
-                                          _gestureLabel!,
-                                          style: const TextStyle(
-                                            color: Colors.white,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              if (_vc != null) _introPrompt(),
-                              _nextEpisodePrompt(),
-                              _endOfPlaybackOverlay(),
-                              if (_showList && _isLive) _ov(),
-                              if (_chromeVisible &&
-                                  !_showList &&
-                                  _isLive &&
-                                  !DeviceProfile.isDesktop(context) &&
-                                  !DeviceProfile.isTv(context)) ...[
-                                Positioned(
-                                  left: 8,
-                                  top: 0,
-                                  bottom: 0,
-                                  child: Center(
-                                    child: _nb(
-                                      Icons.chevron_left,
-                                      () => _chg(-1),
-                                      label: 'Canal anterior',
-                                    ),
-                                  ),
-                                ),
-                                Positioned(
-                                  right: 8,
-                                  top: 0,
-                                  bottom: 0,
-                                  child: Center(
-                                    child: _nb(
-                                      Icons.chevron_right,
-                                      () => _chg(1),
-                                      label: 'Canal siguiente',
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ],
+                            ),
+                          ),
+                        if (_vc != null) _subtitleOverlay(_vc!),
+                        // One fullscreen handoff surface owns the artwork,
+                        // source wheel and the single fade after playback is
+                        // really advancing. Never cross-fade duplicate layers.
+                        if (_useServerHandoff &&
+                            _handoffStarted &&
+                            _err == null)
+                          Positioned.fill(
+                            child: ValueListenableBuilder<bool>(
+                              valueListenable: _handoffReady,
+                              builder: (_, ready, _) => _serverHandoff(ready),
+                            ),
+                          ),
+                        Positioned.fill(child: _playbackCenter()),
+                        Positioned(
+                          top: 0,
+                          left: 0,
+                          right: 0,
+                          child: PlayerChromeVisibility(
+                            visible: _chromeVisible,
+                            child: _tb(),
                           ),
                         ),
-                      ),
+                        if (_chromeVisible &&
+                            DeviceProfile.isTv(context) &&
+                            !_showList)
+                          Positioned(
+                            left: 46,
+                            right: 46,
+                            bottom: 34,
+                            child: _tvTransport(),
+                          ),
+                        if (!DeviceProfile.isDesktop(context) &&
+                            !DeviceProfile.isTv(context) &&
+                            !_showList) ...[
+                          Positioned(
+                            left: 16,
+                            right: 16,
+                            bottom: 8,
+                            child: PlayerChromeVisibility(
+                              visible: _chromeVisible,
+                              child: _touchTransport(),
+                            ),
+                          ),
+                        ],
+                        if (_chromeVisible &&
+                            DeviceProfile.isDesktop(context) &&
+                            !_showList)
+                          Positioned.fill(
+                            child: IgnorePointer(
+                              child: Center(child: _desktopShortcutHint()),
+                            ),
+                          ),
+                        if (_gestureLabel != null)
+                          Positioned.fill(
+                            child: IgnorePointer(
+                              child: Center(
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 18,
+                                    vertical: 10,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: Colors.black87,
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                  child: Text(
+                                    _gestureLabel!,
+                                    style: const TextStyle(color: Colors.white),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        if (_vc != null) _introPrompt(),
+                        _nextEpisodePrompt(),
+                        _endOfPlaybackOverlay(),
+                        if (_showList && _isLive) _ov(),
+                        if (_chromeVisible &&
+                            !_showList &&
+                            _isLive &&
+                            !DeviceProfile.isDesktop(context) &&
+                            !DeviceProfile.isTv(context)) ...[
+                          Positioned(
+                            left: 8,
+                            top: 0,
+                            bottom: 0,
+                            child: Center(
+                              child: _nb(
+                                Icons.chevron_left,
+                                () => _chg(-1),
+                                label: 'Canal anterior',
+                              ),
+                            ),
+                          ),
+                          Positioned(
+                            right: 8,
+                            top: 0,
+                            bottom: 0,
+                            child: Center(
+                              child: _nb(
+                                Icons.chevron_right,
+                                () => _chg(1),
+                                label: 'Canal siguiente',
+                              ),
+                            ),
+                          ),
+                        ],
+                      ],
                     ),
-                  ],
+                  ),
                 ),
               ),
-            ),
+            ],
           ),
-        );
+        ),
+      ),
+    ),
+  );
 
   /// Linea de subtitulo con el tamaño/negrita elegidos en Perfil. Usa
   /// ValueListenableBuilder para repintar SOLO esta capa cuando cambia el
@@ -3257,7 +3191,9 @@ class _PlayerScreenState extends State<PlayerScreen>
           qualityLabel: _qualityHeight == null ? 'Auto' : '${_qualityHeight}p',
           speedLabel: _speedLabel(value.playbackSpeed),
           landscape: _landscape,
-          onAudio: () => unawaited(_showAudioAndSubtitles()),
+          onAudio: () => unawaited(_showAudioSelector()),
+          onSubtitles: () => unawaited(_showSubtitleSelector()),
+          subtitlesEnabled: _selectedSubtitle.id != 'off',
           onQuality: () => unawaited(_showQualitySelector()),
           onSpeed: () => unawaited(_showSpeedSelector()),
           onPip: () => unawaited(_enterPictureInPicture()),
