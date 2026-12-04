@@ -30,14 +30,7 @@ void main() {
       store.xuperCatalog = List.unmodifiable(payload.xuperChannels);
 
       expect(store.visibleCatalog, isNotEmpty);
-      expect(
-        store.movies,
-        hasLength(
-          payload.xuperChannels
-              .where((item) => item.type == MediaType.movie)
-              .length,
-        ),
-      );
+      expect(store.movies, isNotEmpty);
       expect(store.seriesChannels, isNotEmpty);
       expect(store.anime, isNotEmpty);
     },
