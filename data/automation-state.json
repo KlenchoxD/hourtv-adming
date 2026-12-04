@@ -1,25 +1,25 @@
 {
-  "lastRunAt": "2026-12-03T20:14:36.065Z",
+  "lastRunAt": "2026-12-04T10:15:33.659Z",
   "lastRunStatus": "ok",
   "tmdbIdsReviewed": [
     1300968,
     1153576,
     1255833,
-    1263337,
     1400940,
+    1263337,
     1423191,
-    1058424,
     1538497,
     1280115,
     1400837,
+    1058424,
     656908,
     1400336,
     1381071,
+    1078446,
     1567605,
     1244523,
     671,
     299534,
-    1078446,
     1288445,
     1422041,
     1003596,
@@ -28,6 +28,7 @@
     1741617,
     1137888,
     1765072,
+    1170608,
     1595124,
     1584720,
     1480665,
@@ -55,23 +56,18 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1263337,
-      "title": "En el corazón de la bestia",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1400940,
       "title": "Clayface",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1423191,
-      "title": "Resident Evil",
+      "tmdbId": 1263337,
+      "title": "En el corazón de la bestia",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1058424,
-      "title": "Hope",
+      "tmdbId": 1423191,
+      "title": "Resident Evil",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -90,6 +86,11 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1058424,
+      "title": "Hope",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 656908,
       "title": "Ramayana: El Nacimiento de una Leyenda",
       "reason": "Sin fuente autorizada configurada"
@@ -105,6 +106,11 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1078446,
+      "title": "Noche de paz 2",
+      "reason": "Votos 14 por debajo del mínimo (50)"
+    },
+    {
       "tmdbId": 1567605,
       "title": "Scrooge y los fantasmas de la Navidad",
       "reason": "Sin fuente autorizada configurada"
@@ -118,11 +124,6 @@
       "tmdbId": 671,
       "title": "Harry Potter y la piedra filosofal",
       "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1078446,
-      "title": "Noche de paz 2",
-      "reason": "Votos 11 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1288445,
@@ -153,6 +154,11 @@
       "tmdbId": 1765072,
       "title": "Puedes verlo todo",
       "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1170608,
+      "title": "Dune: Parte tres",
+      "reason": "Rating 0 por debajo del mínimo (5.5)"
     },
     {
       "tmdbId": 1595124,
