@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-12-04T10:15:33.659Z",
+  "lastRunAt": "2026-12-04T19:18:02.123Z",
   "lastRunStatus": "ok",
   "tmdbIdsReviewed": [
     1300968,
@@ -10,29 +10,29 @@
     1423191,
     1538497,
     1280115,
-    1400837,
     1058424,
+    1400837,
     656908,
     1400336,
     1381071,
     1078446,
     1567605,
-    1244523,
+    1422041,
     671,
     299534,
     1288445,
-    1422041,
+    791523,
     1003596,
     969681,
     1368337,
-    1741617,
     1137888,
+    1741617,
     1765072,
     1170608,
     1595124,
-    1584720,
     1480665,
-    1458300,
+    771,
+    755898,
     1335666,
     1083381
   ],
@@ -81,13 +81,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1400837,
-      "title": "La otra madre",
+      "tmdbId": 1058424,
+      "title": "Hope",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1058424,
-      "title": "Hope",
+      "tmdbId": 1400837,
+      "title": "La otra madre",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -108,7 +108,7 @@
     {
       "tmdbId": 1078446,
       "title": "Noche de paz 2",
-      "reason": "Votos 14 por debajo del mínimo (50)"
+      "reason": "Votos 17 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1567605,
@@ -116,8 +116,8 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1244523,
-      "title": "Boiuna: La leyenda del Amazonas",
+      "tmdbId": 1422041,
+      "title": "La bola negra",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -131,8 +131,8 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1422041,
-      "title": "La bola negra",
+      "tmdbId": 791523,
+      "title": "Wildwood: El Bosque Salvaje",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -141,14 +141,14 @@
       "reason": "Rating 0 por debajo del mínimo (5.5)"
     },
     {
-      "tmdbId": 1741617,
-      "title": "Hansel & Gretel's Halloween",
-      "reason": "Votos 10 por debajo del mínimo (50)"
-    },
-    {
       "tmdbId": 1137888,
       "title": "En busca del saco mágico",
       "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1741617,
+      "title": "Hansel & Gretel's Halloween",
+      "reason": "Votos 10 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1765072,
@@ -166,18 +166,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1584720,
-      "title": "Recep İvedik 8: Veresiye",
-      "reason": "Rating 0 por debajo del mínimo (5.5)"
-    },
-    {
       "tmdbId": 1480665,
       "title": "Quasimodo, el alma de París",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1458300,
-      "title": "Mosquito Bowl: Un partido en plena guerra",
+      "tmdbId": 771,
+      "title": "Solo en casa",
       "reason": "Sin fuente autorizada configurada"
     }
   ]
