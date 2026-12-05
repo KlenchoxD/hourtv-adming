@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-12-05T01:57:17.373Z",
+  "lastRunAt": "2026-12-05T10:10:58.217Z",
   "lastRunStatus": "ok",
   "tmdbIdsReviewed": [
     1300968,
@@ -14,11 +14,11 @@
     1400837,
     656908,
     1400336,
-    1381071,
     1078446,
+    1381071,
     1567605,
-    1422041,
     671,
+    1422041,
     299534,
     1288445,
     791523,
@@ -29,9 +29,11 @@
     1741617,
     1765072,
     1170608,
+    1402181,
     1595124,
     1480665,
     771,
+    1379537,
     755898,
     1335666,
     1083381
@@ -101,14 +103,14 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1078446,
+      "title": "Noche de paz 2",
+      "reason": "Votos 25 por debajo del mínimo (50)"
+    },
+    {
       "tmdbId": 1381071,
       "title": "Godzilla Minus Zero",
       "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1078446,
-      "title": "Noche de paz 2",
-      "reason": "Votos 22 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1567605,
@@ -116,13 +118,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1422041,
-      "title": "La bola negra",
+      "tmdbId": 671,
+      "title": "Harry Potter y la piedra filosofal",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 671,
-      "title": "Harry Potter y la piedra filosofal",
+      "tmdbId": 1422041,
+      "title": "La bola negra",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -161,6 +163,11 @@
       "reason": "Rating 0 por debajo del mínimo (5.5)"
     },
     {
+      "tmdbId": 1402181,
+      "title": "La escena del crimen",
+      "reason": "Votos 25 por debajo del mínimo (50)"
+    },
+    {
       "tmdbId": 1595124,
       "title": "Hermanastras",
       "reason": "Sin fuente autorizada configurada"
@@ -174,6 +181,11 @@
       "tmdbId": 771,
       "title": "Solo en casa",
       "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1379537,
+      "title": "The Gallerist",
+      "reason": "Votos 25 por debajo del mínimo (50)"
     }
   ]
 }
