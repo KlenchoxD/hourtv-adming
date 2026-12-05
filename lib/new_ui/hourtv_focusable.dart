@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import '../services/device_type.dart';
 
 const _hourTvRed = Color(0xFF00C781);
 
@@ -103,9 +104,10 @@ class _TvFocusableState extends State<TvFocusable> {
     final radius = widget.borderRadius ?? BorderRadius.circular(12);
     final highlighted =
         _focused || (kIsWeb && _hovered && widget.onTap != null);
+    final isTv = DeviceProfile.isTv(context);
     final duration = kIsWeb && MediaQuery.disableAnimationsOf(context)
         ? Duration.zero
-        : const Duration(milliseconds: 170);
+        : Duration(milliseconds: isTv ? 100 : 170);
     return MouseRegion(
       cursor: kIsWeb && widget.onTap != null
           ? SystemMouseCursors.click
@@ -148,7 +150,7 @@ class _TvFocusableState extends State<TvFocusable> {
                         color: highlighted ? _hourTvRed : Colors.transparent,
                         width: 3,
                       ),
-                      boxShadow: highlighted
+                      boxShadow: highlighted && !isTv
                           ? [
                               BoxShadow(
                                 color: _hourTvRed.withValues(alpha: .5),
