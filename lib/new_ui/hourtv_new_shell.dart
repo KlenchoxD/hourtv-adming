@@ -30,7 +30,7 @@ const _surface = Color(0xFF101412);
 const _line = Color(0xFF27302C);
 const _muted = Color(0xFFA6A6B0);
 
-enum _Section { home, movies, series, search, live, list, profile }
+enum _Section { home, movies, series, anime, search, live, list, profile }
 
 class HourTvNewShell extends StatefulWidget {
   const HourTvNewShell({
@@ -219,13 +219,18 @@ class _HourTvNewShellState extends State<HourTvNewShell> {
           (item) => item.copyWith(isFavorite: favoriteUrls.contains(item.url)),
         );
     final seen = <String>{};
+    final animeNames = {
+      for (final a in store.anime) a.displayName.trim().toLowerCase(),
+    };
     final real = <Channel>[
       for (final item in [
         if (!store.hasAuthoritativeAdminSnapshot) ...drift,
         ...direct,
         ...converted,
       ])
-        if (seen.add(item.displayName.trim().toLowerCase())) item,
+        if (seen.add(item.displayName.trim().toLowerCase()) &&
+            !animeNames.contains(item.displayName.trim().toLowerCase()))
+          item,
     ];
     return real;
   }
@@ -389,6 +394,20 @@ class _HourTvNewShellState extends State<HourTvNewShell> {
           tv: tv,
           catalogRepository: repo,
         );
+      case _Section.anime:
+        final animeItems = store.anime;
+        final none = empty(animeItems.isEmpty, 'No hay anime disponible');
+        if (none != null) return none;
+        return _CatalogPage(
+          title: 'Anime',
+          items: animeItems,
+          store: store,
+          preview: false,
+          phone: phone,
+          tablet: tablet,
+          tv: tv,
+          catalogRepository: repo,
+        );
       case _Section.search:
         final baseSearch = [...movies, ...series];
         final seenTitles = {
@@ -497,6 +516,7 @@ class _SideRail extends StatelessWidget {
     (_Section.home, Icons.home_rounded, 'Inicio'),
     (_Section.movies, Icons.movie_creation_outlined, 'Películas'),
     (_Section.series, Icons.video_library_outlined, 'Series'),
+    (_Section.anime, Icons.auto_awesome_outlined, 'Anime'),
     (_Section.search, Icons.search_rounded, 'Buscar'),
     (_Section.live, Icons.sensors_rounded, 'TV en vivo'),
     (_Section.list, Icons.favorite_border_rounded, 'Mi lista'),
@@ -977,8 +997,8 @@ class _Hero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final side = phone ? 16.0 : (tv ? 34.0 : 28.0);
-    final height = phone ? 380.0 : (tablet ? 280.0 : (tv ? 340.0 : 360.0));
+    final side = phone ? 16.0 : (tv ? 48.0 : 28.0);
+    final height = phone ? 380.0 : (tablet ? 280.0 : (tv ? 440.0 : 360.0));
     return Container(
       height: height,
       margin: EdgeInsets.fromLTRB(side, phone ? 2 : 12, side, phone ? 14 : 14),
@@ -1028,9 +1048,9 @@ class _Hero extends StatelessWidget {
               ),
             ),
           Positioned(
-            left: phone ? 18 : (tv ? 46 : 34),
+            left: phone ? 18 : (tv ? 56 : 34),
             right: phone ? 18 : 34,
-            bottom: phone ? 18 : (tv ? 48 : 34),
+            bottom: phone ? 18 : (tv ? 56 : 34),
             child: Align(
               alignment: phone ? Alignment.bottomCenter : Alignment.bottomLeft,
               child: ConstrainedBox(
@@ -1138,11 +1158,11 @@ class _MediaRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final portrait = phone || tablet || tv;
-    final width = phone ? 104.0 : (tablet ? 118.0 : (tv ? 118.0 : 180.0));
+    final width = phone ? 104.0 : (tablet ? 118.0 : (tv ? 185.0 : 180.0));
     final imageHeight = portrait ? width * 1.5 : width * .56;
-    final side = phone ? 12.0 : (tv ? 34.0 : 28.0);
+    final side = phone ? 12.0 : (tv ? 48.0 : 28.0);
     return Padding(
-      padding: EdgeInsets.only(bottom: phone ? 14 : 18),
+      padding: EdgeInsets.only(bottom: phone ? 14 : (tv ? 28 : 18)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -1190,7 +1210,8 @@ class _MediaRow extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: side),
               scrollDirection: Axis.horizontal,
               itemCount: items.length,
-              separatorBuilder: (_, _) => SizedBox(width: phone ? 8 : 12),
+              separatorBuilder: (_, _) =>
+                  SizedBox(width: phone ? 8 : (tv ? 18 : 12)),
               itemBuilder: (context, index) {
                 final item = items[index];
                 return _MediaCard(
@@ -1254,8 +1275,7 @@ class _MediaCardState extends State<_MediaCard> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 150),
+              Container(
                 width: widget.width,
                 height: widget.imageHeight,
                 clipBehavior: Clip.antiAlias,
@@ -1264,20 +1284,21 @@ class _MediaCardState extends State<_MediaCard> {
                   borderRadius: BorderRadius.circular(9),
                   border: Border.all(
                     color: _focused ? _red : _line,
-                    width: _focused ? 2.5 : 1,
+                    width: _focused
+                        ? (DeviceProfile.isTv(context) ? 3.5 : 2.5)
+                        : 1,
                   ),
                 ),
                 child: _Artwork(
                   url: widget.landscape
                       ? (widget.channel.backdrop ?? widget.channel.logo)
                       : widget.channel.logo,
-                  // La portada (poster) se ve COMPLETA, sin recortar cabeza ni
-                  // pies: "cover" rellenaba la tarjeta pero cortaba el arte
-                  // cuando el poster real no coincidia exacto con el aspect
-                  // ratio de la celda. El banner horizontal si usa cover: ahi
-                  // el recorte de bordes es el comportamiento esperado.
-                  fit: widget.landscape ? BoxFit.cover : BoxFit.contain,
-                  adaptive: !widget.landscape,
+                  // TV: cover siempre para evitar bandas negras visibles a
+                  // distancia. Movil: contain para posters completos.
+                  fit: widget.landscape || DeviceProfile.isTv(context)
+                      ? BoxFit.cover
+                      : BoxFit.contain,
+                  adaptive: !widget.landscape && !DeviceProfile.isTv(context),
                 ),
               ),
               const SizedBox(height: 7),
@@ -1287,7 +1308,7 @@ class _MediaCardState extends State<_MediaCard> {
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   color: _focused ? Colors.white : const Color(0xFFD6D6DB),
-                  fontSize: 12,
+                  fontSize: DeviceProfile.isTv(context) ? 15 : 12,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -1543,7 +1564,7 @@ class _CatalogPageState extends State<_CatalogPage> {
   Widget _buildGrid(List<Channel> filtered, double availableWidth) {
     final columns = widget.phone
         ? 3
-        : (widget.tablet ? 4 : (widget.tv ? 6 : 5));
+        : (widget.tablet ? 4 : (widget.tv ? 5 : 5));
     final portrait = widget.phone || widget.tablet || widget.tv;
     final padding = widget.phone ? 14.0 : 30.0;
     final gap = widget.phone ? 8.0 : 14.0;
