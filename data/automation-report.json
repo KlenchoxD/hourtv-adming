@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-04T19:17:58.210Z",
-  "durationMs": 3917,
+  "generatedAt": "2026-12-05T01:57:15.385Z",
+  "durationMs": 1992,
   "dryRun": false,
   "moviesFound": 33,
   "moviesDiscarded": 27,
@@ -48,13 +48,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1280115,
-      "title": "El camino del pequeño guerrero",
+      "tmdbId": 1058424,
+      "title": "Hope",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1058424,
-      "title": "Hope",
+      "tmdbId": 1280115,
+      "title": "El camino del pequeño guerrero",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -80,7 +80,7 @@
     {
       "tmdbId": 1078446,
       "title": "Noche de paz 2",
-      "reason": "Votos 17 por debajo del mínimo (50)"
+      "reason": "Votos 22 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1567605,

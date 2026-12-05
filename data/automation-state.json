@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-12-04T19:18:02.123Z",
+  "lastRunAt": "2026-12-05T01:57:17.373Z",
   "lastRunStatus": "ok",
   "tmdbIdsReviewed": [
     1300968,
@@ -9,8 +9,8 @@
     1263337,
     1423191,
     1538497,
-    1280115,
     1058424,
+    1280115,
     1400837,
     656908,
     1400336,
@@ -76,13 +76,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1280115,
-      "title": "El camino del pequeño guerrero",
+      "tmdbId": 1058424,
+      "title": "Hope",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1058424,
-      "title": "Hope",
+      "tmdbId": 1280115,
+      "title": "El camino del pequeño guerrero",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -108,7 +108,7 @@
     {
       "tmdbId": 1078446,
       "title": "Noche de paz 2",
-      "reason": "Votos 17 por debajo del mínimo (50)"
+      "reason": "Votos 22 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1567605,
