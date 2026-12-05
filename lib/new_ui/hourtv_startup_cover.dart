@@ -98,7 +98,9 @@ class _HourTvStartupCoverState extends State<HourTvStartupCover> {
     // en la base local, como antes.
     if (!_isTest) {
       _fallbackTimer = Timer(const Duration(seconds: 3), () {
-        if (mounted && _repoUsable) _mountAndReveal();
+        // ponytail: tras 3s se entra sin importar el estado del repo —
+        // idle incluido (initialize() puede seguir en sus fallbacks).
+        if (mounted) _mountAndReveal();
       });
     }
 

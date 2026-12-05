@@ -10,6 +10,7 @@ import 'provider_stream_bridge.dart';
 import 'extraction_engine.dart';
 import 'subtitles/hourtv_subtitle_track.dart';
 import 'webflux_stream_resolver.dart';
+import 'webview_media_capture.dart';
 
 /// Stream directo extraído de una página embed, con las cabeceras que su CDN
 /// exige (Referer/User-Agent), para reproducirlo nativo en ExoPlayer.
@@ -213,6 +214,30 @@ class EmbedResolver {
           // non-null makes ExtractionEngine stop before yt-dlp can try the
           // same HTTPS page with its independent extractor.
           return hasDestination ? result : null;
+        },
+      ),
+      ExtractorAdapter(
+        id: 'webview-media-capture',
+        supports: (uri) =>
+            WebViewMediaCapture.supports(uri) &&
+            !_isRootFragmentReference(uri),
+        timeout: const Duration(seconds: 22),
+        extract: (uri) async {
+          WebViewMediaCapture? capture;
+          try {
+            capture = WebViewMediaCapture();
+            final stream = await capture.resolve(
+              uri.toString(),
+              request: request,
+            );
+            return EmbedResolution(stream: stream);
+          } on UnsupportedExtractionException {
+            return null;
+          } catch (e) {
+            debugPrint('[PLAYER] webview_capture_fail $e');
+            await capture?.close();
+            return null;
+          }
         },
       ),
       ExtractorAdapter(

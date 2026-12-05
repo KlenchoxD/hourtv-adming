@@ -1920,8 +1920,7 @@ class _HeroButtonState extends State<_HeroButton> {
           scale: _focused ? 1.05 : 1,
           duration: const Duration(milliseconds: 150),
           curve: Curves.easeOutCubic,
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 150),
+          child: Container(
             height: 48,
             padding: EdgeInsets.symmetric(horizontal: iconOnly ? 12 : 20),
             constraints: BoxConstraints(minWidth: iconOnly ? 50 : 132),
@@ -1929,9 +1928,6 @@ class _HeroButtonState extends State<_HeroButton> {
               color: bg,
               borderRadius: BorderRadius.circular(12),
               border: Border.all(color: border, width: _focused ? 2.5 : 1.4),
-              boxShadow: _focused
-                  ? const [BoxShadow(color: Color(0x66000000), blurRadius: 14)]
-                  : null,
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
