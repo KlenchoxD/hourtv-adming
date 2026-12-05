@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-12-05T10:10:58.217Z",
+  "lastRunAt": "2026-12-05T18:46:09.029Z",
   "lastRunStatus": "ok",
   "tmdbIdsReviewed": [
     1300968,
@@ -9,19 +9,19 @@
     1263337,
     1423191,
     1538497,
-    1058424,
     1280115,
+    1058424,
     1400837,
-    656908,
-    1400336,
     1078446,
-    1381071,
+    1400336,
+    656908,
     1567605,
+    1381071,
     671,
-    1422041,
     299534,
-    1288445,
     791523,
+    1422041,
+    1384216,
     1003596,
     969681,
     1368337,
@@ -29,12 +29,12 @@
     1741617,
     1765072,
     1170608,
+    1301248,
     1402181,
-    1595124,
-    1480665,
     771,
-    1379537,
+    1595124,
     755898,
+    1379537,
     1335666,
     1083381
   ],
@@ -78,13 +78,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1058424,
-      "title": "Hope",
+      "tmdbId": 1280115,
+      "title": "El camino del pequeño guerrero",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1280115,
-      "title": "El camino del pequeño guerrero",
+      "tmdbId": 1058424,
+      "title": "Hope",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -93,9 +93,9 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 656908,
-      "title": "Ramayana: El Nacimiento de una Leyenda",
-      "reason": "Sin fuente autorizada configurada"
+      "tmdbId": 1078446,
+      "title": "Noche de paz 2",
+      "reason": "Votos 25 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1400336,
@@ -103,13 +103,8 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1078446,
-      "title": "Noche de paz 2",
-      "reason": "Votos 25 por debajo del mínimo (50)"
-    },
-    {
-      "tmdbId": 1381071,
-      "title": "Godzilla Minus Zero",
+      "tmdbId": 656908,
+      "title": "Ramayana: El Nacimiento de una Leyenda",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -118,8 +113,18 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1381071,
+      "title": "Godzilla Minus Zero",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 671,
       "title": "Harry Potter y la piedra filosofal",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 791523,
+      "title": "Wildwood: El Bosque Salvaje",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -128,13 +133,8 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1288445,
-      "title": "El motín",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 791523,
-      "title": "Wildwood: El Bosque Salvaje",
+      "tmdbId": 1384216,
+      "title": "La constelación del perro",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -163,19 +163,14 @@
       "reason": "Rating 0 por debajo del mínimo (5.5)"
     },
     {
+      "tmdbId": 1301248,
+      "title": "2 Aile Arasında",
+      "reason": "Votos 3 por debajo del mínimo (50)"
+    },
+    {
       "tmdbId": 1402181,
       "title": "La escena del crimen",
       "reason": "Votos 25 por debajo del mínimo (50)"
-    },
-    {
-      "tmdbId": 1595124,
-      "title": "Hermanastras",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1480665,
-      "title": "Quasimodo, el alma de París",
-      "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 771,
@@ -183,9 +178,14 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1595124,
+      "title": "Hermanastras",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1379537,
       "title": "The Gallerist",
-      "reason": "Votos 25 por debajo del mínimo (50)"
+      "reason": "Votos 31 por debajo del mínimo (50)"
     }
   ]
 }
