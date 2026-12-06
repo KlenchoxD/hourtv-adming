@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-06T00:41:40.648Z",
-  "durationMs": 3471,
+  "generatedAt": "2026-12-06T08:11:56.731Z",
+  "durationMs": 2614,
   "dryRun": false,
   "moviesFound": 35,
   "moviesDiscarded": 29,
@@ -65,16 +65,16 @@
     {
       "tmdbId": 1078446,
       "title": "Noche de paz 2",
-      "reason": "Votos 27 por debajo del mínimo (50)"
-    },
-    {
-      "tmdbId": 1400336,
-      "title": "Ahora los suegros son ellos",
-      "reason": "Sin fuente autorizada configurada"
+      "reason": "Votos 33 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 656908,
       "title": "Ramayana: El Nacimiento de una Leyenda",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1400336,
+      "title": "Ahora los suegros son ellos",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -123,19 +123,24 @@
       "reason": "Votos 10 por debajo del mínimo (50)"
     },
     {
-      "tmdbId": 1765072,
-      "title": "Puedes verlo todo",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1170608,
       "title": "Dune: Parte tres",
       "reason": "Rating 0 por debajo del mínimo (5.5)"
     },
     {
+      "tmdbId": 1765072,
+      "title": "Puedes verlo todo",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1301248,
       "title": "2 Aile Arasında",
       "reason": "Votos 3 por debajo del mínimo (50)"
+    },
+    {
+      "tmdbId": 1379537,
+      "title": "The Gallerist",
+      "reason": "Votos 45 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1402181,
@@ -151,11 +156,6 @@
       "tmdbId": 1595124,
       "title": "Hermanastras",
       "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1379537,
-      "title": "The Gallerist",
-      "reason": "Votos 38 por debajo del mínimo (50)"
     }
   ]
 }
