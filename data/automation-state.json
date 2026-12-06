@@ -1,40 +1,40 @@
 {
-  "lastRunAt": "2026-12-06T08:11:59.340Z",
+  "lastRunAt": "2026-12-06T17:05:27.213Z",
   "lastRunStatus": "ok",
   "tmdbIdsReviewed": [
     1300968,
+    1400940,
     1153576,
     1255833,
-    1400940,
     1263337,
     1423191,
     1538497,
-    1280115,
     1058424,
+    1280115,
     1400837,
     1078446,
     656908,
     1400336,
     1567605,
-    1381071,
     671,
+    1381071,
     299534,
-    791523,
     1422041,
+    791523,
     1384216,
     1003596,
     969681,
-    1368337,
     1137888,
+    1402181,
+    1368337,
     1741617,
-    1170608,
     1765072,
+    1170608,
+    771,
     1301248,
     1379537,
-    1402181,
-    771,
-    1595124,
     755898,
+    1595124,
     1335666,
     1083381
   ],
@@ -48,6 +48,11 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1400940,
+      "title": "Clayface",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1153576,
       "title": "Street Fighter",
       "reason": "Sin fuente autorizada configurada"
@@ -55,11 +60,6 @@
     {
       "tmdbId": 1255833,
       "title": "Whalefall",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1400940,
-      "title": "Clayface",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -78,13 +78,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1280115,
-      "title": "El camino del pequeño guerrero",
+      "tmdbId": 1058424,
+      "title": "Hope",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1058424,
-      "title": "Hope",
+      "tmdbId": 1280115,
+      "title": "El camino del pequeño guerrero",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -95,7 +95,7 @@
     {
       "tmdbId": 1078446,
       "title": "Noche de paz 2",
-      "reason": "Votos 33 por debajo del mínimo (50)"
+      "reason": "Votos 41 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 656908,
@@ -113,23 +113,23 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1381071,
-      "title": "Godzilla Minus Zero",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 671,
       "title": "Harry Potter y la piedra filosofal",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 791523,
-      "title": "Wildwood: El Bosque Salvaje",
+      "tmdbId": 1381071,
+      "title": "Godzilla Minus Zero",
       "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 1422041,
       "title": "La bola negra",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 791523,
+      "title": "Wildwood: El Bosque Salvaje",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -148,14 +148,14 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1741617,
-      "title": "Hansel & Gretel's Halloween",
-      "reason": "Votos 10 por debajo del mínimo (50)"
+      "tmdbId": 1402181,
+      "title": "La escena del crimen",
+      "reason": "Votos 30 por debajo del mínimo (50)"
     },
     {
-      "tmdbId": 1170608,
-      "title": "Dune: Parte tres",
-      "reason": "Rating 0 por debajo del mínimo (5.5)"
+      "tmdbId": 1741617,
+      "title": "Hansel & Gretel's Halloween",
+      "reason": "Votos 11 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1765072,
@@ -163,24 +163,24 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1301248,
-      "title": "2 Aile Arasında",
-      "reason": "Votos 3 por debajo del mínimo (50)"
-    },
-    {
-      "tmdbId": 1379537,
-      "title": "The Gallerist",
-      "reason": "Votos 45 por debajo del mínimo (50)"
-    },
-    {
-      "tmdbId": 1402181,
-      "title": "La escena del crimen",
-      "reason": "Votos 25 por debajo del mínimo (50)"
+      "tmdbId": 1170608,
+      "title": "Dune: Parte tres",
+      "reason": "Rating 0 por debajo del mínimo (5.5)"
     },
     {
       "tmdbId": 771,
       "title": "Solo en casa",
       "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1301248,
+      "title": "Between 2 Families",
+      "reason": "Votos 4 por debajo del mínimo (50)"
+    },
+    {
+      "tmdbId": 1379537,
+      "title": "The Gallerist",
+      "reason": "Votos 48 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1595124,

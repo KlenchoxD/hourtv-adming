@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-06T08:11:56.731Z",
-  "durationMs": 2614,
+  "generatedAt": "2026-12-06T17:05:23.739Z",
+  "durationMs": 3478,
   "dryRun": false,
   "moviesFound": 35,
   "moviesDiscarded": 29,
@@ -18,6 +18,11 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1400940,
+      "title": "Clayface",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1153576,
       "title": "Street Fighter",
       "reason": "Sin fuente autorizada configurada"
@@ -25,11 +30,6 @@
     {
       "tmdbId": 1255833,
       "title": "Whalefall",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1400940,
-      "title": "Clayface",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -48,13 +48,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1280115,
-      "title": "El camino del pequeño guerrero",
+      "tmdbId": 1058424,
+      "title": "Hope",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1058424,
-      "title": "Hope",
+      "tmdbId": 1280115,
+      "title": "El camino del pequeño guerrero",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -65,7 +65,7 @@
     {
       "tmdbId": 1078446,
       "title": "Noche de paz 2",
-      "reason": "Votos 33 por debajo del mínimo (50)"
+      "reason": "Votos 41 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 656908,
@@ -83,23 +83,23 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1381071,
-      "title": "Godzilla Minus Zero",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 671,
       "title": "Harry Potter y la piedra filosofal",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 791523,
-      "title": "Wildwood: El Bosque Salvaje",
+      "tmdbId": 1381071,
+      "title": "Godzilla Minus Zero",
       "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 1422041,
       "title": "La bola negra",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 791523,
+      "title": "Wildwood: El Bosque Salvaje",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -118,14 +118,14 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1741617,
-      "title": "Hansel & Gretel's Halloween",
-      "reason": "Votos 10 por debajo del mínimo (50)"
+      "tmdbId": 1402181,
+      "title": "La escena del crimen",
+      "reason": "Votos 30 por debajo del mínimo (50)"
     },
     {
-      "tmdbId": 1170608,
-      "title": "Dune: Parte tres",
-      "reason": "Rating 0 por debajo del mínimo (5.5)"
+      "tmdbId": 1741617,
+      "title": "Hansel & Gretel's Halloween",
+      "reason": "Votos 11 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1765072,
@@ -133,24 +133,24 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1301248,
-      "title": "2 Aile Arasında",
-      "reason": "Votos 3 por debajo del mínimo (50)"
-    },
-    {
-      "tmdbId": 1379537,
-      "title": "The Gallerist",
-      "reason": "Votos 45 por debajo del mínimo (50)"
-    },
-    {
-      "tmdbId": 1402181,
-      "title": "La escena del crimen",
-      "reason": "Votos 25 por debajo del mínimo (50)"
+      "tmdbId": 1170608,
+      "title": "Dune: Parte tres",
+      "reason": "Rating 0 por debajo del mínimo (5.5)"
     },
     {
       "tmdbId": 771,
       "title": "Solo en casa",
       "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1301248,
+      "title": "Between 2 Families",
+      "reason": "Votos 4 por debajo del mínimo (50)"
+    },
+    {
+      "tmdbId": 1379537,
+      "title": "The Gallerist",
+      "reason": "Votos 48 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1595124,
