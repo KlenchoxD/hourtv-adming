@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-12-05T18:46:09.029Z",
+  "lastRunAt": "2026-12-06T00:41:44.117Z",
   "lastRunStatus": "ok",
   "tmdbIdsReviewed": [
     1300968,
@@ -95,7 +95,7 @@
     {
       "tmdbId": 1078446,
       "title": "Noche de paz 2",
-      "reason": "Votos 25 por debajo del mínimo (50)"
+      "reason": "Votos 27 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1400336,
@@ -185,7 +185,7 @@
     {
       "tmdbId": 1379537,
       "title": "The Gallerist",
-      "reason": "Votos 31 por debajo del mínimo (50)"
+      "reason": "Votos 38 por debajo del mínimo (50)"
     }
   ]
 }

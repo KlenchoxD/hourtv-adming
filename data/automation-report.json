@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-05T18:46:06.050Z",
-  "durationMs": 2983,
+  "generatedAt": "2026-12-06T00:41:40.648Z",
+  "durationMs": 3471,
   "dryRun": false,
   "moviesFound": 35,
   "moviesDiscarded": 29,
@@ -65,7 +65,7 @@
     {
       "tmdbId": 1078446,
       "title": "Noche de paz 2",
-      "reason": "Votos 25 por debajo del mínimo (50)"
+      "reason": "Votos 27 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1400336,
@@ -155,7 +155,7 @@
     {
       "tmdbId": 1379537,
       "title": "The Gallerist",
-      "reason": "Votos 31 por debajo del mínimo (50)"
+      "reason": "Votos 38 por debajo del mínimo (50)"
     }
   ]
 }
