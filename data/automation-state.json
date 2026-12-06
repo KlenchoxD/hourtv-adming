@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-12-06T17:05:27.213Z",
+  "lastRunAt": "2026-12-06T23:18:43.237Z",
   "lastRunStatus": "ok",
   "tmdbIdsReviewed": [
     1300968,
@@ -23,18 +23,18 @@
     791523,
     1384216,
     1003596,
+    1301248,
     969681,
     1137888,
     1402181,
     1368337,
+    1481600,
     1741617,
     1765072,
     1170608,
     771,
-    1301248,
     1379537,
     755898,
-    1595124,
     1335666,
     1083381
   ],
@@ -95,7 +95,7 @@
     {
       "tmdbId": 1078446,
       "title": "Noche de paz 2",
-      "reason": "Votos 41 por debajo del mínimo (50)"
+      "reason": "Votos 43 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 656908,
@@ -143,6 +143,11 @@
       "reason": "Rating 0 por debajo del mínimo (5.5)"
     },
     {
+      "tmdbId": 1301248,
+      "title": "2 Aile Arasında",
+      "reason": "Votos 4 por debajo del mínimo (50)"
+    },
+    {
       "tmdbId": 1137888,
       "title": "En busca del saco mágico",
       "reason": "Sin fuente autorizada configurada"
@@ -150,7 +155,12 @@
     {
       "tmdbId": 1402181,
       "title": "La escena del crimen",
-      "reason": "Votos 30 por debajo del mínimo (50)"
+      "reason": "Votos 31 por debajo del mínimo (50)"
+    },
+    {
+      "tmdbId": 1481600,
+      "title": "Sárkányok Kabul felett",
+      "reason": "Votos 7 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1741617,
@@ -173,18 +183,8 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1301248,
-      "title": "Between 2 Families",
-      "reason": "Votos 4 por debajo del mínimo (50)"
-    },
-    {
       "tmdbId": 1379537,
       "title": "The Gallerist",
-      "reason": "Votos 48 por debajo del mínimo (50)"
-    },
-    {
-      "tmdbId": 1595124,
-      "title": "Hermanastras",
       "reason": "Sin fuente autorizada configurada"
     }
   ]

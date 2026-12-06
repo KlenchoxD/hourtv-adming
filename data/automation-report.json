@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-06T17:05:23.739Z",
-  "durationMs": 3478,
+  "generatedAt": "2026-12-06T23:18:39.721Z",
+  "durationMs": 3521,
   "dryRun": false,
   "moviesFound": 35,
   "moviesDiscarded": 29,
@@ -65,7 +65,7 @@
     {
       "tmdbId": 1078446,
       "title": "Noche de paz 2",
-      "reason": "Votos 41 por debajo del mínimo (50)"
+      "reason": "Votos 43 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 656908,
@@ -113,6 +113,11 @@
       "reason": "Rating 0 por debajo del mínimo (5.5)"
     },
     {
+      "tmdbId": 1301248,
+      "title": "2 Aile Arasında",
+      "reason": "Votos 4 por debajo del mínimo (50)"
+    },
+    {
       "tmdbId": 1137888,
       "title": "En busca del saco mágico",
       "reason": "Sin fuente autorizada configurada"
@@ -120,7 +125,12 @@
     {
       "tmdbId": 1402181,
       "title": "La escena del crimen",
-      "reason": "Votos 30 por debajo del mínimo (50)"
+      "reason": "Votos 31 por debajo del mínimo (50)"
+    },
+    {
+      "tmdbId": 1481600,
+      "title": "Sárkányok Kabul felett",
+      "reason": "Votos 7 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1741617,
@@ -143,18 +153,8 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1301248,
-      "title": "Between 2 Families",
-      "reason": "Votos 4 por debajo del mínimo (50)"
-    },
-    {
       "tmdbId": 1379537,
       "title": "The Gallerist",
-      "reason": "Votos 48 por debajo del mínimo (50)"
-    },
-    {
-      "tmdbId": 1595124,
-      "title": "Hermanastras",
       "reason": "Sin fuente autorizada configurada"
     }
   ]
