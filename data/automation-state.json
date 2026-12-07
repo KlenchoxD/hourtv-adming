@@ -1,38 +1,38 @@
 {
-  "lastRunAt": "2026-12-07T04:23:36.441Z",
+  "lastRunAt": "2026-12-07T15:55:00.940Z",
   "lastRunStatus": "ok",
   "tmdbIdsReviewed": [
     1300968,
     1400940,
-    1153576,
     1255833,
+    1153576,
     1263337,
+    1058424,
     1423191,
     1538497,
-    1058424,
     1280115,
-    1400837,
     1078446,
+    1400837,
     656908,
     1400336,
     1567605,
     671,
-    1381071,
     299534,
-    1422041,
+    1381071,
     791523,
+    1422041,
     1384216,
-    1003596,
     1301248,
+    1003596,
     969681,
     1137888,
+    1481600,
     1402181,
     1368337,
-    1481600,
     1741617,
-    1765072,
-    1170608,
     771,
+    1170608,
+    1765072,
     1379537,
     755898,
     1335666,
@@ -53,18 +53,23 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1153576,
-      "title": "Street Fighter",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1255833,
       "title": "Whalefall",
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1153576,
+      "title": "Street Fighter",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1263337,
       "title": "En el corazón de la bestia",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1058424,
+      "title": "Hope",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -78,24 +83,19 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1058424,
-      "title": "Hope",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1280115,
       "title": "El camino del pequeño guerrero",
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1078446,
+      "title": "Noche de paz 2",
+      "reason": "Votos 49 por debajo del mínimo (50)"
+    },
+    {
       "tmdbId": 1400837,
       "title": "La otra madre",
       "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1078446,
-      "title": "Noche de paz 2",
-      "reason": "Votos 47 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 656908,
@@ -123,13 +123,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1422041,
-      "title": "La bola negra",
+      "tmdbId": 791523,
+      "title": "Wildwood: El Bosque Salvaje",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 791523,
-      "title": "Wildwood: El Bosque Salvaje",
+      "tmdbId": 1422041,
+      "title": "La bola negra",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -138,14 +138,14 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1301248,
+      "title": "2 Aile Arasında",
+      "reason": "Votos 5 por debajo del mínimo (50)"
+    },
+    {
       "tmdbId": 1003596,
       "title": "Vengadores: Doomsday",
       "reason": "Rating 0 por debajo del mínimo (5.5)"
-    },
-    {
-      "tmdbId": 1301248,
-      "title": "2 Aile Arasında",
-      "reason": "Votos 4 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1137888,
@@ -153,14 +153,14 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1402181,
-      "title": "La escena del crimen",
-      "reason": "Votos 32 por debajo del mínimo (50)"
-    },
-    {
       "tmdbId": 1481600,
       "title": "Sárkányok Kabul felett",
       "reason": "Votos 7 por debajo del mínimo (50)"
+    },
+    {
+      "tmdbId": 1402181,
+      "title": "La escena del crimen",
+      "reason": "Votos 32 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1741617,
@@ -168,8 +168,8 @@
       "reason": "Votos 11 por debajo del mínimo (50)"
     },
     {
-      "tmdbId": 1765072,
-      "title": "Puedes verlo todo",
+      "tmdbId": 771,
+      "title": "Solo en casa",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -178,13 +178,13 @@
       "reason": "Rating 0 por debajo del mínimo (5.5)"
     },
     {
-      "tmdbId": 771,
-      "title": "Solo en casa",
+      "tmdbId": 1765072,
+      "title": "Puedes verlo todo",
       "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 1379537,
-      "title": "The Gallerist",
+      "title": "La galerista",
       "reason": "Sin fuente autorizada configurada"
     }
   ]

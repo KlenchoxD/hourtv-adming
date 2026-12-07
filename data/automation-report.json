@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-07T04:23:33.467Z",
-  "durationMs": 2978,
+  "generatedAt": "2026-12-07T15:54:57.570Z",
+  "durationMs": 3373,
   "dryRun": false,
   "moviesFound": 35,
   "moviesDiscarded": 29,
@@ -23,18 +23,23 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1153576,
-      "title": "Street Fighter",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1255833,
       "title": "Whalefall",
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1153576,
+      "title": "Street Fighter",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1263337,
       "title": "En el corazón de la bestia",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1058424,
+      "title": "Hope",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -48,24 +53,19 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1058424,
-      "title": "Hope",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1280115,
       "title": "El camino del pequeño guerrero",
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1078446,
+      "title": "Noche de paz 2",
+      "reason": "Votos 49 por debajo del mínimo (50)"
+    },
+    {
       "tmdbId": 1400837,
       "title": "La otra madre",
       "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1078446,
-      "title": "Noche de paz 2",
-      "reason": "Votos 47 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 656908,
@@ -93,13 +93,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1422041,
-      "title": "La bola negra",
+      "tmdbId": 791523,
+      "title": "Wildwood: El Bosque Salvaje",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 791523,
-      "title": "Wildwood: El Bosque Salvaje",
+      "tmdbId": 1422041,
+      "title": "La bola negra",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -108,14 +108,14 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1301248,
+      "title": "2 Aile Arasında",
+      "reason": "Votos 5 por debajo del mínimo (50)"
+    },
+    {
       "tmdbId": 1003596,
       "title": "Vengadores: Doomsday",
       "reason": "Rating 0 por debajo del mínimo (5.5)"
-    },
-    {
-      "tmdbId": 1301248,
-      "title": "2 Aile Arasında",
-      "reason": "Votos 4 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1137888,
@@ -123,14 +123,14 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1402181,
-      "title": "La escena del crimen",
-      "reason": "Votos 32 por debajo del mínimo (50)"
-    },
-    {
       "tmdbId": 1481600,
       "title": "Sárkányok Kabul felett",
       "reason": "Votos 7 por debajo del mínimo (50)"
+    },
+    {
+      "tmdbId": 1402181,
+      "title": "La escena del crimen",
+      "reason": "Votos 32 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1741617,
@@ -138,8 +138,8 @@
       "reason": "Votos 11 por debajo del mínimo (50)"
     },
     {
-      "tmdbId": 1765072,
-      "title": "Puedes verlo todo",
+      "tmdbId": 771,
+      "title": "Solo en casa",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -148,13 +148,13 @@
       "reason": "Rating 0 por debajo del mínimo (5.5)"
     },
     {
-      "tmdbId": 771,
-      "title": "Solo en casa",
+      "tmdbId": 1765072,
+      "title": "Puedes verlo todo",
       "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 1379537,
-      "title": "The Gallerist",
+      "title": "La galerista",
       "reason": "Sin fuente autorizada configurada"
     }
   ]
