@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-08T04:44:13.102Z",
-  "durationMs": 3638,
+  "generatedAt": "2026-12-08T15:58:31.153Z",
+  "durationMs": 2911,
   "dryRun": false,
   "moviesFound": 35,
   "moviesDiscarded": 29,
@@ -13,13 +13,13 @@
   "addedTitles": [],
   "skipped": [
     {
-      "tmdbId": 1300968,
-      "title": "Los juegos del hambre: Amanecer en la cosecha",
+      "tmdbId": 1400940,
+      "title": "Clayface",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1400940,
-      "title": "Clayface",
+      "tmdbId": 1300968,
+      "title": "Los juegos del hambre: Amanecer en la cosecha",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -53,8 +53,8 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1280115,
-      "title": "El camino del pequeño guerrero",
+      "tmdbId": 791523,
+      "title": "Wildwood: El Bosque Salvaje",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -63,13 +63,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1400837,
-      "title": "La otra madre",
+      "tmdbId": 656908,
+      "title": "Ramayana: El Nacimiento de una Leyenda",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 656908,
-      "title": "Ramayana: El Nacimiento de una Leyenda",
+      "tmdbId": 1400837,
+      "title": "La otra madre",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -78,8 +78,18 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1280115,
+      "title": "El camino del pequeño guerrero",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1567605,
       "title": "Scrooge y los fantasmas de la Navidad",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1422041,
+      "title": "La bola negra",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -90,16 +100,6 @@
     {
       "tmdbId": 1381071,
       "title": "Godzilla Minus Zero",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 791523,
-      "title": "Wildwood: El Bosque Salvaje",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1422041,
-      "title": "La bola negra",
       "reason": "Sin fuente autorizada configurada"
     },
     {
