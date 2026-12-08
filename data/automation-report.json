@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-07T15:54:57.570Z",
-  "durationMs": 3373,
+  "generatedAt": "2026-12-08T04:44:13.102Z",
+  "durationMs": 3638,
   "dryRun": false,
   "moviesFound": 35,
   "moviesDiscarded": 29,
@@ -60,7 +60,7 @@
     {
       "tmdbId": 1078446,
       "title": "Noche de paz 2",
-      "reason": "Votos 49 por debajo del mínimo (50)"
+      "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 1400837,
@@ -125,7 +125,7 @@
     {
       "tmdbId": 1481600,
       "title": "Sárkányok Kabul felett",
-      "reason": "Votos 7 por debajo del mínimo (50)"
+      "reason": "Votos 8 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1402181,
@@ -138,14 +138,14 @@
       "reason": "Votos 11 por debajo del mínimo (50)"
     },
     {
-      "tmdbId": 771,
-      "title": "Solo en casa",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1170608,
       "title": "Dune: Parte tres",
       "reason": "Rating 0 por debajo del mínimo (5.5)"
+    },
+    {
+      "tmdbId": 771,
+      "title": "Solo en casa",
+      "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 1765072,
@@ -154,7 +154,7 @@
     },
     {
       "tmdbId": 1379537,
-      "title": "La galerista",
+      "title": "The Gallerist",
       "reason": "Sin fuente autorizada configurada"
     }
   ]
