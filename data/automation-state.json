@@ -1,11 +1,12 @@
 {
-  "lastRunAt": "2026-12-08T15:58:34.060Z",
+  "lastRunAt": "2026-12-09T01:42:15.272Z",
   "lastRunStatus": "ok",
   "tmdbIdsReviewed": [
     1400940,
     1300968,
     1255833,
     1153576,
+    1437511,
     1263337,
     1058424,
     1423191,
@@ -21,20 +22,20 @@
     1422041,
     671,
     1381071,
-    1384216,
     1301248,
     1368337,
     1003596,
+    1481600,
     969681,
     1137888,
-    1481600,
     1402181,
-    1741617,
     1170608,
+    1741617,
     771,
     1765072,
     1379537,
     755898,
+    693134,
     1335666,
     1083381
   ],
@@ -60,6 +61,11 @@
     {
       "tmdbId": 1153576,
       "title": "Street Fighter",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1437511,
+      "title": "Como robar un banco",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -133,11 +139,6 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1384216,
-      "title": "La constelación del perro",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1301248,
       "title": "2 Aile Arasında",
       "reason": "Votos 5 por debajo del mínimo (50)"
@@ -148,29 +149,29 @@
       "reason": "Rating 0 por debajo del mínimo (5.5)"
     },
     {
+      "tmdbId": 1481600,
+      "title": "Sárkányok Kabul felett",
+      "reason": "Votos 9 por debajo del mínimo (50)"
+    },
+    {
       "tmdbId": 1137888,
       "title": "En busca del saco mágico",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1481600,
-      "title": "Sárkányok Kabul felett",
-      "reason": "Votos 8 por debajo del mínimo (50)"
-    },
-    {
       "tmdbId": 1402181,
       "title": "La escena del crimen",
-      "reason": "Votos 32 por debajo del mínimo (50)"
-    },
-    {
-      "tmdbId": 1741617,
-      "title": "Hansel & Gretel's Halloween",
-      "reason": "Votos 11 por debajo del mínimo (50)"
+      "reason": "Votos 35 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1170608,
       "title": "Dune: Parte tres",
       "reason": "Rating 0 por debajo del mínimo (5.5)"
+    },
+    {
+      "tmdbId": 1741617,
+      "title": "Hansel & Gretel's Halloween",
+      "reason": "Votos 10 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 771,
