@@ -1,25 +1,25 @@
 {
-  "lastRunAt": "2026-12-09T01:42:15.272Z",
+  "lastRunAt": "2026-12-09T13:39:41.050Z",
   "lastRunStatus": "ok",
   "tmdbIdsReviewed": [
     1400940,
     1300968,
-    1255833,
     1153576,
+    1255833,
+    791523,
     1437511,
     1263337,
     1058424,
     1423191,
     1538497,
-    791523,
-    1078446,
     656908,
+    1078446,
     1400837,
     1400336,
     1280115,
     1567605,
-    299534,
     1422041,
+    299534,
     671,
     1381071,
     1301248,
@@ -54,13 +54,18 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1153576,
+      "title": "Street Fighter",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1255833,
       "title": "Whalefall",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1153576,
-      "title": "Street Fighter",
+      "tmdbId": 791523,
+      "title": "Wildwood: El Bosque Salvaje",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -89,18 +94,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 791523,
-      "title": "Wildwood: El Bosque Salvaje",
+      "tmdbId": 656908,
+      "title": "Ramayana: El Nacimiento de una Leyenda",
       "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 1078446,
       "title": "Noche de paz 2",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 656908,
-      "title": "Ramayana: El Nacimiento de una Leyenda",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -161,7 +161,7 @@
     {
       "tmdbId": 1402181,
       "title": "La escena del crimen",
-      "reason": "Votos 35 por debajo del mínimo (50)"
+      "reason": "Votos 36 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1170608,
