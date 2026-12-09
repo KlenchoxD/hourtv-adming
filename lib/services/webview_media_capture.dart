@@ -15,7 +15,7 @@ import 'local_hls_proxy.dart';
 class WebViewMediaCapture {
   HeadlessInAppWebView? _view;
   LocalHlsProxy? _proxy;
-  final _cancelled = Completer<void>();
+  Completer<void> _cancelled = Completer<void>();
   bool _closed = false;
   Future<void>? _closing;
 
@@ -42,7 +42,12 @@ class WebViewMediaCapture {
     }
     request?.addCancellationHandler(close);
     try {
-      return await _capture(url).timeout(timeout);
+      try {
+        return await _capture(url).timeout(timeout);
+      } on TimeoutException {
+        await _resetCaptureAttempt();
+        return await _capture(url).timeout(const Duration(seconds: 30));
+      }
     } catch (_) {
       await close();
       rethrow;
@@ -52,10 +57,13 @@ class WebViewMediaCapture {
   }
 
   Future<ResolvedStream> _capture(String url) async {
+    final cancelled = _cancelled;
     PlatformInAppWebViewController.debugLoggingSettings.enabled = false;
     final embedUri = Uri.parse(url);
     final agent = await InAppWebViewController.getDefaultUserAgent();
-    if (_closed) throw StateError('Capture cancelled');
+    if (_closed || cancelled.isCompleted) {
+      throw StateError('Capture cancelled');
+    }
 
     final found = Completer<_CapturedUrl>();
 
@@ -137,14 +145,14 @@ class WebViewMediaCapture {
     );
     _view = view;
     await view.run();
-    if (_closed) {
+    if (_closed || cancelled.isCompleted) {
       await view.dispose();
       throw StateError('Capture cancelled');
     }
 
     final captured = await Future.any([
       found.future,
-      _cancelled.future.then((_) => throw StateError('Capture cancelled')),
+      cancelled.future.then((_) => throw StateError('Capture cancelled')),
     ]);
 
     // Grab session cookies BEFORE disposing the WebView.
@@ -153,6 +161,9 @@ class WebViewMediaCapture {
       final cookies = await CookieManager.instance().getCookies(
         url: WebUri(captured.uri.toString()),
       );
+      if (_closed || cancelled.isCompleted) {
+        throw StateError('Capture cancelled');
+      }
       if (cookies.isNotEmpty) {
         cookieHeader =
             cookies.map((c) => '${c.name}=${c.value}').join('; ');
@@ -165,6 +176,9 @@ class WebViewMediaCapture {
     } catch (_) {}
     await view.dispose();
     _view = null;
+    if (_closed || cancelled.isCompleted) {
+      throw StateError('Capture cancelled');
+    }
 
     final headers = {
       'User-Agent': agent,
@@ -191,7 +205,9 @@ class WebViewMediaCapture {
         );
         _proxy = proxy;
         final local = await proxy.start(captured.uri, headers: headers);
-        if (_closed) throw StateError('Capture cancelled');
+        if (_closed || cancelled.isCompleted) {
+          throw StateError('Capture cancelled');
+        }
         return ResolvedStream(
           local.toString(),
           const {},
@@ -201,6 +217,9 @@ class WebViewMediaCapture {
       } on HlsUpstreamException {
         debugPrint('[WEBVIEW_CAPTURE] proxy_rejected, using direct URL');
         _proxy = null;
+      }
+      if (_closed || cancelled.isCompleted) {
+        throw StateError('Capture cancelled');
       }
       // Direct URL with headers — works on ExoPlayer (Android).
       return ResolvedStream(
@@ -219,6 +238,21 @@ class WebViewMediaCapture {
   }
 
   Future<void> close() => _closing ??= _dispose();
+
+  Future<void> _resetCaptureAttempt() async {
+    final cancelled = _cancelled;
+    if (!cancelled.isCompleted) cancelled.complete();
+    try {
+      await _view?.webViewController?.stopLoading();
+    } catch (_) {}
+    try {
+      await _view?.dispose();
+    } catch (_) {}
+    _view = null;
+    await _proxy?.close();
+    _proxy = null;
+    _cancelled = Completer<void>();
+  }
 
   Future<void> _dispose() async {
     _closed = true;

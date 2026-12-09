@@ -1328,6 +1328,14 @@ class _PlayerScreenState extends State<PlayerScreen>
     final nextUrl = plan.advance();
     if (nextUrl == null) return false;
     _persistFinalProgress();
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Cambiando servidor...'),
+          duration: Duration(seconds: 2),
+        ),
+      );
+    }
     await _init(ch, streamUrl: nextUrl, isFallbackAttempt: true);
     return true;
   }

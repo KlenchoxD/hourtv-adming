@@ -56,6 +56,10 @@ class EmbedResolution {
 class EmbedResolver {
   EmbedResolver._();
 
+  static const _resolvedStreamCacheTtl = Duration(minutes: 5);
+  static final Map<String, ({ResolvedStream stream, DateTime expiresAt})>
+      _resolvedStreamCache = {};
+
   static const _ua =
       'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
       '(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
@@ -80,6 +84,36 @@ class EmbedResolver {
     WebfluxStreamResolver? webfluxResolver,
   }) async {
     embedUrl = _normalizeVoePlaybackUrl(embedUrl);
+    final now = DateTime.now();
+    _resolvedStreamCache.removeWhere(
+      (_, cached) => !cached.expiresAt.isAfter(now),
+    );
+    final cachedStream = _resolvedStreamCache[embedUrl];
+    if (cachedStream != null && request?.isCancelled != true) {
+      return EmbedResolution(stream: cachedStream.stream);
+    }
+
+    try {
+      final uri = Uri.parse(embedUrl);
+      if (uri.scheme == 'http' || uri.scheme == 'https') {
+        final response = await (client?.head ?? http.head)(
+          uri,
+          headers: {
+            'User-Agent': _ua,
+            'Referer': _origin(embedUrl),
+            'Accept': 'text/html,application/xhtml+xml,*/*',
+            ...requestHeaders,
+          },
+        ).timeout(const Duration(seconds: 2));
+        if (response.statusCode != 200) {
+          return const EmbedResolution(retryableFailure: true);
+        }
+      }
+    } catch (error) {
+      debugPrint('[PLAYER] embed_head_fail ${error.runtimeType}');
+      return EmbedResolution(retryableFailure: request?.isCancelled != true);
+    }
+
     final resolverRequestId = ProviderStreamBridge.newResolverRequestId();
     EmbedResolution? unresolvedFailure;
     WebfluxStreamResolver? activeWebfluxResolver;
@@ -267,6 +301,14 @@ class EmbedResolver {
     final result = await engine.resolve(embedUrl, request: request);
     final stream = result.value?.stream;
     if (stream != null) {
+      // Streams with a release callback own playback-scoped resources, so
+      // reusing them could return a URL whose local server was already closed.
+      if (stream.release == null && request?.isCancelled != true) {
+        _resolvedStreamCache[embedUrl] = (
+          stream: stream,
+          expiresAt: DateTime.now().add(_resolvedStreamCacheTtl),
+        );
+      }
       final host = Uri.tryParse(stream.url)?.host ?? 'unknown';
       debugPrint(
         '[PLAYER] embed_resolved extractor=${result.extractorId ?? 'unknown'} '
