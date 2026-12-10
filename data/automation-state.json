@@ -1,40 +1,40 @@
 {
-  "lastRunAt": "2026-12-09T13:39:41.050Z",
+  "lastRunAt": "2026-12-10T04:34:49.469Z",
   "lastRunStatus": "ok",
   "tmdbIdsReviewed": [
     1400940,
     1300968,
-    1153576,
     1255833,
+    1153576,
     791523,
     1437511,
-    1263337,
     1058424,
+    1263337,
     1423191,
     1538497,
     656908,
     1078446,
     1400837,
-    1400336,
-    1280115,
     1567605,
-    1422041,
     299534,
+    1422041,
     671,
+    1400336,
     1381071,
+    1280115,
     1301248,
-    1368337,
     1003596,
+    1368337,
     1481600,
     969681,
     1137888,
     1402181,
     1170608,
-    1741617,
     771,
+    1741617,
     1765072,
     1379537,
-    755898,
+    1653298,
     693134,
     1335666,
     1083381
@@ -54,13 +54,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1153576,
-      "title": "Street Fighter",
+      "tmdbId": 1255833,
+      "title": "Whalefall",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1255833,
-      "title": "Whalefall",
+      "tmdbId": 1153576,
+      "title": "Street Fighter",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -70,17 +70,17 @@
     },
     {
       "tmdbId": 1437511,
-      "title": "Como robar un banco",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1263337,
-      "title": "En el corazón de la bestia",
+      "title": "Cómo robar un banco",
       "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 1058424,
       "title": "Hope",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1263337,
+      "title": "En el corazón de la bestia",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -109,16 +109,6 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1400336,
-      "title": "Ahora los suegros son ellos",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1280115,
-      "title": "El camino del pequeño guerrero",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1567605,
       "title": "Scrooge y los fantasmas de la Navidad",
       "reason": "Sin fuente autorizada configurada"
@@ -134,14 +124,24 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1400336,
+      "title": "Ahora los suegros son ellos",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1381071,
       "title": "Godzilla Minus Zero",
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1280115,
+      "title": "El camino del pequeño guerrero",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1301248,
       "title": "2 Aile Arasında",
-      "reason": "Votos 5 por debajo del mínimo (50)"
+      "reason": "Votos 8 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1003596,
@@ -161,22 +161,22 @@
     {
       "tmdbId": 1402181,
       "title": "La escena del crimen",
-      "reason": "Votos 36 por debajo del mínimo (50)"
+      "reason": "Votos 37 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1170608,
       "title": "Dune: Parte tres",
-      "reason": "Rating 0 por debajo del mínimo (5.5)"
-    },
-    {
-      "tmdbId": 1741617,
-      "title": "Hansel & Gretel's Halloween",
-      "reason": "Votos 10 por debajo del mínimo (50)"
+      "reason": "Votos 3 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 771,
       "title": "Solo en casa",
       "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1741617,
+      "title": "Hansel & Gretel's Halloween",
+      "reason": "Votos 10 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1765072,
@@ -187,6 +187,11 @@
       "tmdbId": 1379537,
       "title": "The Gallerist",
       "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1653298,
+      "title": "ประเสริฐ",
+      "reason": "Rating 0 por debajo del mínimo (5.5)"
     }
   ]
 }
