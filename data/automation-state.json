@@ -1,41 +1,41 @@
 {
-  "lastRunAt": "2026-12-10T04:34:49.469Z",
+  "lastRunAt": "2026-12-10T20:12:42.713Z",
   "lastRunStatus": "ok",
   "tmdbIdsReviewed": [
     1400940,
     1300968,
-    1255833,
-    1153576,
-    791523,
     1437511,
+    791523,
+    1153576,
+    1255833,
     1058424,
     1263337,
     1423191,
     1538497,
+    1562642,
     656908,
+    1381071,
+    671,
     1078446,
+    299534,
     1400837,
     1567605,
-    299534,
     1422041,
-    671,
     1400336,
-    1381071,
-    1280115,
     1301248,
     1003596,
     1368337,
     1481600,
     969681,
-    1137888,
     1402181,
+    1137888,
     1170608,
     771,
     1741617,
     1765072,
     1379537,
-    1653298,
     693134,
+    1653298,
     1335666,
     1083381
   ],
@@ -54,13 +54,8 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1255833,
-      "title": "Whalefall",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1153576,
-      "title": "Street Fighter",
+      "tmdbId": 1437511,
+      "title": "Cómo robar un banco",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -69,8 +64,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1437511,
-      "title": "Cómo robar un banco",
+      "tmdbId": 1153576,
+      "title": "Street Fighter",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1255833,
+      "title": "Whalefall",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -94,8 +94,23 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1562642,
+      "title": "El Ángel Guardián",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 656908,
       "title": "Ramayana: El Nacimiento de una Leyenda",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1381071,
+      "title": "Godzilla Minus Zero",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 671,
+      "title": "Harry Potter y la piedra filosofal",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -119,23 +134,8 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 671,
-      "title": "Harry Potter y la piedra filosofal",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1400336,
       "title": "Ahora los suegros son ellos",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1381071,
-      "title": "Godzilla Minus Zero",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1280115,
-      "title": "El camino del pequeño guerrero",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -154,19 +154,19 @@
       "reason": "Votos 9 por debajo del mínimo (50)"
     },
     {
+      "tmdbId": 1402181,
+      "title": "La escena del crimen",
+      "reason": "Votos 39 por debajo del mínimo (50)"
+    },
+    {
       "tmdbId": 1137888,
       "title": "En busca del saco mágico",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1402181,
-      "title": "La escena del crimen",
-      "reason": "Votos 37 por debajo del mínimo (50)"
-    },
-    {
       "tmdbId": 1170608,
       "title": "Dune: Parte tres",
-      "reason": "Votos 3 por debajo del mínimo (50)"
+      "reason": "Rating 4.5 por debajo del mínimo (5.5)"
     },
     {
       "tmdbId": 771,
@@ -176,7 +176,7 @@
     {
       "tmdbId": 1741617,
       "title": "Hansel & Gretel's Halloween",
-      "reason": "Votos 10 por debajo del mínimo (50)"
+      "reason": "Votos 11 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1765072,
