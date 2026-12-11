@@ -1,0 +1,2414 @@
+{
+  "version": 1,
+  "updated": "2026-12-11T05:23:57.377Z",
+  "sources": {
+    "xuper:movies:78088": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/1389147",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:101138": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/1112417",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:79697": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/1442293",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:70698": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/1293162",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:77594": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/1252457",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:64556": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/1340110",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:63697": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/1461181",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:64114": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/1106382",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:60118": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/1442908",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:63215": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/1083637",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:45252": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/22643",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:66055": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/1268127",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:30310": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/171424",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:55323": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/1443762",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:47487": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/9711",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:21654": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/1152738",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:21245": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/1032517",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:29429": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/1233243",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:21925": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/1388694",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:21333": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/1049574",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:20154": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/797815",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:18508": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/393519",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:18646": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/421313",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:19970": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/757895",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:18951": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/487670",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:18881": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/467938",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:18363": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/347882",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:18329": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/340613",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:18215": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/318781",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:4739": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/764",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:43429": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/11596",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:17738": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/277355",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:17067": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/230179",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:44988": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/220289",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:15664": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/68179",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:33253": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/676547",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      },
+      "year": {
+        "url": "https://www.themoviedb.org/movie/676547",
+        "method": "Coincidencia manual verificada con la sinopsis de la monja y el exorcismo; fecha de lanzamiento de TMDB"
+      }
+    },
+    "xuper:movies:19049": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/511619",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:19736": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/675327",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:19861": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/1171898",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:16665": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/188924",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:19192": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/538153",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:19604": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/645516",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:18348": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/345940",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:18562": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/401469",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:18447": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/376570",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:17262": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/245703",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:29487": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/1059128",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:19126": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/523931",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:19454": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/612938",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:20922": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/955971",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:19652": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/655322",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:44241": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/934456",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:41783": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/341013",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:45127": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/1088166",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:48174": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/1128650",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:48723": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/1239655",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:48775": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/1422096",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:tvshows:74510": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/155729",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:tvshows:32520": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/91249",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:tvshows:71693": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/302162",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:tvshows:15298": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/203857",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:tvshows:17573": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/240942",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:tvshows:4346": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/86430",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:tvshows:28748": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/215522",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:tvshows:45786": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/131378",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:tvshows:78620": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/329159",
+        "method": "Coincidencia manual por título, año y/o sinopsis; géneros de TMDB"
+      }
+    },
+    "xuper:movies:64309": {
+      "genre": {
+        "url": "https://www.rottentomatoes.com/m/lake_jesup_bonecrushers_revenge",
+        "method": "Ficha del título y clasificación de terror"
+      }
+    },
+    "xuper:movies:55730": {
+      "genre": {
+        "url": "https://www.netflix.com/in/title/82156122",
+        "method": "Ficha de distribución del título Dhurandhar"
+      }
+    },
+    "xuper:movies:49719": {
+      "genre": {
+        "url": "https://www.proimagenescolombia.com/secciones/cine_colombiano/peliculas_colombianas/pelicula_plantilla.php?id_pelicula=2117",
+        "method": "Ficha de Proimágenes Colombia"
+      }
+    },
+    "xuper:movies:21760": {
+      "genre": {
+        "url": "https://www.imdb.com/title/tt15047782/",
+        "method": "Ficha y sinopsis del título"
+      }
+    },
+    "xuper:movies:21610": {
+      "genre": {
+        "url": "https://www.wwe.com/shows/wwepayback/article/wwe-payback-2023-results",
+        "method": "Evento oficial de WWE"
+      }
+    },
+    "xuper:movies:21170": {
+      "genre": {
+        "url": "https://www.jenpeedom.com.au/river/",
+        "method": "Ficha oficial de la directora"
+      }
+    },
+    "xuper:movies:20433": {
+      "genre": {
+        "url": "https://www.imdb.com/title/tt14418234/",
+        "method": "Ficha y descripción del título"
+      }
+    },
+    "xuper:movies:19578": {
+      "genre": {
+        "url": "https://scaredstiffreviews.com/index.php/2020/02/27/level-33-entertainment-releases-eve-a-new-psychological-thriller-set-in-londons-iconic-notting-hill-available-on-demand-vod-now-horror-movie-news/",
+        "method": "Ficha de distribución y descripción del título"
+      }
+    },
+    "xuper:tvshows:71380": {
+      "genre": {
+        "url": "https://store.araftadizi.com/pages/about-us",
+        "method": "Ficha oficial de la serie"
+      }
+    },
+    "xuper:tvshows:66297": {
+      "genre": {
+        "url": "https://about.netflix.com/es_es/news/the-predator-of-seville-premieres-on-netflix-on-27-march",
+        "method": "Anuncio oficial de Netflix"
+      }
+    },
+    "xuper:tvshows:17600": {
+      "genre": {
+        "url": "https://www.bbfc.co.uk/release/escort-boys-q29sbgvjdglvbjpwwc0xmde4nta0",
+        "method": "Ficha de clasificación del título"
+      }
+    },
+    "xuper:tvshows:15817": {
+      "genre": {
+        "url": "https://www.netflix.com/in/title/81229406",
+        "method": "Ficha de distribución de la serie"
+      }
+    },
+    "openplayer:movie:1337614": {
+      "duration": {
+        "url": "https://tv.apple.com/us/movie/a-deadly-ride/umc.cmc.r3igbbmj7at4zhvq88e0s1fb",
+        "method": "Duración indicada en la ficha o distribuidor enlazado"
+      }
+    },
+    "openplayer:movie:1364730": {
+      "duration": {
+        "url": "https://tv.apple.com/us/movie/a-nurses-revenge/umc.cmc.2woobhqkml9fkubzs0vypb6nx",
+        "method": "Duración indicada en la ficha o distribuidor enlazado"
+      }
+    },
+    "openplayer:movie:1594935": {
+      "duration": {
+        "url": "https://tubitv.com/en-gb/movies/100055487/a-ride-with-forever",
+        "method": "Duración indicada en la ficha o distribuidor enlazado"
+      },
+      "year": {
+        "url": "https://punchng.com/benita-onyiukes-movie-goes-to-toronto/",
+        "method": "Año del anuncio de selección del filme en el festival de Toronto Nollywood 2025; reparto y directora coinciden"
+      }
+    },
+    "openplayer:movie:1459101": {
+      "plot": {
+        "url": "https://about.netflix.com/en/news/three-stars-a-cricket-match-and-one-life-changing-story-test-premieres-april-4",
+        "method": "Sinopsis oficial de Netflix; el identificador y la imagen corresponden a la ficha directa del proveedor"
+      },
+      "genre": {
+        "url": "https://openplayer.sbs/api/movie/1459101",
+        "method": "Géneros de ficha directa del proveedor"
+      },
+      "backdrop": {
+        "url": "https://openplayer.sbs/api/movie/1459101",
+        "method": "Se usa el póster del mismo título como fondo mientras no hay una imagen panorámica publicada"
+      },
+      "duration": {
+        "url": "https://www.imdb.com/es-es/title/tt27477888/",
+        "method": "Duración indicada en la ficha o distribuidor enlazado"
+      }
+    },
+    "openplayer:movie:1577007": {
+      "duration": {
+        "url": "https://tubitv.com/movies/100050937/amorosa",
+        "method": "Duración indicada en la ficha o distribuidor enlazado"
+      }
+    },
+    "openplayer:movie:1793752": {
+      "duration": {
+        "url": "https://cinemex.com/proximamente/4647/atrapelo-quien-pueda",
+        "method": "Duración indicada en la ficha o distribuidor enlazado"
+      }
+    },
+    "openplayer:movie:1824935": {
+      "plot": {
+        "url": "https://www.disneyplus.com/es-mx/explore/articles/avengers-endgame-encore",
+        "method": "Ficha oficial de Disney+ para el relanzamiento Encore; 3 h 8 min"
+      },
+      "year": {
+        "url": "https://www.disneyplus.com/es-mx/explore/articles/avengers-endgame-encore",
+        "method": "Año verificado para el identificador del título"
+      },
+      "backdrop": {
+        "url": "https://openplayer.sbs/api/movie/1824935",
+        "method": "Se usa el póster del mismo título como fondo mientras no hay una imagen panorámica publicada"
+      },
+      "duration": {
+        "url": "https://www.disneyplus.com/browse/entity-28e07482-7213-4ce6-94ca-bd195963ca81",
+        "method": "Duración indicada en la ficha o distribuidor enlazado"
+      },
+      "genre": {
+        "url": "https://www.disneyplus.com/es-mx/explore/articles/avengers-endgame-encore",
+        "method": "Ficha oficial de Disney+ para el relanzamiento Encore; 3 h 8 min"
+      }
+    },
+    "openplayer:movie:1174448": {
+      "plot": {
+        "url": "https://sede.mcu.gob.es/CatalogoICAA/es-es/Peliculas/Detalle?Pelicula=204824",
+        "method": "Ficha oficial del ICAA: año, géneros y duración de Ballerina"
+      },
+      "year": {
+        "url": "https://sede.mcu.gob.es/CatalogoICAA/es-es/Peliculas/Detalle?Pelicula=204824",
+        "method": "Año verificado para el identificador del título"
+      },
+      "backdrop": {
+        "url": "https://openplayer.sbs/api/movie/1174448",
+        "method": "Se usa el póster del mismo título como fondo mientras no hay una imagen panorámica publicada"
+      },
+      "duration": {
+        "url": "https://sede.mcu.gob.es/CatalogoICAA/es-es/Peliculas/Detalle?Pelicula=204824",
+        "method": "Duración indicada en la ficha o distribuidor enlazado"
+      },
+      "genre": {
+        "url": "https://sede.mcu.gob.es/CatalogoICAA/es-es/Peliculas/Detalle?Pelicula=204824",
+        "method": "Ficha oficial del ICAA: año, géneros y duración de Ballerina"
+      }
+    },
+    "openplayer:movie:1125792": {
+      "genre": {
+        "url": "https://www.youtube.com/watch?v=oC92dLmVlhA",
+        "method": "Clasificación consultada en fuente de distribución o ficha del título"
+      }
+    },
+    "openplayer:movie:1229461": {
+      "duration": {
+        "url": "https://tv.apple.com/us/movie/behold-a-pale-house/umc.cmc.604qlpq1e2zgfnugshjt79ddj",
+        "method": "Duración indicada en la ficha o distribuidor enlazado"
+      }
+    },
+    "openplayer:movie:1637574": {
+      "duration": {
+        "url": "https://tv.apple.com/us/movie/dark-places/umc.cmc.5icegyy1yzi9l84dzqx3may1u",
+        "method": "Duración indicada en la ficha o distribuidor enlazado"
+      }
+    },
+    "openplayer:movie:1455301": {
+      "genre": {
+        "url": "https://www.rottentomatoes.com/m/darwin_2025",
+        "method": "Clasificación consultada en fuente de distribución o ficha del título"
+      }
+    },
+    "openplayer:movie:1365975": {
+      "duration": {
+        "url": "https://www.rottentomatoes.com/m/daylight_to_dark",
+        "method": "Duración indicada en la ficha o distribuidor enlazado"
+      }
+    },
+    "openplayer:movie:1584468": {
+      "duration": {
+        "url": "https://www.imdb.com/title/tt27660975/",
+        "method": "Duración indicada en la ficha o distribuidor enlazado"
+      }
+    },
+    "openplayer:movie:1315843": {
+      "duration": {
+        "url": "https://www.filmaffinity.com/cl/film658152.html",
+        "method": "Duración indicada en la ficha o distribuidor enlazado"
+      }
+    },
+    "openplayer:movie:1444327": {
+      "duration": {
+        "url": "https://tv.apple.com/mx/movie/el-ultimo-contrabando/umc.cmc.16cb1h4h0ipidjndhy9tyz8g2",
+        "method": "Duración indicada en la ficha o distribuidor enlazado"
+      }
+    },
+    "openplayer:movie:1715566": {
+      "duration": {
+        "url": "https://tv.apple.com/us/movie/exes/umc.cmc.2ljrpdje8bgojt3wt6m2mdqe3?l=es",
+        "method": "Duración indicada en la ficha o distribuidor enlazado"
+      }
+    },
+    "openplayer:movie:1478934": {
+      "genre": {
+        "url": "https://tv.apple.com/us/movie/father-dearest/umc.cmc.6h50rzy9fux6y627ibk3jo09y",
+        "method": "Clasificación consultada en fuente de distribución o ficha del título"
+      },
+      "duration": {
+        "url": "https://tv.apple.com/us/movie/father-dearest/umc.cmc.6h50rzy9fux6y627ibk3jo09y",
+        "method": "Duración indicada en la ficha o distribuidor enlazado"
+      },
+      "poster": {
+        "url": "https://tubitv.com/movies/100034866/father-dearest",
+        "method": "Carátula oficial publicada por Tubi"
+      },
+      "backdrop": {
+        "url": "https://tubitv.com/movies/100034866/father-dearest",
+        "method": "Imagen de cabecera oficial publicada por Tubi"
+      },
+      "year": {
+        "url": "https://tv.apple.com/us/movie/father-dearest/umc.cmc.6h50rzy9fux6y627ibk3jo09y",
+        "method": "Apple TV confirma estreno en 2025"
+      }
+    },
+    "openplayer:movie:1463047": {
+      "genre": {
+        "url": "https://tubitv.com/en-gb/movies/100042219/fragile-bond",
+        "method": "Clasificación consultada en fuente de distribución o ficha del título"
+      }
+    },
+    "openplayer:movie:1691881": {
+      "duration": {
+        "url": "https://tv.apple.com/ca/movie/gangsters-daughter-5/umc.cmc.2whk492snovcs3h6u4oy4sm51",
+        "method": "Duración indicada en la ficha o distribuidor enlazado"
+      }
+    },
+    "openplayer:movie:1767447": {
+      "duration": {
+        "url": "https://www.primevideo.com/detail/0HUEHA2NV98U080FQTLT9P5TDW",
+        "method": "Duración indicada en la ficha o distribuidor enlazado"
+      }
+    },
+    "openplayer:movie:1599649": {
+      "duration": {
+        "url": "https://tv.apple.com/us/movie/hells-haven/umc.cmc.6aqd13xsuzz878oa5505yfmnp",
+        "method": "Duración indicada en la ficha o distribuidor enlazado"
+      }
+    },
+    "openplayer:movie:1393140": {
+      "duration": {
+        "url": "https://tv.apple.com/us/movie/if-i-go-missing/umc.cmc.4x1k3bzuojz9s9ww4sycm458c",
+        "method": "Duración indicada en la ficha o distribuidor enlazado"
+      }
+    },
+    "openplayer:movie:1665823": {
+      "duration": {
+        "url": "https://www.disneyplus.com/browse/entity-76492f31-2eca-446d-9b15-d5e8449f2c54",
+        "method": "Duración indicada en la ficha o distribuidor enlazado"
+      }
+    },
+    "openplayer:movie:1235277": {
+      "duration": {
+        "url": "https://www.unifrance.org/film/60583/la-pire-mere-au-monde",
+        "method": "Duración indicada en la ficha o distribuidor enlazado"
+      }
+    },
+    "openplayer:movie:1173129": {
+      "duration": {
+        "url": "https://tv.apple.com/it/movie/leopardi--co/umc.cmc.1lcg70dhqqu40ff43nnvodndu?l=en",
+        "method": "Duración indicada en la ficha o distribuidor enlazado"
+      }
+    },
+    "openplayer:movie:1404541": {
+      "duration": {
+        "url": "https://tv.apple.com/br/movie/luiz-gonzaga---legua-tirana/umc.cmc.465u9wlo3ljwo9uxargljrdx4?l=en",
+        "method": "Duración indicada en la ficha o distribuidor enlazado"
+      }
+    },
+    "openplayer:movie:1392493": {
+      "genre": {
+        "url": "https://dev.studiodome.com/titles/man-in-the-blue-suit",
+        "method": "Clasificación consultada en fuente de distribución o ficha del título"
+      },
+      "duration": {
+        "url": "https://tv.apple.com/gb/movie/man-in-the-blue-suit/umc.cmc.3ihptqezty2smz07zonfs3xh9",
+        "method": "Duración indicada en la ficha o distribuidor enlazado"
+      }
+    },
+    "openplayer:movie:1440304": {
+      "duration": {
+        "url": "https://www.allocine.fr/film/fichefilm_gen_cfilm%3D1000020594.html",
+        "method": "Duración indicada en la ficha o distribuidor enlazado"
+      }
+    },
+    "openplayer:movie:1398146": {
+      "duration": {
+        "url": "https://tv.apple.com/us/movie/mommys-perfect-match/umc.cmc.5tjgjtwrozd13b5qs9wxi6y6g?l=es",
+        "method": "Duración indicada en la ficha o distribuidor enlazado"
+      }
+    },
+    "openplayer:movie:1444783": {
+      "duration": {
+        "url": "https://www.justwatch.com/us/movie/monkey-killer",
+        "method": "Duración indicada en la ficha o distribuidor enlazado"
+      }
+    },
+    "openplayer:movie:1435974": {
+      "duration": {
+        "url": "https://tv.apple.com/us/movie/murderous-intentions/umc.cmc.3zd7oophy705p8x4r0oofmqr5",
+        "method": "Duración indicada en la ficha o distribuidor enlazado"
+      }
+    },
+    "openplayer:movie:1417544": {
+      "duration": {
+        "url": "https://www.rottentomatoes.com/m/my_fathers_killer",
+        "method": "Duración indicada en la ficha o distribuidor enlazado"
+      }
+    },
+    "openplayer:movie:1228602": {
+      "duration": {
+        "url": "https://www.sensacine.com.mx/peliculas/pelicula-321674/",
+        "method": "Duración indicada en la ficha o distribuidor enlazado"
+      }
+    },
+    "openplayer:movie:1189394": {
+      "duration": {
+        "url": "https://www.imdb.com/title/tt12643976/",
+        "method": "Duración indicada en la ficha o distribuidor enlazado"
+      }
+    },
+    "openplayer:movie:1275811": {
+      "duration": {
+        "url": "https://tv.apple.com/us/movie/pinkerton/umc.cmc.10qal5jr8cjcfaagd4yu8yhzo?l=es",
+        "method": "Duración indicada en la ficha o distribuidor enlazado"
+      }
+    },
+    "openplayer:movie:1199389": {
+      "duration": {
+        "url": "https://filmbladet.se/filmer/red-night-at-skyes",
+        "method": "Duración indicada en la ficha o distribuidor enlazado"
+      }
+    },
+    "openplayer:movie:1522467": {
+      "genre": {
+        "url": "https://www.imdb.com/title/tt33040225/",
+        "method": "Clasificación consultada en fuente de distribución o ficha del título"
+      },
+      "year": {
+        "url": "https://www.imdb.com/title/tt35555067/",
+        "method": "Fecha de estreno de Reginald Carter: 31 de marzo de 2025"
+      }
+    },
+    "openplayer:movie:1665710": {
+      "duration": {
+        "url": "https://tv.apple.com/us/movie/rent-free/umc.cmc.7kbo8zyzzu67zaso5pwbnq7wv",
+        "method": "Duración indicada en la ficha o distribuidor enlazado"
+      }
+    },
+    "openplayer:movie:1431155": {
+      "genre": {
+        "url": "https://tv.apple.com/us/movie/ripper-revealed/umc.cmc.6a9p5gmv0z4aq540gwlnbcnix",
+        "method": "Clasificación consultada en fuente de distribución o ficha del título"
+      }
+    },
+    "openplayer:movie:1328520": {
+      "plot": {
+        "url": "https://www.youtube.com/watch?v=1gwNrYJ5VKM",
+        "method": "Sinopsis oficial del realizador; duración comprobada en la ficha de IMDb"
+      },
+      "year": {
+        "url": "https://www.youtube.com/watch?v=1gwNrYJ5VKM",
+        "method": "Año verificado para el identificador del título"
+      },
+      "genre": {
+        "url": "https://www.youtube.com/watch?v=EHZWxrJr-9Q",
+        "method": "Clasificación consultada en fuente de distribución o ficha del título"
+      },
+      "backdrop": {
+        "url": "https://openplayer.sbs/api/movie/1328520",
+        "method": "Se usa el póster del mismo título como fondo mientras no hay una imagen panorámica publicada"
+      },
+      "duration": {
+        "url": "https://www.imdb.com/title/tt31248599/",
+        "method": "Duración indicada en la ficha o distribuidor enlazado"
+      }
+    },
+    "openplayer:movie:1627318": {
+      "genre": {
+        "url": "https://www.aceshowbiz.com/list/movie/s/6.html",
+        "method": "Clasificación consultada en fuente de distribución o ficha del título"
+      }
+    },
+    "openplayer:movie:1386865": {
+      "duration": {
+        "url": "https://www.cinemark.com.br/filme/silvio-santos-vem-ai",
+        "method": "Duración indicada en la ficha o distribuidor enlazado"
+      }
+    },
+    "openplayer:movie:1754154": {
+      "genre": {
+        "url": "https://www.pmdfilms.com/",
+        "method": "Clasificación consultada en fuente de distribución o ficha del título"
+      },
+      "year": {
+        "url": "https://www.justwatch.com/us/movie/smalltown-funk-girls",
+        "method": "Año de estreno de 2025 en IMDb y JustWatch; la ficha regional de Apple TV refleja una publicación posterior"
+      },
+      "duration": {
+        "url": "https://www.justwatch.com/us/movie/smalltown-funk-girls",
+        "method": "Duración de 100 min en JustWatch, coincidente con IMDb; Apple TV tiene una versión regional que declara 92 min"
+      }
+    },
+    "openplayer:movie:1486532": {
+      "genre": {
+        "url": "https://www.primevideo.com/-/id/region/na/detail/0L3NWYL25BITUIUVSA4779OHR3",
+        "method": "Clasificación consultada en fuente de distribución o ficha del título"
+      },
+      "year": {
+        "url": "https://www.primevideo.com/-/pt/detail/0L3NWYL25BITUIUVSA4779OHR3",
+        "method": "Año de estreno y ficha de Bayview Entertainment en Prime Video"
+      }
+    },
+    "openplayer:movie:1469736": {
+      "genre": {
+        "url": "https://tv.apple.com/gb/movie/the-auntie/umc.cmc.1wa8gqmdabjsdafzagsqscth3",
+        "method": "Clasificación consultada en fuente de distribución o ficha del título"
+      }
+    },
+    "openplayer:movie:1485877": {
+      "genre": {
+        "url": "https://www.primevideo.com/detail/0GNMMYEIOMOITDT3TJ98J0ZO0G",
+        "method": "Clasificación consultada en fuente de distribución o ficha del título"
+      },
+      "duration": {
+        "url": "https://www.primevideo.com/detail/0GNMMYEIOMOITDT3TJ98J0ZO0G",
+        "method": "Duración indicada en la ficha o distribuidor enlazado"
+      },
+      "year": {
+        "url": "https://www.primevideo.com/detail/0GNMMYEIOMOITDT3TJ98J0ZO0G",
+        "method": "Año de catálogo publicado en Prime Video; su distribuidor también registra salida física a fines de 2024"
+      }
+    },
+    "openplayer:movie:1587440": {
+      "genre": {
+        "url": "https://www.lamaentertainment.com/the-deprogrammer",
+        "method": "Clasificación consultada en fuente de distribución o ficha del título"
+      }
+    },
+    "openplayer:movie:1755367": {
+      "genre": {
+        "url": "https://tubitv.com/en-gb/movies/100050698/the-enemy-within-me",
+        "method": "Clasificación consultada en fuente de distribución o ficha del título"
+      },
+      "duration": {
+        "url": "https://tubitv.com/en-gb/movies/100050698/the-enemy-within-me",
+        "method": "Duración indicada en la ficha o distribuidor enlazado"
+      }
+    },
+    "openplayer:movie:1474483": {
+      "genre": {
+        "url": "https://www.justwatch.com/us/movie/the-final-play",
+        "method": "Clasificación consultada en fuente de distribución o ficha del título"
+      }
+    },
+    "openplayer:movie:1764194": {
+      "genre": {
+        "url": "https://www.rottentomatoes.com/m/the_haunting_of_fringle_house",
+        "method": "Clasificación consultada en fuente de distribución o ficha del título"
+      }
+    },
+    "openplayer:movie:1788688": {
+      "genre": {
+        "url": "https://www.moviebuff.com/the-hunting-club",
+        "method": "Clasificación consultada en fuente de distribución o ficha del título"
+      },
+      "duration": {
+        "url": "https://www.primevideo.com/-/pt/detail/0S6UXRUTVFWQTYMLGRZ4KEWDCX",
+        "method": "Duración indicada en la ficha o distribuidor enlazado"
+      }
+    },
+    "openplayer:movie:1418441": {
+      "plot": {
+        "url": "https://www.rottentomatoes.com/m/the_memory_in_my_heart",
+        "method": "Ficha del título con sinopsis, año y género"
+      },
+      "year": {
+        "url": "https://www.rottentomatoes.com/m/the_memory_in_my_heart",
+        "method": "Año verificado para el identificador del título"
+      }
+    },
+    "openplayer:movie:1386343": {
+      "duration": {
+        "url": "https://cineuropa.org/fr/film/486450/",
+        "method": "Duración indicada en la ficha o distribuidor enlazado"
+      }
+    },
+    "openplayer:movie:1230052": {
+      "duration": {
+        "url": "https://www.rottentomatoes.com/m/winterset_2025",
+        "method": "Duración indicada en la ficha o distribuidor enlazado"
+      }
+    },
+    "openplayer:tv:256695": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/256695",
+        "method": "Mediana de 19 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:241372": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/241372",
+        "method": "Mediana de 8 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:139547": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/139547",
+        "method": "Mediana de 12 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:258165": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/258165",
+        "method": "Mediana de 7 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:221079": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/221079",
+        "method": "Mediana de 10 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:205440": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/205440",
+        "method": "Mediana de 10 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:1416": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/1416",
+        "method": "Mediana de 9 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:116450": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/116450",
+        "method": "Mediana de 10 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:113415": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/113415",
+        "method": "Mediana de 6 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:122781": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/122781",
+        "method": "Mediana de 5 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:138455": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/138455",
+        "method": "Mediana de 8 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:280945": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/280945",
+        "method": "Mediana de 12 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:233629": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/233629",
+        "method": "Mediana de 8 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:231001": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/231001",
+        "method": "Mediana de 8 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:245265": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/245265",
+        "method": "Mediana de 6 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:247168": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/247168",
+        "method": "Mediana de 6 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:221301": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/221301",
+        "method": "Mediana de 8 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:197125": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/197125",
+        "method": "Mediana de 8 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:270734": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/270734",
+        "method": "Mediana de 8 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:133355": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/133355",
+        "method": "Mediana de 10 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:132016": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/132016",
+        "method": "Mediana de 6 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:1100": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/1100",
+        "method": "Mediana de 22 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:278877": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/278877",
+        "method": "Mediana de 6 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:259909": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/259909",
+        "method": "Mediana de 10 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:110695": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/110695",
+        "method": "Mediana de 8 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:90228": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/90228",
+        "method": "Mediana de 6 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:216082": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/216082",
+        "method": "Mediana de 6 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:3854": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/3854",
+        "method": "Mediana de 13 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:194764": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/194764",
+        "method": "Mediana de 8 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:296756": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/296756",
+        "method": "Mediana de 10 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:238091": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/238091",
+        "method": "Mediana de 3 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:100412": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/100412",
+        "method": "Mediana de 10 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:250162": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/250162",
+        "method": "Mediana de 8 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:222792": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/222792",
+        "method": "Mediana de 4 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:204082": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/204082",
+        "method": "Mediana de 10 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:202208": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/202208",
+        "method": "Mediana de 8 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:271001": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/271001",
+        "method": "Mediana de 4 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:135238": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/135238",
+        "method": "Mediana de 10 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:81290": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/81290",
+        "method": "Mediana de 8 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:84773": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/84773",
+        "method": "Mediana de 8 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:194766": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/194766",
+        "method": "Mediana de 7 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:252193": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/252193",
+        "method": "Mediana de 6 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:82596": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/82596",
+        "method": "Mediana de 10 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:220801": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/220801",
+        "method": "Mediana de 8 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:291506": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/291506",
+        "method": "Mediana de 8 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:157004": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/157004",
+        "method": "Mediana de 10 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:208397": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/208397",
+        "method": "Mediana de 8 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:93740": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/93740",
+        "method": "Mediana de 10 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:281281": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/281281",
+        "method": "Mediana de 6 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:127948": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/127948",
+        "method": "Mediana de 8 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:283610": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/283610",
+        "method": "Mediana de 6 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:229906": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/229906",
+        "method": "Mediana de 6 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:136300": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/136300",
+        "method": "Mediana de 10 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:289892": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/289892",
+        "method": "Mediana de 7 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:200753": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/200753",
+        "method": "Mediana de 10 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:279601": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/279601",
+        "method": "Mediana de 4 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:131378": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/131378",
+        "method": "Mediana de 10 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:217553": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/217553",
+        "method": "Mediana de 8 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:114472": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/114472",
+        "method": "Mediana de 6 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:85385": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/85385",
+        "method": "Mediana de 13 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:289411": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/289411",
+        "method": "Mediana de 4 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:92685": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/92685",
+        "method": "Mediana de 19 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:95403": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/95403",
+        "method": "Mediana de 8 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:215720": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/215720",
+        "method": "Mediana de 16 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:250504": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/250504",
+        "method": "Mediana de 8 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:94997": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/94997",
+        "method": "Mediana de 10 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:157065": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/157065",
+        "method": "Mediana de 8 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:275388": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/275388",
+        "method": "Mediana de 6 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:203857": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/203857",
+        "method": "Mediana de 8 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:213249": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/213249",
+        "method": "Mediana de 8 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:276472": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/276472",
+        "method": "Mediana de 10 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:114655": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/114655",
+        "method": "Mediana de 10 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:72844": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/72844",
+        "method": "Mediana de 10 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:270476": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/270476",
+        "method": "Mediana de 10 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:233256": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/233256",
+        "method": "Mediana de 5 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:196454": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/196454",
+        "method": "Mediana de 6 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:241473": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/241473",
+        "method": "Mediana de 4 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:207639": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/207639",
+        "method": "Mediana de 10 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:105532": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/105532",
+        "method": "Mediana de 10 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:117303": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/117303",
+        "method": "Mediana de 8 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:201289": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/201289",
+        "method": "Mediana de 7 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:34524": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/34524",
+        "method": "Mediana de 12 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:216228": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/216228",
+        "method": "Mediana de 8 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:258897": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/258897",
+        "method": "Mediana de 4 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:220499": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/220499",
+        "method": "Mediana de 3 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:97539": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/97539",
+        "method": "Mediana de 4 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:225891": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/225891",
+        "method": "Mediana de 6 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:279471": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/279471",
+        "method": "Mediana de 4 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:244416": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/244416",
+        "method": "Mediana de 6 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:303143": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/303143",
+        "method": "Mediana de 14 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:208851": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/208851",
+        "method": "Mediana de 6 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:298610": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/298610",
+        "method": "Mediana de 12 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:285404": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/285404",
+        "method": "Mediana de 10 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:4614": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/4614",
+        "method": "Mediana de 23 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:270444": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/270444",
+        "method": "Mediana de 6 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:223313": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/223313",
+        "method": "Mediana de 4 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:120734": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/120734",
+        "method": "Mediana de 8 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:207484": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/207484",
+        "method": "Mediana de 10 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:203554": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/203554",
+        "method": "Mediana de 8 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:108303": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/108303",
+        "method": "Mediana de 6 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:312693": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/312693",
+        "method": "Mediana de 6 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:228958": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/228958",
+        "method": "Mediana de 7 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:95171": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/95171",
+        "method": "Mediana de 5 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:112211": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/112211",
+        "method": "Mediana de 10 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:58841": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/58841",
+        "method": "Mediana de 15 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:255868": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/255868",
+        "method": "Mediana de 4 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:136308": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/136308",
+        "method": "Mediana de 8 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:225647": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/225647",
+        "method": "Mediana de 8 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:248937": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/248937",
+        "method": "Mediana de 5 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:87093": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/87093",
+        "method": "Mediana de 19 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:249054": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/249054",
+        "method": "Mediana de 8 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:315595": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/315595",
+        "method": "Mediana de 8 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:155631": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/155631",
+        "method": "Mediana de 6 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:244571": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/244571",
+        "method": "Mediana de 9 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:240740": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/240740",
+        "method": "Mediana de 8 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:92783": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/92783",
+        "method": "Mediana de 9 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:115996": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/115996",
+        "method": "Mediana de 6 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:107113": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/107113",
+        "method": "Mediana de 10 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:223530": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/223530",
+        "method": "Mediana de 10 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:103516": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/103516",
+        "method": "Mediana de 10 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:289219": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/289219",
+        "method": "Mediana de 10 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:86430": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/86430",
+        "method": "Mediana de 10 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:228305": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/228305",
+        "method": "Mediana de 7 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:278178": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/278178",
+        "method": "Mediana de 8 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:103913": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/103913",
+        "method": "Mediana de 8 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:247441": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/247441",
+        "method": "Mediana de 3 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:194704": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/194704",
+        "method": "Mediana de 10 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:316295": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/316295",
+        "method": "Mediana de 3 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:248833": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/248833",
+        "method": "Mediana de 8 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:130688": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/130688",
+        "method": "Mediana de 7 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:157080": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/157080",
+        "method": "Mediana de 5 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:245079": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/245079",
+        "method": "Mediana de 8 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:208942": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/208942",
+        "method": "Mediana de 8 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:281016": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/281016",
+        "method": "Mediana de 10 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:258230": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/258230",
+        "method": "Mediana de 6 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:231483": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/231483",
+        "method": "Mediana de 4 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:668": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/668",
+        "method": "Mediana de 13 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:289763": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/289763",
+        "method": "Mediana de 12 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:227318": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/227318",
+        "method": "Mediana de 7 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:259731": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/259731",
+        "method": "Mediana de 6 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:tv:215522": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/215522",
+        "method": "Mediana de 8 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:anime:118443": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/118443",
+        "method": "Mediana de 4 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:anime:85937": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/85937",
+        "method": "Mediana de 26 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:anime:133106": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/133106",
+        "method": "Mediana de 10 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:anime:210945": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/210945",
+        "method": "Mediana de 8 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:anime:210946": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/210946",
+        "method": "Mediana de 13 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:anime:225180": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/225180",
+        "method": "Mediana de 8 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:anime:40143": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/40143",
+        "method": "Mediana de 64 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:anime:72705": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/72705",
+        "method": "Mediana de 25 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:anime:114478": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/114478",
+        "method": "Mediana de 9 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:anime:247670": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/247670",
+        "method": "Mediana de 10 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:anime:73321": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/73321",
+        "method": "Mediana de 24 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:anime:96420": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/96420",
+        "method": "Mediana de 7 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:anime:61337": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/61337",
+        "method": "Mediana de 24 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:novel:306118": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/306118",
+        "method": "Mediana de 100 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:novel:313935": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/313935",
+        "method": "Mediana de 10 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:novel:315245": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/315245",
+        "method": "Mediana de 80 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:novel:310198": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/310198",
+        "method": "Mediana de 80 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:novel:310954": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/310954",
+        "method": "Mediana de 55 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "openplayer:novel:314172": {
+      "duration": {
+        "url": "https://www.themoviedb.org/tv/314172",
+        "method": "Mediana de 8 duraciones de episodios de la temporada 1, consultadas en TMDB"
+      }
+    },
+    "xuper:movies:98147": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/1654940",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:movies:79281": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/1429542",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:movies:75486": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/1155234",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:movies:80204": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/1078012",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:movies:90270": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/1322562",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:movies:69813": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/1224993",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:movies:66755": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/1526650",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:movies:66998": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/1416391",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:movies:48967": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/513514",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:movies:53376": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/868708",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:movies:46790": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/1429738",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:movies:66276": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/1450115",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:movies:30311": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/778862",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:movies:21521": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/1107387",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:movies:20055": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/774469",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:movies:21285": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/1038515",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:movies:21136": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/1011220",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:movies:20330": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/830788",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:movies:19896": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/734081",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:movies:19549": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/633802",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:movies:19816": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/710718",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:movies:19449": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/611698",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:movies:19445": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/611014",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:movies:19343": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/581905",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:tvshows:101271": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/247670",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:movies:19034": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/507569",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:movies:18201": {
+      "genre": {
+        "url": "https://www.themoviedb.org/movie/315011",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:tvshows:81350": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/128883",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:tvshows:92616": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/319990",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:tvshows:91507": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/307106",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:tvshows:76434": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/298610",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:tvshows:72112": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/286360",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:tvshows:71655": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/276161",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:tvshows:71926": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/289763",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:tvshows:70340": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/303143",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:tvshows:66534": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/276472",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:tvshows:54203": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/88516",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:tvshows:64427": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/281016",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:tvshows:54901": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/229891",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:tvshows:46812": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/271885",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:tvshows:43312": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/249054",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:tvshows:51718": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/103913",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:tvshows:36125": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/224414",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:tvshows:47186": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/252193",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:tvshows:32326": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/283610",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:tvshows:25600": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/261980",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:tvshows:41612": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/252135",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:tvshows:34198": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/280945",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:tvshows:18103": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/271001",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:tvshows:17811": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/245265",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:tvshows:17751": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/243964",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:tvshows:17800": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/245079",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:tvshows:17046": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/229906",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:tvshows:17774": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/244571",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:tvshows:17205": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/232616",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:tvshows:17149": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/231749",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:tvshows:16843": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/227192",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:tvshows:16460": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/221301",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:tvshows:16772": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/226527",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:tvshows:16481": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/221851",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:tvshows:12993": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/139547",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:tvshows:16176": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/217553",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:tvshows:14922": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/200709",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:tvshows:16061": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/215720",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:tvshows:14256": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/158876",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "xuper:tvshows:11846": {
+      "genre": {
+        "url": "https://www.themoviedb.org/tv/135238",
+        "method": "Coincidencia manual por título original, año y sinopsis; datos de TMDB"
+      }
+    },
+    "openplayer:movie:1501192": {
+      "duration": {
+        "url": "https://worldscreen.com/img/content/PDFs/World-Screen-Digital-Edition-May-2025.pdf",
+        "method": "Ficha de distribución de Nicely Entertainment: A Wedding for Belle, película de 1 × 90 min; priorizada frente a fichas de duración truncada"
+      }
+    },
+    "openplayer:movie:1488234": {
+      "duration": {
+        "url": "https://www.imdb.com/title/tt37321850/",
+        "method": "Duración de la ficha de Girl in the Attic (2025); coincide reparto y dirección"
+      }
+    },
+    "openplayer:movie:1777826": {
+      "plot": {
+        "url": "https://play.google.com/store/movies/details?id=xqXANd0S_xk.P",
+        "method": "Sinopsis de la ficha comercial de Google Play, traducida al español"
+      },
+      "duration": {
+        "url": "https://www.imdb.com/title/tt32262201/",
+        "method": "Duración de la película de 2025; 88 min según IMDb y Plex, seleccionada frente a una ficha de tienda que informa 81 min"
+      }
+    },
+    "openplayer:movie:1366779": {
+      "year": {
+        "url": "https://letterboxd.com/film/road-to-everywhere/watch/",
+        "method": "Estreno de festival indicado el 6 de marzo de 2025; título y equipo coinciden"
+      }
+    },
+    "openplayer:movie:1442023": {
+      "year": {
+        "url": "https://www.justwatch.com/uk/movie/second-city-killer",
+        "method": "Año de estreno y ficha de distribución de Second City Killer"
+      }
+    },
+    "openplayer:movie:1696068": {
+      "year": {
+        "url": "https://www.imdb.com/title/tt39314176/",
+        "method": "Año de estreno indicado en IMDb; título y reparto coinciden"
+      }
+    },
+    "openplayer:movie:1464214": {
+      "poster": {
+        "url": "https://tubitv.com/movies/100034472/you-picked-the-wrong-one",
+        "method": "Carátula oficial publicada por Tubi"
+      },
+      "backdrop": {
+        "url": "https://tubitv.com/movies/100034472/you-picked-the-wrong-one",
+        "method": "Imagen de cabecera oficial publicada por Tubi"
+      }
+    },
+    "openplayer:anime:108912": {
+      "duration": {
+        "url": "https://ozzo.tv/anime/21325/pupipo/",
+        "method": "Duración por episodio; AniList/MyAnimeList indican 4 min por episodio (15 episodios)"
+      }
+    },
+    "xuper:movies:18185": {
+      "genre": {
+        "url": "https://www.transit17.com/",
+        "method": "Géneros de la ficha oficial Transit 17; confirma ciencia ficción, suspense y aventura, contrastados con el catálogo de Flanders Image"
+      }
+    },
+    "xuper:movies:21596": {
+      "genre": {
+        "url": null,
+        "method": "Clasificación manual a partir de la sinopsis registrada: venganza armada, infiltración policial y organización criminal; no se asigna año por existir títulos homónimos sin coincidencia verificable"
+      }
+    },
+    "openplayer:movie:1260761": {
+      "plot": {
+        "url": "https://forum.cineastes.com/viewtopic.php?p=85215",
+        "method": "Pitch publicado durante la búsqueda del equipo del cortometraje; traducción al español"
+      },
+      "duration": {
+        "url": "https://letterboxd.com/film/welcome-to-praeris/details/",
+        "method": "Duración de 62 min indicada por Letterboxd y CaSTV; se elige frente a la ficha de Crew United que informa 65 min"
+      }
+    }
+  },
+  "unresolved": [
+    {
+      "id": "xuper:movies:21596",
+      "type": "movie",
+      "title": "Skinny Dipping",
+      "year": null,
+      "fields": [
+        "year"
+      ]
+    },
+    {
+      "id": "xuper:tvshows:78035",
+      "type": "series",
+      "title": "Launchpad (2021)",
+      "year": "2021",
+      "fields": [
+        "genre"
+      ]
+    },
+    {
+      "id": "openplayer:movie:1428684",
+      "type": "movie",
+      "title": "Lipstick",
+      "year": "2025",
+      "fields": [
+        "genre"
+      ]
+    },
+    {
+      "id": "openplayer:movie:1170600",
+      "type": "movie",
+      "title": "Return of the Living Dead",
+      "year": "2026",
+      "fields": [
+        "duration"
+      ]
+    },
+    {
+      "id": "openplayer:tv:218243",
+      "type": "series",
+      "title": "Sin título",
+      "year": null,
+      "fields": [
+        "plot",
+        "poster",
+        "backdrop",
+        "year",
+        "duration",
+        "genre"
+      ]
+    }
+  ]
+}
