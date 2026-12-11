@@ -152,6 +152,12 @@ module.exports = async (req, res) => {
       const cast = (data.credits && data.credits.cast) || [];
       const runtime =
         data.runtime || (data.episode_run_time && data.episode_run_time[0]);
+      const writingJobs = /^(writer|screenplay|teleplay|story|screenstory|adaptation)$/i;
+      const writers = [...new Set(crew.filter(person => writingJobs.test(person.job || '') && person.name)
+        .map(person => person.name))];
+      if (!writers.length && type === 'tv') {
+        writers.push(...new Set((data.created_by || []).map(person => person.name).filter(Boolean)));
+      }
       return res.status(200).json({
         ...base,
         genres: (data.genres || []).map((g) => g.name),
@@ -169,9 +175,7 @@ module.exports = async (req, res) => {
           (data.created_by && data.created_by[0]) ||
           {}
         ).name,
-        writer: (
-          crew.find((c) => c.job === 'Screenplay' || c.job === 'Writer') || {}
-        ).name,
+        writer: writers.join(', ') || null,
         seasons: data.number_of_seasons || null,
         episodes: data.number_of_episodes || null,
       });

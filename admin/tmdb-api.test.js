@@ -68,3 +68,18 @@ test('detail API uses Latin Spanish and then English synopsis when Spanish is mi
   assert.deepEqual(languages,['es-ES','es-MX','en-US']);
   assert.equal(res.body.plot,'English synopsis');
 });
+
+test('detail API recognizes story credits and uses TV creators when writer credits are absent', async t => {
+  const old=process.env.TMDB_KEY; process.env.TMDB_KEY='test-key';
+  t.after(()=>{if(old===undefined)delete process.env.TMDB_KEY;else process.env.TMDB_KEY=old;});
+  t.mock.method(globalThis,'fetch',async url=>{
+    const isTv=new URL(url).pathname.includes('/tv/');
+    return {ok:true,json:async()=>({id:isTv?18165:13413,title:'Example',overview:'Synopsis',
+      credits:{cast:[],crew:isTv?[{job:'Director',name:'Director'}]:[{job:'Story',name:'Story Author'}]},
+      ...(isTv?{created_by:[{name:'Creator One'},{name:'Creator Two'}]}:{})})};
+  });
+  const movie=response();await handler({query:{action:'detail',type:'movie',id:'13413'}},movie);
+  assert.equal(movie.body.writer,'Story Author');
+  const series=response();await handler({query:{action:'detail',type:'tv',id:'18165'}},series);
+  assert.equal(series.body.writer,'Creator One, Creator Two');
+});
