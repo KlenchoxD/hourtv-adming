@@ -83,3 +83,64 @@ test('reports remaining fields when TMDB has no synopsis', async () => {
   assert.equal(result.unresolved.length,1);
   assert.equal(result.unresolved[0].reason,'incomplete_tmdb_data');
 });
+
+test('completes missing metadata for Xuper titles without replacing source data', async () => {
+  const item={id:'xuper:movies:603',mediaType:'movie',title:'The Matrix',tmdbId:603,
+    poster:'https://source.example/poster.jpg',synopsis:'',year:1999,genres:[],
+    servers:[{url:'https://stream.example/movie'}]};
+  const catalog={xuperOverrides:{[item.id]:{title:{backdrop:'Curated backdrop'}}}};
+  const result=await autofill.completeXuperCatalog({items:[item],catalog,tmdbApi:async params=>{
+    assert.match(params,/action=summary/);
+    assert.match(params,/include_overview=true/);
+    return {tmdbId:603,tmdbType:'movie',plot:'Verified synopsis',genres:['Science Fiction','Action'],
+      duration:'136 min',poster:'https://image.tmdb.org/p/w500/poster.jpg',
+      backdrop:'https://image.tmdb.org/p/w1280/backdrop.jpg'};
+  }});
+  const title=catalog.xuperOverrides[item.id].title;
+  assert.equal(title.plot,'Verified synopsis');
+  assert.equal(title.backdrop,'Curated backdrop');
+  assert.equal(title.genre,'Science Fiction, Action');
+  assert.equal(title.duration,'136 min');
+  assert.equal(title.poster,undefined);
+  assert.deepEqual(item.servers,[{url:'https://stream.example/movie'}]);
+  assert.equal(result.changedItems,1);
+  assert.equal(result.fieldsFilled,3);
+  assert.deepEqual(result.unresolved,{});
+});
+
+test('Xuper matching strips a release-year suffix and requires one exact candidate', async () => {
+  const item={id:'xuper:tvshows:7',mediaType:'series',title:'Example Show (2024)',year:2024};
+  const catalog={};
+  const calls=[];
+  const result=await autofill.completeXuperCatalog({items:[item],catalog,tmdbApi:async params=>{
+    calls.push(params);
+    if(params.includes('action=search'))return {results:[
+      {tmdbId:7,tmdbType:'tv',title:'Example Show',year:2024},
+      {tmdbId:8,tmdbType:'tv',title:'Example Show',year:2023},
+    ]};
+    return {tmdbId:7,tmdbType:'tv',genres:['Drama'],plot:'Plot',year:2024,
+      duration:'42 min',poster:'poster',backdrop:'backdrop'};
+  }});
+  assert.match(calls[0],/q=Example/);
+  assert.match(calls[1],/id=7/);
+  assert.equal(catalog.xuperOverrides[item.id].title.genre,'Drama');
+  assert.equal(result.changedItems,1);
+});
+
+test('Xuper skips live entries and avoids repeating unresolved lookups during cooldown', async () => {
+  const now=1_800_000_000_000;
+  const item={id:'xuper:movies:8',mediaType:'movie',title:'Missing title'};
+  const live={id:'xuper:live:1',mediaType:'live',title:'Live channel'};
+  const catalog={};let calls=0;
+  const search=async()=>{calls++;return {results:[
+    {tmdbId:1,tmdbType:'movie',title:'Missing title',year:2020},
+    {tmdbId:2,tmdbType:'movie',title:'Missing title',year:2020},
+  ]};};
+  const first=await autofill.completeXuperCatalog({items:[item,live],catalog,tmdbApi:search,now:()=>now});
+  assert.equal(first.skippedLive,1);
+  assert.equal(first.unresolved.ambiguous_match,1);
+  assert.equal(calls,1);
+  const second=await autofill.completeXuperCatalog({items:[item,live],catalog,tmdbApi:search,now:()=>now+1000});
+  assert.equal(second.skippedCooldown,1);
+  assert.equal(calls,1);
+});

@@ -69,6 +69,39 @@ test('detail API uses Latin Spanish and then English synopsis when Spanish is mi
   assert.equal(res.body.plot,'English synopsis');
 });
 
+test('summary API returns compact catalog metadata without fetching credits', async t => {
+  const old=process.env.TMDB_KEY; process.env.TMDB_KEY='test-key';
+  t.after(()=>{if(old===undefined)delete process.env.TMDB_KEY;else process.env.TMDB_KEY=old;});
+  t.mock.method(globalThis,'fetch',async url=>{
+    const parsed=new URL(url);
+    assert.equal(parsed.pathname,'/3/movie/603');
+    assert.equal(parsed.searchParams.has('append_to_response'),false);
+    return {ok:true,json:async()=>({id:603,title:'The Matrix',release_date:'1999-03-30',
+      overview:'Synopsis',runtime:136,poster_path:'/poster.jpg',backdrop_path:'/backdrop.jpg',
+      genres:[{id:28,name:'Action'}],production_countries:[{iso_3166_1:'US'}],original_language:'en'})};
+  });
+  const res=response();
+  await handler({query:{action:'summary',type:'movie',id:'603'}},res);
+  assert.equal(res.code,200);
+  assert.equal(res.body.tmdbId,603);
+  assert.equal(res.body.tmdbType,'movie');
+  assert.deepEqual(res.body.genres,['Action']);
+  assert.equal(res.body.duration,'136 min');
+  assert.equal(res.body.plot,'Synopsis');
+  assert.equal(res.body.cast,undefined);
+});
+
+test('summary API rejects invalid ids before calling TMDB', async t => {
+  const old=process.env.TMDB_KEY; process.env.TMDB_KEY='test-key';
+  t.after(()=>{if(old===undefined)delete process.env.TMDB_KEY;else process.env.TMDB_KEY=old;});
+  let calls=0;t.mock.method(globalThis,'fetch',async()=>{calls++;throw new Error('should not request');});
+  for(const id of ['../1','0','1.5','9007199254740992']){
+    const res=response();await handler({query:{action:'summary',type:'movie',id}},res);
+    assert.equal(res.code,400);
+  }
+  assert.equal(calls,0);
+});
+
 test('detail API recognizes story credits and uses TV creators when writer credits are absent', async t => {
   const old=process.env.TMDB_KEY; process.env.TMDB_KEY='test-key';
   t.after(()=>{if(old===undefined)delete process.env.TMDB_KEY;else process.env.TMDB_KEY=old;});

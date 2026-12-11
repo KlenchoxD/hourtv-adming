@@ -1,0 +1,39 @@
+name: Autocompletar catálogo Xuper desde TMDB
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'admin/api/tmdb.js'
+      - 'admin/catalog-autofill.js'
+      - 'admin/catalog-autofill.test.js'
+      - 'scripts/autofill-xuper-catalog.mjs'
+      - '.github/workflows/xuper-tmdb-autofill.yml'
+  schedule:
+    - cron: '17 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: xuper-tmdb-autofill
+  cancel-in-progress: false
+
+jobs:
+  enrich:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Descargar el catálogo
+        uses: actions/checkout@v4
+        with:
+          ref: master
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validar y enriquecer el catálogo completo
+        run: node scripts/autofill-xuper-catalog.mjs

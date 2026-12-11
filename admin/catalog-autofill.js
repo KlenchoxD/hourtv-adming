@@ -178,5 +178,152 @@
     return result;
   }
 
-  return {isMissing, missingFields, normalizeTitle, completeCatalog};
+  const xuperFields = ['plot', 'poster', 'backdrop', 'year', 'duration', 'genre'];
+  const xuperCooldownMs = 30 * 24 * 60 * 60 * 1000;
+
+  function xuperText(value){
+    if(Array.isArray(value)) return value.filter(item => typeof item === 'string' && item.trim()).join(', ');
+    return typeof value === 'string' ? value : value == null ? '' : String(value);
+  }
+
+  function xuperValue(item, title, field){
+    if(!isMissing(title[field])) return title[field];
+    if(field === 'plot') return item.synopsis || item.plot;
+    if(field === 'poster') return item.poster || item.logo;
+    if(field === 'backdrop') return item.backdrop;
+    if(field === 'genre') return xuperText(item.genres);
+    if(field === 'year') return item.year || (item.releaseDate && String(item.releaseDate).slice(0, 4));
+    return item[field];
+  }
+
+  function xuperMissingFields(item, title){
+    return xuperFields.filter(field => isMissing(xuperValue(item, title, field)));
+  }
+
+  function normalizedLookupTitle(value){
+    return normalizeTitle(value).replace(/\s+(?:19|20)\d{2}$/, '').trim();
+  }
+
+  async function resolveXuperDetail(item, type, missing, tmdbApi, rememberedId){
+    const tmdbId = Number(item.tmdbId || rememberedId);
+    const overview = missing.includes('plot') ? 'true' : '';
+    if(Number.isSafeInteger(tmdbId) && tmdbId > 0){
+      const detail = await tmdbApi(query({action:'summary', type, id:tmdbId, include_overview:overview}));
+      if(Number(detail.tmdbId) !== tmdbId || detail.tmdbType !== type) throw new Error('identity_mismatch');
+      return detail;
+    }
+
+    const year = item.year || (item.releaseDate && String(item.releaseDate).slice(0, 4));
+    const rawTitle = String(item.title || '');
+    const searchTitle = rawTitle.replace(/\s*[([](?:19|20)\d{2}[)\]]\s*$/, '').trim() || rawTitle;
+    const search = await tmdbApi(query({action:'search', q:searchTitle, year}));
+    const wanted = new Set([item.title, item.originalTitle].map(normalizedLookupTitle).filter(Boolean));
+    const exact = new Map();
+    for(const candidate of search.results || []){
+      if(candidate.tmdbType !== type) continue;
+      const candidateTitles = [candidate.title, candidate.originalTitle].map(normalizedLookupTitle);
+      if(!candidateTitles.some(value => wanted.has(value))) continue;
+      if(year && Number(candidate.year) !== Number(year)) continue;
+      exact.set(Number(candidate.tmdbId), candidate);
+    }
+    if(exact.size !== 1) throw new Error(exact.size ? 'ambiguous_match' : 'no_match');
+    const matchedId = [...exact.keys()][0];
+    const detail = await tmdbApi(query({action:'summary', type, id:matchedId, include_overview:overview}));
+    if(Number(detail.tmdbId) !== matchedId || detail.tmdbType !== type) throw new Error('identity_mismatch');
+    return detail;
+  }
+
+  async function completeXuperCatalog({items, catalog, tmdbApi, onProgress, onCheckpoint,
+    checkpointEvery=250, concurrency=4, now=Date.now} = {}){
+    if(!Array.isArray(items) || !catalog || typeof catalog !== 'object' || typeof tmdbApi !== 'function')
+      throw new TypeError('items, catalog y tmdbApi son obligatorios');
+    const entries = items.filter(item => item && (item.mediaType === 'movie' || item.mediaType === 'series') && item.id);
+    const result = {total:entries.length, scanned:0, attempted:0, changedItems:0, fieldsFilled:0,
+      markersUpdated:0, skippedCooldown:0, skippedLive:items.filter(item => item && item.mediaType === 'live').length,
+      unresolved:{}};
+    if(!catalog.xuperOverrides || typeof catalog.xuperOverrides !== 'object') catalog.xuperOverrides = {};
+    let next = 0;
+    let checkpoint = Promise.resolve();
+    const workers = Array.from({length:Math.max(1, Math.min(12, Number(concurrency) || 1))}, async () => {
+      while(next < entries.length){
+        const index = next++;
+        const item = entries[index];
+        const existing = catalog.xuperOverrides[item.id] || {};
+        const title = existing.title || {};
+        const missing = xuperMissingFields(item, title);
+        if(!missing.length){
+          result.scanned++;
+          continue;
+        }
+        const signature = missing.slice().sort().join(',');
+        const marker = existing.tmdbAutofill || {};
+        if(marker.signature === signature && Number(marker.retryAfter) > now()){
+          result.skippedCooldown++;
+          result.scanned++;
+          continue;
+        }
+
+        if(typeof onProgress === 'function') onProgress({index:index+1, total:entries.length, title:item.title || 'Contenido'});
+        result.attempted++;
+        let updatedTitle = {...title};
+        let updatedMarker;
+        try{
+          const type = item.mediaType === 'movie' ? 'movie' : 'tv';
+          const detail = await resolveXuperDetail(item, type, missing, tmdbApi, marker.tmdbId);
+          const values = {
+            plot: detail.plot,
+            poster: firstImage(detail.poster, detail.backdrop, item.poster, item.logo),
+            backdrop: firstImage(detail.backdrop, detail.poster, item.backdrop, item.poster, item.logo),
+            year: detail.year || (detail.releaseDate && String(detail.releaseDate).slice(0, 4)),
+            duration: detail.duration,
+            genre: Array.isArray(detail.genres) && detail.genres.length ? detail.genres.join(', ') : null,
+          };
+          for(const field of missing){
+            if(isMissing(xuperValue(item, updatedTitle, field)) && !isMissing(values[field])){
+              updatedTitle[field] = values[field];
+              result.fieldsFilled++;
+            }
+          }
+          const remaining = xuperMissingFields(item, updatedTitle);
+          if(remaining.length){
+            const pendingSignature = remaining.slice().sort().join(',');
+            updatedMarker = {signature:pendingSignature, retryAfter:now()+xuperCooldownMs,
+              tmdbId:Number(detail.tmdbId), reason:'incomplete_tmdb_data'};
+            result.unresolved.incomplete_tmdb_data = (result.unresolved.incomplete_tmdb_data || 0) + 1;
+          }
+        }catch(error){
+          const reason = String(error && error.message || 'tmdb_unavailable').slice(0, 64);
+          const permanent = ['no_match','ambiguous_match','identity_mismatch','tmdb_not_found'].includes(reason);
+          updatedMarker = {signature, retryAfter:now()+(permanent ? xuperCooldownMs : 60*60*1000), reason};
+          result.unresolved[reason] = (result.unresolved[reason] || 0) + 1;
+        }
+
+        const titleChanged = Object.keys(updatedTitle).some(field => updatedTitle[field] !== title[field]);
+        const oldMarker = existing.tmdbAutofill;
+        const markerChanged = JSON.stringify(oldMarker || null) !== JSON.stringify(updatedMarker || null);
+        if(titleChanged || markerChanged){
+          catalog.xuperOverrides[item.id] = {...existing, ...(titleChanged ? {title:updatedTitle} : {}),
+            ...(updatedMarker ? {tmdbAutofill:updatedMarker} : {tmdbAutofill:undefined})};
+          if(!updatedMarker) delete catalog.xuperOverrides[item.id].tmdbAutofill;
+          if(titleChanged) result.changedItems++;
+          if(markerChanged) result.markersUpdated++;
+        }
+        result.scanned++;
+        if(typeof onProgress === 'function' && result.scanned % 25 === 0)
+          onProgress({index:result.scanned, total:entries.length, title:item.title || 'Contenido'});
+        if(typeof onCheckpoint === 'function' && checkpointEvery > 0 && result.attempted % checkpointEvery === 0){
+          checkpoint = checkpoint.then(() => onCheckpoint({processed:result.scanned, total:entries.length, result}));
+          await checkpoint;
+        }
+      }
+    });
+    await Promise.all(workers);
+    await checkpoint;
+    if(typeof onCheckpoint === 'function' && result.attempted % checkpointEvery !== 0 && result.attempted > 0)
+      await onCheckpoint({processed:result.scanned, total:entries.length, result, final:true});
+    result.changed = result.changedItems > 0 || result.markersUpdated > 0;
+    return result;
+  }
+
+  return {isMissing, missingFields, normalizeTitle, completeCatalog, xuperMissingFields, completeXuperCatalog};
 });

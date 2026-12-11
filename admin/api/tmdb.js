@@ -130,6 +130,35 @@ module.exports = async (req, res) => {
       return res.status(200).json({ results });
     }
 
+    if (action === 'summary') {
+      const summaryId = Number(id);
+      if (!/^\d+$/.test(String(id)) || !Number.isSafeInteger(summaryId) || summaryId < 1 ||
+          (type !== 'movie' && type !== 'tv')) {
+        return res.status(400).json({ error: 'Faltan type (movie|tv) e id.' });
+      }
+      let data = await tmdb('/' + type + '/' + id, '', a);
+      if (req.query.include_overview === 'true' && !data.overview) {
+        for (const language of ['es-MX', 'en-US']) {
+          try {
+            const fallback = await tmdb('/' + type + '/' + id, '', a, language);
+            if (fallback.overview) { data = {...data, overview:fallback.overview}; break; }
+          } catch (_) {}
+        }
+      }
+      const base = card({ ...data, media_type: type });
+      const runtime = data.runtime || (data.episode_run_time && data.episode_run_time[0]);
+      return res.status(200).json({
+        ...base,
+        genres: (data.genres || []).map(g => g.name),
+        genreIds: (data.genres || []).map(g => g.id),
+        originCountry: data.origin_country || [],
+        originalLanguage: data.original_language || '',
+        duration: runtime ? runtime + ' min' : null,
+        seasons: data.number_of_seasons || null,
+        episodes: data.number_of_episodes || null,
+      });
+    }
+
     if (action === 'detail') {
       if (!id || (type !== 'movie' && type !== 'tv')) {
         return res.status(400).json({ error: 'Faltan type (movie|tv) e id.' });
