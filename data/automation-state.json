@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-12-10T20:12:42.713Z",
+  "lastRunAt": "2026-12-11T10:14:19.104Z",
   "lastRunStatus": "ok",
   "tmdbIdsReviewed": [
     1400940,
@@ -8,20 +8,20 @@
     791523,
     1153576,
     1255833,
-    1058424,
     1263337,
-    1423191,
-    1538497,
     1562642,
+    1538497,
+    1423191,
+    1058424,
     656908,
     1381071,
     671,
     1078446,
     299534,
+    1422041,
+    1280115,
     1400837,
     1567605,
-    1422041,
-    1400336,
     1301248,
     1003596,
     1368337,
@@ -74,18 +74,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1058424,
-      "title": "Hope",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1263337,
       "title": "En el corazón de la bestia",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1423191,
-      "title": "Resident Evil",
+      "tmdbId": 1562642,
+      "title": "El Ángel Guardián",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -94,8 +89,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1562642,
-      "title": "El Ángel Guardián",
+      "tmdbId": 1423191,
+      "title": "Resident Evil",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1058424,
+      "title": "Hope",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -119,6 +119,16 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1422041,
+      "title": "La bola negra",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1280115,
+      "title": "El camino del pequeño guerrero",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1400837,
       "title": "La otra madre",
       "reason": "Sin fuente autorizada configurada"
@@ -129,16 +139,6 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1422041,
-      "title": "La bola negra",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1400336,
-      "title": "Ahora los suegros son ellos",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1301248,
       "title": "2 Aile Arasında",
       "reason": "Votos 8 por debajo del mínimo (50)"
@@ -146,17 +146,17 @@
     {
       "tmdbId": 1003596,
       "title": "Vengadores: Doomsday",
-      "reason": "Rating 0 por debajo del mínimo (5.5)"
+      "reason": "Votos 15 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1481600,
       "title": "Sárkányok Kabul felett",
-      "reason": "Votos 9 por debajo del mínimo (50)"
+      "reason": "Votos 10 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1402181,
       "title": "La escena del crimen",
-      "reason": "Votos 39 por debajo del mínimo (50)"
+      "reason": "Votos 40 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1137888,
@@ -166,7 +166,7 @@
     {
       "tmdbId": 1170608,
       "title": "Dune: Parte tres",
-      "reason": "Rating 4.5 por debajo del mínimo (5.5)"
+      "reason": "Rating 5.4 por debajo del mínimo (5.5)"
     },
     {
       "tmdbId": 771,
