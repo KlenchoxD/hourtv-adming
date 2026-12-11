@@ -96,15 +96,72 @@ async function persistCatalog() {
   await writeFile(catalogPath, JSON.stringify(catalog) + '\n', 'utf8');
 }
 
-function commitCheckpoint(processed, total) {
+function gitText(args) {
+  return execFileSync('git', args, {cwd:root, encoding:'utf8', stdio:['ignore','pipe','ignore']}).trim();
+}
+
+function mergeRecord(local = {}, remote = {}) {
+  const result = {...local};
+  for (const [key,value] of Object.entries(remote)) {
+    const previous = result[key];
+    if (value && typeof value === 'object' && !Array.isArray(value) &&
+        previous && typeof previous === 'object' && !Array.isArray(previous))
+      result[key] = mergeRecord(previous,value);
+    else if (!autofill.isMissing(value) || !(key in result)) result[key] = value;
+  }
+  return result;
+}
+
+function mergeRemoteCatalog(remote) {
+  const local = {...catalog};
+  const localOverrides = local.xuperOverrides || {};
+  const remoteOverrides = remote.xuperOverrides || {};
+  const mergedOverrides = {};
+  for (const id of new Set([...Object.keys(localOverrides), ...Object.keys(remoteOverrides)])) {
+    const localEntry = localOverrides[id] || {};
+    const remoteEntry = remoteOverrides[id] || {};
+    const entry = mergeRecord(localEntry,remoteEntry);
+    entry.title = mergeRecord(localEntry.title,remoteEntry.title);
+    entry.episodes = mergeRecord(localEntry.episodes,remoteEntry.episodes);
+    const localMarker = localEntry.tmdbAutofill;
+    const remoteMarker = remoteEntry.tmdbAutofill;
+    if (localMarker && remoteMarker)
+      entry.tmdbAutofill = Number(remoteMarker.retryAfter || 0) >= Number(localMarker.retryAfter || 0) ? remoteMarker : localMarker;
+    else if (localMarker || remoteMarker) entry.tmdbAutofill = localMarker || remoteMarker;
+    mergedOverrides[id] = entry;
+  }
+  const merged = {...local,...remote,xuperOverrides:mergedOverrides};
+  for (const key of Object.keys(catalog)) delete catalog[key];
+  Object.assign(catalog,merged);
+}
+
+async function commitCheckpoint(processed, total) {
   if (process.env.GITHUB_ACTIONS !== 'true') return;
-  execFileSync('git', ['add', '--', 'catalog.json'], {cwd:root, stdio:'ignore'});
-  const diff = spawnSync('git', ['diff', '--cached', '--quiet'], {cwd:root, stdio:'ignore'});
-  if (diff.status === 0) return;
-  if (diff.status !== 1) throw new Error('Could not inspect the catalog checkpoint.');
-  execFileSync('git', ['-c','user.name=github-actions[bot]','-c','user.email=41898282+github-actions[bot]@users.noreply.github.com',
-    'commit','-m',`chore(catalog): Xuper TMDB checkpoint ${processed}/${total}`], {cwd:root, stdio:'inherit'});
-  execFileSync('git', ['push','origin','HEAD:master'], {cwd:root, stdio:'inherit'});
+  for (let attempt = 1; attempt <= 5; attempt++) {
+    try {
+      execFileSync('git', ['fetch','origin','master'], {cwd:root, stdio:'ignore'});
+      const remoteIsAncestor = spawnSync('git',['merge-base','--is-ancestor','origin/master','HEAD'],{cwd:root,stdio:'ignore'}).status === 0;
+      if (!remoteIsAncestor) {
+        const remote = JSON.parse(gitText(['show','origin/master:catalog.json']));
+        mergeRemoteCatalog(remote);
+        // This reset is confined to the disposable GitHub Actions checkout; the merged catalog remains in memory.
+        execFileSync('git',['reset','--hard','origin/master'],{cwd:root,stdio:'ignore'});
+        await persistCatalog();
+      }
+      execFileSync('git', ['add', '--', 'catalog.json'], {cwd:root, stdio:'ignore'});
+      const diff = spawnSync('git', ['diff', '--cached', '--quiet'], {cwd:root, stdio:'ignore'});
+      if (diff.status === 1)
+        execFileSync('git', ['-c','user.name=github-actions[bot]','-c','user.email=41898282+github-actions[bot]@users.noreply.github.com',
+          'commit','-m',`chore(catalog): Xuper TMDB checkpoint ${processed}/${total}`], {cwd:root, stdio:'inherit'});
+      else if (diff.status !== 0) throw new Error('Could not inspect the catalog checkpoint.');
+      execFileSync('git', ['push','origin','HEAD:master'], {cwd:root, stdio:'inherit'});
+      return;
+    } catch (error) {
+      if (attempt === 5) throw error;
+      console.log(`Catalog checkpoint push failed; retry ${attempt}/5.`);
+      await pause(1500 * attempt);
+    }
+  }
 }
 
 let catalog;
@@ -126,7 +183,7 @@ async function main() {
     },
     onCheckpoint:async ({processed,total,final}) => {
       await persistCatalog();
-      commitCheckpoint(processed,total);
+      await commitCheckpoint(processed,total);
       console.log(`Saved catalog checkpoint ${processed}/${total}${final ? ' (final)' : ''}.`);
     },
   });

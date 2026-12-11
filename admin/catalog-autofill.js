@@ -244,8 +244,10 @@
     if(!catalog.xuperOverrides || typeof catalog.xuperOverrides !== 'object') catalog.xuperOverrides = {};
     let next = 0;
     let checkpoint = Promise.resolve();
+    let checkpointFailure = null;
     const workers = Array.from({length:Math.max(1, Math.min(12, Number(concurrency) || 1))}, async () => {
       while(next < entries.length){
+        if(checkpointFailure) throw checkpointFailure;
         const index = next++;
         const item = entries[index];
         const existing = catalog.xuperOverrides[item.id] || {};
@@ -313,7 +315,7 @@
           onProgress({index:result.scanned, total:entries.length, title:item.title || 'Contenido'});
         if(typeof onCheckpoint === 'function' && checkpointEvery > 0 && result.attempted % checkpointEvery === 0){
           checkpoint = checkpoint.then(() => onCheckpoint({processed:result.scanned, total:entries.length, result}));
-          await checkpoint;
+          try{await checkpoint;}catch(error){checkpointFailure=error;throw error;}
         }
       }
     });
