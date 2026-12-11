@@ -34,3 +34,37 @@ test('season API validates integer path parameters, supports specials and report
   assert.equal(res.code, 502);
   assert.equal(calls, 1);
 });
+
+test('season API can include episode title, synopsis, and runtime with English fallback', async t => {
+  const old=process.env.TMDB_KEY; process.env.TMDB_KEY='test-key';
+  t.after(()=>{if(old===undefined)delete process.env.TMDB_KEY;else process.env.TMDB_KEY=old;});
+  const languages=[];
+  t.mock.method(globalThis,'fetch',async url=>{
+    const language=new URL(url).searchParams.get('language'); languages.push(language);
+    return {ok:true,json:async()=>({season_number:1,episodes:[language==='en-US'
+      ?{episode_number:4,name:'Episode four',overview:'Episode synopsis',runtime:42,still_path:'/still.jpg'}
+      :{episode_number:4,name:'',overview:'',runtime:null,still_path:'/still.jpg'}]})};
+  });
+  const res=response();
+  await handler({query:{action:'season',id:'123',season:'1',include_details:'true'}},res);
+  assert.equal(res.code,200);
+  assert.deepEqual(languages,['es-ES','es-MX','en-US']);
+  assert.deepEqual(res.body.episodes,[{number:4,poster:'https://image.tmdb.org/t/p/w300/still.jpg',
+    title:'Episode four',plot:'Episode synopsis',duration:'42 min'}]);
+});
+
+test('detail API uses Latin Spanish and then English synopsis when Spanish is missing', async t => {
+  const old=process.env.TMDB_KEY; process.env.TMDB_KEY='test-key';
+  t.after(()=>{if(old===undefined)delete process.env.TMDB_KEY;else process.env.TMDB_KEY=old;});
+  const languages=[];
+  t.mock.method(globalThis,'fetch',async url=>{
+    const language=new URL(url).searchParams.get('language'); languages.push(language);
+    return {ok:true,json:async()=>({id:6,title:'Example',overview:language==='en-US'?'English synopsis':'',
+      genres:[],credits:{cast:[],crew:[]}})};
+  });
+  const res=response();
+  await handler({query:{action:'detail',type:'movie',id:'6'}},res);
+  assert.equal(res.code,200);
+  assert.deepEqual(languages,['es-ES','es-MX','en-US']);
+  assert.equal(res.body.plot,'English synopsis');
+});

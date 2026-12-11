@@ -1258,6 +1258,7 @@
     <button type="button" class="btn-ghost" data-action="trends" onclick="syncTrending()"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 17 6-7 5 4 7-10M15 4h6v6"/></svg>Sincronizar tendencias</button>
     <button type="button" class="btn-ghost" data-action="export" onclick="exportJson()"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v13m-5-5 5 5 5-5M4 18v3h16v-3"/></svg>Descargar JSON</button>
     <label class="btn-ghost workspace-import" tabindex="0"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 16V3m-5 5 5-5 5 5M4 18v3h16v-3"/></svg>Importar JSON<input type="file" id="workspace-import-file" accept=".json" onchange="importJson(event)"></label>
+    <span id="catalog-autofill-status" role="status" aria-live="polite" style="flex-basis:100%;color:var(--dim);font-size:12px" hidden></span>
   </section>
   <section id="workspace-connection" aria-label="Conexión del catálogo">
     <button type="button" class="btn-ghost btn-sm" data-action="config" onclick="openConfig()">GitHub</button>
@@ -2056,6 +2057,7 @@ function saveItem(idx){
   activeTab=targetTab;
   save();closeModal();render();
   toast('Guardado localmente. Pulsa “Publicar” para subirlo.','ok');
+  if(typeof window.requestCatalogAutofill==='function') window.requestCatalogAutofill();
   return true;
 }
 async function saveAndPublish(idx){
@@ -2240,6 +2242,7 @@ async function loadFromGitHub(){
     if(!await save())throw new Error('El catálogo se cargó, pero no se pudo guardar en este navegador. Exporta JSON antes de cerrar.');
     render();
     notifyCatalogEvent('hourtv:github-operation',{context:operationContext,state:'success'});
+    if(typeof window.requestCatalogAutofill==='function') window.requestCatalogAutofill();
     toast('Catálogo cargado desde GitHub','ok');
     return true;
   }catch(e){notifyCatalogEvent('hourtv:github-operation',{context:operationContext,state:'error',message:e.message});toast('No se pudo cargar: '+(e.message||''),'err');return false;}
@@ -2808,6 +2811,7 @@ document.addEventListener('click', function (event) {
 <script src="workspace-model.js?v=20261007-anime"></script>
 <script src="workspace-select.js?v=20261007-selects"></script>
 <script src="workspace-ui.js?v=20261007-anime"></script>
+<script src="catalog-autofill.js?v=20261210-automatic"></script>
 <script>
 (function(){
   let xuperItems=[];
@@ -2891,6 +2895,66 @@ document.addEventListener('click', function (event) {
   })();
   window.addEventListener('pagehide',()=>workspace.destroy(),{once:true});
 })();
+let catalogAutofillPromise=null;
+let catalogAutofillQueued=false;
+function catalogAutofillStatus(message){
+  const status=document.getElementById('catalog-autofill-status');
+  if(!status)return;
+  status.hidden=!message;
+  status.textContent=message||'';
+}
+async function requestCatalogAutofill(){
+  if(catalogAutofillPromise){catalogAutofillQueued=true;return catalogAutofillPromise;}
+  catalogAutofillPromise=(async()=>{
+    await window.catalogReady;
+    let finalResult=null;
+    do{
+      catalogAutofillQueued=false;
+      const result=await HourTVCatalogAutofill.completeCatalog({
+        catalog,
+        tmdbApi,
+        classify,
+        onProgress:({index,total,title})=>catalogAutofillStatus(`TMDB · completando ${index}/${total}: ${title}`),
+        onItemUpdated:async()=>{
+          if(!await save())throw new Error('No se pudo conservar el catálogo en este navegador.');
+        }
+      });
+      finalResult=result;
+      if(result.changed){
+        render();
+        const pending=result.unresolved.length+result.unresolvedEpisodes;
+        const pendingText=pending?`; ${result.unresolved.length} fichas y ${result.unresolvedEpisodes} episodios siguen sin datos de TMDB`:'';
+        if(cfg.token){
+          try{
+            const published=await publish({throwOnError:true,automatic:true});
+            if(published) catalogAutofillStatus(`TMDB completó ${result.changedItems} fichas y ${result.episodesUpdated} episodios; publicado automáticamente${pendingText}.`);
+            else catalogAutofillStatus(`TMDB completó ${result.changedItems} fichas; guardado localmente, falta publicar${pendingText}.`);
+          }catch(error){
+            catalogAutofillStatus(`TMDB completó ${result.changedItems} fichas; no se pudo publicar automáticamente${pendingText}.`);
+            console.warn('[TMDB autofill] La publicación automática falló; el catálogo quedó guardado localmente.', error && error.message || 'error');
+          }
+        }else{
+          catalogAutofillStatus(`TMDB completó ${result.changedItems} fichas; guardado localmente. Configura GitHub para publicarlas${pendingText}.`);
+        }
+      }else if(result.unresolved.length || result.unresolvedEpisodes){
+        catalogAutofillStatus(`TMDB no encontró todos los datos (${result.unresolved.length} fichas y ${result.unresolvedEpisodes} episodios); se conservaron los campos existentes.`);
+      }else if(result.scanned){
+        catalogAutofillStatus('TMDB revisó el catálogo; no encontró datos verificables para completar.');
+      }else{
+        catalogAutofillStatus('Fichas TMDB al día.');
+      }
+      if(result.unresolved.length) console.info('[TMDB autofill] Elementos pendientes:', result.unresolved.map(item=>({title:item.title,reason:item.reason})));
+    }while(catalogAutofillQueued);
+    return finalResult;
+  })().catch(error=>{
+    catalogAutofillStatus('No se pudo completar el catálogo desde TMDB. Se conservaron los datos actuales.');
+    console.warn('[TMDB autofill] Falló la tarea automática.', error && error.message || 'error');
+    return null;
+  }).finally(()=>{catalogAutofillPromise=null;});
+  return catalogAutofillPromise;
+}
+window.requestCatalogAutofill=requestCatalogAutofill;
+window.catalogReady.then(()=>requestCatalogAutofill());
 </script>
 </body>
 </html>

@@ -27,8 +27,8 @@ function auth() {
     : { query: 'api_key=' + encodeURIComponent(key) };
 }
 
-async function tmdb(path, params, a) {
-  const qs = [a.query, 'language=' + LANG, params].filter(Boolean).join('&');
+async function tmdb(path, params, a, language = LANG) {
+  const qs = [a.query, 'language=' + encodeURIComponent(language), params].filter(Boolean).join('&');
   const r = await fetch(BASE + path + '?' + qs, { headers: a.header || {}, signal: AbortSignal.timeout(15000) });
   if (!r.ok) throw new Error('TMDB ' + r.status + ' en ' + path);
   return r.json();
@@ -81,11 +81,40 @@ module.exports = async (req, res) => {
       const data = await tmdb('/tv/' + seriesId + '/season/' + seasonNumber, '', a);
       if (data.season_number !== seasonNumber || !Array.isArray(data.episodes))
         throw new Error('TMDB devolvió una temporada no válida.');
+      const includeDetails = req.query.include_details === 'true';
+      let fallbackEpisodes = new Map();
+      if (includeDetails && data.episodes.some(episode => !episode.name || !episode.overview)) {
+        for (const language of ['es-MX', 'en-US']) {
+          try {
+            const fallback = await tmdb('/tv/' + seriesId + '/season/' + seasonNumber, '', a, language);
+            for (const episode of fallback.episodes || []) {
+              const previous = fallbackEpisodes.get(episode.episode_number) || {};
+              fallbackEpisodes.set(episode.episode_number, {
+                name: previous.name || episode.name || '',
+                overview: previous.overview || episode.overview || '',
+                runtime: previous.runtime || episode.runtime || null,
+              });
+            }
+          } catch (_) {}
+          const allCovered = data.episodes.every(episode => {
+            const fallback = fallbackEpisodes.get(episode.episode_number) || {};
+            return (episode.name || fallback.name) && (episode.overview || fallback.overview) &&
+              (episode.runtime || fallback.runtime);
+          });
+          if (allCovered) break;
+        }
+      }
       return res.status(200).json({
         seasonNumber,
         episodes: data.episodes.map(episode => ({
           number: episode.episode_number,
           poster: img(episode.still_path, 'w300'),
+          ...(includeDetails ? {
+            title: episode.name || (fallbackEpisodes.get(episode.episode_number) || {}).name || '',
+            plot: episode.overview || (fallbackEpisodes.get(episode.episode_number) || {}).overview || '',
+            duration: episode.runtime || (fallbackEpisodes.get(episode.episode_number) || {}).runtime
+              ? (episode.runtime || fallbackEpisodes.get(episode.episode_number).runtime) + ' min' : null,
+          } : {}),
         })),
       });
     }
@@ -105,11 +134,19 @@ module.exports = async (req, res) => {
       if (!id || (type !== 'movie' && type !== 'tv')) {
         return res.status(400).json({ error: 'Faltan type (movie|tv) e id.' });
       }
-      const data = await tmdb(
+      let data = await tmdb(
         '/' + type + '/' + id,
         'append_to_response=credits',
         a,
       );
+      if (!data.overview) {
+        for (const language of ['es-MX', 'en-US']) {
+          try {
+            const fallback = await tmdb('/' + type + '/' + id, 'append_to_response=credits', a, language);
+            if (fallback.overview) { data = {...data, overview:fallback.overview}; break; }
+          } catch (_) {}
+        }
+      }
       const base = card({ ...data, media_type: type });
       const crew = (data.credits && data.credits.crew) || [];
       const cast = (data.credits && data.credits.cast) || [];
