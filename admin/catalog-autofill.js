@@ -208,23 +208,28 @@
     const tmdbId = Number(item.tmdbId || rememberedId);
     const overview = missing.includes('plot') ? 'true' : '';
     if(Number.isSafeInteger(tmdbId) && tmdbId > 0){
-      const detail = await tmdbApi(query({action:'summary', type, id:tmdbId, include_overview:overview}));
-      if(Number(detail.tmdbId) !== tmdbId || detail.tmdbType !== type) throw new Error('identity_mismatch');
-      return detail;
+      try{
+        const detail = await tmdbApi(query({action:'summary', type, id:tmdbId, include_overview:overview}));
+        if(Number(detail.tmdbId) === tmdbId && detail.tmdbType === type) return detail;
+      }catch(error){
+        if(!['tmdb_not_found','identity_mismatch'].includes(error && error.message)) throw error;
+      }
     }
 
     const year = item.year || (item.releaseDate && String(item.releaseDate).slice(0, 4));
-    const rawTitle = String(item.title || '');
-    const searchTitle = rawTitle.replace(/\s*[([](?:19|20)\d{2}[)\]]\s*$/, '').trim() || rawTitle;
-    const search = await tmdbApi(query({action:'search', q:searchTitle, year}));
     const wanted = new Set([item.title, item.originalTitle].map(normalizedLookupTitle).filter(Boolean));
     const exact = new Map();
-    for(const candidate of search.results || []){
-      if(candidate.tmdbType !== type) continue;
-      const candidateTitles = [candidate.title, candidate.originalTitle].map(normalizedLookupTitle);
-      if(!candidateTitles.some(value => wanted.has(value))) continue;
-      if(year && Number(candidate.year) !== Number(year)) continue;
-      exact.set(Number(candidate.tmdbId), candidate);
+    const searchTitles = [...new Set([item.title,item.originalTitle].map(value =>
+      String(value || '').replace(/\s*[([](?:19|20)\d{2}[)\]]\s*$/, '').trim()).filter(Boolean))];
+    for(const searchTitle of searchTitles){
+      const search = await tmdbApi(query({action:'search', q:searchTitle, year}));
+      for(const candidate of search.results || []){
+        if(candidate.tmdbType !== type) continue;
+        const candidateTitles = [candidate.title, candidate.originalTitle].map(normalizedLookupTitle);
+        if(!candidateTitles.some(value => wanted.has(value))) continue;
+        if(year && Number(candidate.year) !== Number(year)) continue;
+        exact.set(Number(candidate.tmdbId), candidate);
+      }
     }
     if(exact.size !== 1) throw new Error(exact.size ? 'ambiguous_match' : 'no_match');
     const matchedId = [...exact.keys()][0];
@@ -259,7 +264,9 @@
         }
         const signature = missing.slice().sort().join(',');
         const marker = existing.tmdbAutofill || {};
-        if(marker.signature === signature && Number(marker.retryAfter) > now()){
+        const retryWithAlternateTitle = marker.version !== 2 &&
+          ['no_match','ambiguous_match','tmdb_not_found'].includes(marker.reason);
+        if(marker.signature === signature && Number(marker.retryAfter) > now() && !retryWithAlternateTitle){
           result.skippedCooldown++;
           result.scanned++;
           continue;
@@ -289,14 +296,14 @@
           const remaining = xuperMissingFields(item, updatedTitle);
           if(remaining.length){
             const pendingSignature = remaining.slice().sort().join(',');
-            updatedMarker = {signature:pendingSignature, retryAfter:now()+xuperCooldownMs,
+            updatedMarker = {version:2, signature:pendingSignature, retryAfter:now()+xuperCooldownMs,
               tmdbId:Number(detail.tmdbId), reason:'incomplete_tmdb_data'};
             result.unresolved.incomplete_tmdb_data = (result.unresolved.incomplete_tmdb_data || 0) + 1;
           }
         }catch(error){
           const reason = String(error && error.message || 'tmdb_unavailable').slice(0, 64);
           const permanent = ['no_match','ambiguous_match','identity_mismatch','tmdb_not_found'].includes(reason);
-          updatedMarker = {signature, retryAfter:now()+(permanent ? xuperCooldownMs : 60*60*1000), reason};
+          updatedMarker = {version:2, signature, retryAfter:now()+(permanent ? xuperCooldownMs : 60*60*1000), reason};
           result.unresolved[reason] = (result.unresolved[reason] || 0) + 1;
         }
 

@@ -127,6 +127,39 @@ test('Xuper matching strips a release-year suffix and requires one exact candida
   assert.equal(result.changedItems,1);
 });
 
+test('Xuper retries an unmatched localized title using its original title', async () => {
+  const item={id:'xuper:movies:9',mediaType:'movie',title:'La celebración macabra (2024)',
+    originalTitle:'Founders Day',year:2024};
+  const catalog={};const searches=[];
+  const result=await autofill.completeXuperCatalog({items:[item],catalog,tmdbApi:async params=>{
+    if(params.includes('action=search')){
+      searches.push(decodeURIComponent(params.match(/q=([^&]+)/)[1]));
+      if(searches.length===1)return {results:[]};
+      return {results:[{tmdbId:9,tmdbType:'movie',title:'Founders Day',originalTitle:'Founders Day',year:2024}]};
+    }
+    return {tmdbId:9,tmdbType:'movie',genres:['Horror'],plot:'Synopsis',year:2024,
+      duration:'107 min',poster:'poster',backdrop:'backdrop'};
+  }});
+  assert.deepEqual(searches,['La celebración macabra','Founders Day']);
+  assert.equal(catalog.xuperOverrides[item.id].title.genre,'Horror');
+  assert.equal(result.changedItems,1);
+});
+
+test('Xuper falls back to exact search when the provider TMDB id is stale', async () => {
+  const item={id:'xuper:movies:10',mediaType:'movie',title:'Known movie',tmdbId:999,year:2024};
+  const catalog={};let summaryCalls=0;
+  const result=await autofill.completeXuperCatalog({items:[item],catalog,tmdbApi:async params=>{
+    if(params.includes('action=search'))return {results:[{tmdbId:100,tmdbType:'movie',title:'Known movie',year:2024}]};
+    summaryCalls++;
+    if(params.includes('id=999'))throw new Error('tmdb_not_found');
+    return {tmdbId:100,tmdbType:'movie',genres:['Drama'],plot:'Synopsis',year:2024,
+      duration:'95 min',poster:'poster',backdrop:'backdrop'};
+  }});
+  assert.equal(summaryCalls,2);
+  assert.equal(catalog.xuperOverrides[item.id].title.genre,'Drama');
+  assert.equal(result.changedItems,1);
+});
+
 test('Xuper skips live entries and avoids repeating unresolved lookups during cooldown', async () => {
   const now=1_800_000_000_000;
   const item={id:'xuper:movies:8',mediaType:'movie',title:'Missing title'};
