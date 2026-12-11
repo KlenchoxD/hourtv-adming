@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-11T05:23:57.377Z",
+  "updated": "2026-12-11T05:38:46.101Z",
   "sources": {
     "xuper:movies:78088": {
       "genre": {
@@ -2344,8 +2344,12 @@
     },
     "xuper:movies:21596": {
       "genre": {
-        "url": null,
-        "method": "Clasificación manual a partir de la sinopsis registrada: venganza armada, infiltración policial y organización criminal; no se asigna año por existir títulos homónimos sin coincidencia verificable"
+        "url": "https://www.sensacine.com/peliculas/pelicula-185193/",
+        "method": "Géneros de la ficha coincidente: acción y drama."
+      },
+      "year": {
+        "url": "https://www.sensacine.com/peliculas/pelicula-185193/",
+        "method": "Coincidencia por sinopsis, protagonista Holly Haven y reparto. Año de producción 2011; el estreno no está confirmado."
       }
     },
     "openplayer:movie:1260761": {
@@ -2357,27 +2361,15 @@
         "url": "https://letterboxd.com/film/welcome-to-praeris/details/",
         "method": "Duración de 62 min indicada por Letterboxd y CaSTV; se elige frente a la ficha de Crew United que informa 65 min"
       }
+    },
+    "xuper:tvshows:78035": {
+      "genre": {
+        "url": "https://thetvdb.com/series/disneys-launchpad",
+        "method": "Género de la ficha de Disney Launchpad, corroborado con la ficha de Common Sense Media."
+      }
     }
   },
   "unresolved": [
-    {
-      "id": "xuper:movies:21596",
-      "type": "movie",
-      "title": "Skinny Dipping",
-      "year": null,
-      "fields": [
-        "year"
-      ]
-    },
-    {
-      "id": "xuper:tvshows:78035",
-      "type": "series",
-      "title": "Launchpad (2021)",
-      "year": "2021",
-      "fields": [
-        "genre"
-      ]
-    },
     {
       "id": "openplayer:movie:1428684",
       "type": "movie",
@@ -2385,7 +2377,8 @@
       "year": "2025",
       "fields": [
         "genre"
-      ]
+      ],
+      "reason": "La ficha oficial de OpenPlayer devuelve genres vacío. Las fichas de Lipstick con género encontradas son homónimas con distinto director y reparto, así que no son una coincidencia válida."
     },
     {
       "id": "openplayer:movie:1170600",
@@ -2394,7 +2387,8 @@
       "year": "2026",
       "fields": [
         "duration"
-      ]
+      ],
+      "reason": "La API no incluye duración y las fuentes actuales no publican runtime fiable para esta versión; no se reutiliza la duración de la película de 1985 ni de otros títulos homónimos."
     },
     {
       "id": "openplayer:tv:218243",
@@ -2408,7 +2402,8 @@
         "year",
         "duration",
         "genre"
-      ]
+      ],
+      "reason": "La API devuelve literalmente “Sin título”, año nulo, géneros vacíos y cinco episodios genéricos sin imágenes. No hay identidad ni arte específico que permita completar la ficha."
     }
   ]
 }
