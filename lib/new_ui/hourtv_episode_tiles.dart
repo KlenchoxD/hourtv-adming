@@ -2,8 +2,10 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
 import '../models/channel.dart';
+import '../services/device_type.dart';
 import '../services/playback_progress.dart';
 import 'hourtv_detail_parts.dart' show hourTvPrettyDuration;
+import 'hourtv_focusable.dart';
 
 const _accent = Color(0xFF00C781);
 const _muted = Color(0xFFA8ADAB);
@@ -187,6 +189,32 @@ class HourTvEpisodeTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final radius = BorderRadius.circular(8);
+    final tv = DeviceProfile.isTv(context);
+    final content = Padding(
+      padding: EdgeInsets.symmetric(vertical: tv ? 10 : 14, horizontal: tv ? 8 : 0),
+      child: LayoutBuilder(
+        builder: (context, constraints) => Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(
+              width: (constraints.maxWidth - 12) * (tv ? .38 : .48),
+              height: (constraints.maxWidth - 12) * (tv ? .38 : .48) / 1.6,
+              child: _artwork(),
+            ),
+            const SizedBox(width: 12),
+            Expanded(child: _metadata()),
+          ],
+        ),
+      ),
+    );
+    if (tv) {
+      return TvFocusable(
+        onTap: onPlay,
+        borderRadius: radius,
+        scale: 1.02,
+        child: content,
+      );
+    }
     return Semantics(
       button: true,
       label: _title,
@@ -197,23 +225,7 @@ class HourTvEpisodeTile extends StatelessWidget {
         child: InkWell(
           onTap: onPlay,
           borderRadius: radius,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 14),
-            child: LayoutBuilder(
-              builder: (context, constraints) => Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(
-                    width: (constraints.maxWidth - 12) * .48,
-                    height: (constraints.maxWidth - 12) * .48 / 1.6,
-                    child: _artwork(),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(child: _metadata()),
-                ],
-              ),
-            ),
-          ),
+          child: content,
         ),
       ),
     );
