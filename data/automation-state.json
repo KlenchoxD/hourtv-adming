@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-12-12T03:23:37.659Z",
+  "lastRunAt": "2026-12-12T18:40:45.882Z",
   "lastRunStatus": "ok",
   "tmdbIdsReviewed": [
     1400940,
@@ -8,8 +8,8 @@
     791523,
     1153576,
     1255833,
-    1562642,
     1423191,
+    1562642,
     1058424,
     1263337,
     1538497,
@@ -18,12 +18,13 @@
     671,
     299534,
     1078446,
-    1400837,
     1567605,
     1422041,
+    1400837,
     1400336,
-    1301248,
     1003596,
+    1584720,
+    1301248,
     1368337,
     1481600,
     969681,
@@ -31,9 +32,9 @@
     1170608,
     1137888,
     771,
-    1765072,
+    1515392,
     693134,
-    1741617,
+    1765072,
     1653298,
     755898,
     1335666,
@@ -74,13 +75,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1562642,
-      "title": "El Ángel Guardián",
+      "tmdbId": 1423191,
+      "title": "Resident Evil",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1423191,
-      "title": "Resident Evil",
+      "tmdbId": 1562642,
+      "title": "El Ángel Guardián",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -119,11 +120,6 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1400837,
-      "title": "La otra madre",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1567605,
       "title": "Scrooge y los fantasmas de la Navidad",
       "reason": "Sin fuente autorizada configurada"
@@ -134,19 +130,29 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1400837,
+      "title": "La otra madre",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1400336,
       "title": "Ahora los suegros son ellos",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1301248,
-      "title": "2 Aile Arasında",
-      "reason": "Votos 8 por debajo del mínimo (50)"
-    },
-    {
       "tmdbId": 1003596,
       "title": "Vengadores: Doomsday",
       "reason": "Votos 19 por debajo del mínimo (50)"
+    },
+    {
+      "tmdbId": 1584720,
+      "title": "Recep İvedik 8 - Bölüm 1: Veresiye",
+      "reason": "Votos 7 por debajo del mínimo (50)"
+    },
+    {
+      "tmdbId": 1301248,
+      "title": "2 Aile Arasında",
+      "reason": "Votos 9 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1481600,
@@ -156,7 +162,7 @@
     {
       "tmdbId": 1402181,
       "title": "La escena del crimen",
-      "reason": "Votos 41 por debajo del mínimo (50)"
+      "reason": "Votos 42 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1170608,
@@ -174,14 +180,14 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1515392,
+      "title": "Un mal día",
+      "reason": "Votos 49 por debajo del mínimo (50)"
+    },
+    {
       "tmdbId": 1765072,
       "title": "Puedes verlo todo",
       "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1741617,
-      "title": "Hansel & Gretel's Halloween",
-      "reason": "Votos 11 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1653298,
