@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-12-12T18:40:45.882Z",
+  "lastRunAt": "2026-12-13T07:44:19.864Z",
   "lastRunStatus": "ok",
   "tmdbIdsReviewed": [
     1400940,
@@ -142,12 +142,12 @@
     {
       "tmdbId": 1003596,
       "title": "Vengadores: Doomsday",
-      "reason": "Votos 19 por debajo del mínimo (50)"
+      "reason": "Votos 21 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1584720,
       "title": "Recep İvedik 8 - Bölüm 1: Veresiye",
-      "reason": "Votos 7 por debajo del mínimo (50)"
+      "reason": "Rating 5 por debajo del mínimo (5.5)"
     },
     {
       "tmdbId": 1301248,
@@ -157,7 +157,7 @@
     {
       "tmdbId": 1481600,
       "title": "Sárkányok Kabul felett",
-      "reason": "Votos 10 por debajo del mínimo (50)"
+      "reason": "Votos 11 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1402181,
@@ -167,7 +167,7 @@
     {
       "tmdbId": 1170608,
       "title": "Dune: Parte tres",
-      "reason": "Rating 5.1 por debajo del mínimo (5.5)"
+      "reason": "Rating 5.2 por debajo del mínimo (5.5)"
     },
     {
       "tmdbId": 1137888,
@@ -182,7 +182,7 @@
     {
       "tmdbId": 1515392,
       "title": "Un mal día",
-      "reason": "Votos 49 por debajo del mínimo (50)"
+      "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 1765072,
