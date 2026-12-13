@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-13T07:44:16.504Z",
-  "durationMs": 3364,
+  "generatedAt": "2026-12-13T23:10:04.342Z",
+  "durationMs": 2397,
   "dryRun": false,
   "moviesFound": 37,
   "moviesDiscarded": 30,
@@ -38,13 +38,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1255833,
-      "title": "Whalefall",
+      "tmdbId": 1423191,
+      "title": "Resident Evil",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1423191,
-      "title": "Resident Evil",
+      "tmdbId": 1255833,
+      "title": "Whalefall",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -53,13 +53,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1058424,
-      "title": "Hope",
+      "tmdbId": 1263337,
+      "title": "En el corazón de la bestia",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1263337,
-      "title": "En el corazón de la bestia",
+      "tmdbId": 1058424,
+      "title": "Hope",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -73,18 +73,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1381071,
-      "title": "Godzilla Minus Zero",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 671,
       "title": "Harry Potter y la piedra filosofal",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1078446,
-      "title": "Noche de paz 2",
+      "tmdbId": 1381071,
+      "title": "Godzilla Minus Zero",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -93,13 +88,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1422041,
-      "title": "La bola negra",
+      "tmdbId": 1400837,
+      "title": "La otra madre",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1400837,
-      "title": "La otra madre",
+      "tmdbId": 1078446,
+      "title": "Noche de paz 2",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -108,9 +103,9 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1003596,
-      "title": "Vengadores: Doomsday",
-      "reason": "Votos 21 por debajo del mínimo (50)"
+      "tmdbId": 1422041,
+      "title": "La bola negra",
+      "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 1584720,
@@ -118,9 +113,14 @@
       "reason": "Rating 5 por debajo del mínimo (5.5)"
     },
     {
+      "tmdbId": 1003596,
+      "title": "Vengadores: Doomsday",
+      "reason": "Votos 27 por debajo del mínimo (50)"
+    },
+    {
       "tmdbId": 1301248,
       "title": "2 Aile Arasında",
-      "reason": "Votos 9 por debajo del mínimo (50)"
+      "reason": "Votos 10 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1481600,
@@ -128,19 +128,19 @@
       "reason": "Votos 11 por debajo del mínimo (50)"
     },
     {
-      "tmdbId": 1402181,
-      "title": "La escena del crimen",
-      "reason": "Votos 42 por debajo del mínimo (50)"
+      "tmdbId": 1515392,
+      "title": "Un mal día",
+      "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 1170608,
       "title": "Dune: Parte tres",
-      "reason": "Rating 5.2 por debajo del mínimo (5.5)"
+      "reason": "Rating 5.3 por debajo del mínimo (5.5)"
     },
     {
-      "tmdbId": 1137888,
-      "title": "En busca del saco mágico",
-      "reason": "Sin fuente autorizada configurada"
+      "tmdbId": 1402181,
+      "title": "La escena del crimen",
+      "reason": "Votos 43 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 771,
@@ -148,19 +148,19 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1515392,
-      "title": "Un mal día",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1765072,
-      "title": "Puedes verlo todo",
+      "tmdbId": 1137888,
+      "title": "En busca del saco mágico",
       "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 1653298,
       "title": "ประเสริฐ",
       "reason": "Rating 2 por debajo del mínimo (5.5)"
+    },
+    {
+      "tmdbId": 1765072,
+      "title": "Puedes verlo todo",
+      "reason": "Sin fuente autorizada configurada"
     }
   ]
 }

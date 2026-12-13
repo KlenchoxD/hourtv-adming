@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-12-13T07:44:19.864Z",
+  "lastRunAt": "2026-12-13T23:10:06.734Z",
   "lastRunStatus": "ok",
   "tmdbIdsReviewed": [
     1400940,
@@ -7,36 +7,36 @@
     1437511,
     791523,
     1153576,
-    1255833,
     1423191,
+    1255833,
     1562642,
-    1058424,
     1263337,
+    1058424,
     1538497,
     656908,
-    1381071,
     671,
+    1381071,
     299534,
-    1078446,
     1567605,
-    1422041,
     1400837,
+    1078446,
     1400336,
-    1003596,
+    1422041,
     1584720,
+    1003596,
     1301248,
     1368337,
-    1481600,
     969681,
-    1402181,
-    1170608,
-    1137888,
-    771,
+    1481600,
     1515392,
+    1170608,
+    1402181,
+    771,
+    1137888,
     693134,
-    1765072,
     1653298,
     755898,
+    1765072,
     1335666,
     1083381
   ],
@@ -70,13 +70,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1255833,
-      "title": "Whalefall",
+      "tmdbId": 1423191,
+      "title": "Resident Evil",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1423191,
-      "title": "Resident Evil",
+      "tmdbId": 1255833,
+      "title": "Whalefall",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -85,13 +85,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1058424,
-      "title": "Hope",
+      "tmdbId": 1263337,
+      "title": "En el corazón de la bestia",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1263337,
-      "title": "En el corazón de la bestia",
+      "tmdbId": 1058424,
+      "title": "Hope",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -105,18 +105,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1381071,
-      "title": "Godzilla Minus Zero",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 671,
       "title": "Harry Potter y la piedra filosofal",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1078446,
-      "title": "Noche de paz 2",
+      "tmdbId": 1381071,
+      "title": "Godzilla Minus Zero",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -125,13 +120,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1422041,
-      "title": "La bola negra",
+      "tmdbId": 1400837,
+      "title": "La otra madre",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1400837,
-      "title": "La otra madre",
+      "tmdbId": 1078446,
+      "title": "Noche de paz 2",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -140,9 +135,9 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1003596,
-      "title": "Vengadores: Doomsday",
-      "reason": "Votos 21 por debajo del mínimo (50)"
+      "tmdbId": 1422041,
+      "title": "La bola negra",
+      "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 1584720,
@@ -150,9 +145,14 @@
       "reason": "Rating 5 por debajo del mínimo (5.5)"
     },
     {
+      "tmdbId": 1003596,
+      "title": "Vengadores: Doomsday",
+      "reason": "Votos 27 por debajo del mínimo (50)"
+    },
+    {
       "tmdbId": 1301248,
       "title": "2 Aile Arasında",
-      "reason": "Votos 9 por debajo del mínimo (50)"
+      "reason": "Votos 10 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1481600,
@@ -160,19 +160,19 @@
       "reason": "Votos 11 por debajo del mínimo (50)"
     },
     {
-      "tmdbId": 1402181,
-      "title": "La escena del crimen",
-      "reason": "Votos 42 por debajo del mínimo (50)"
+      "tmdbId": 1515392,
+      "title": "Un mal día",
+      "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 1170608,
       "title": "Dune: Parte tres",
-      "reason": "Rating 5.2 por debajo del mínimo (5.5)"
+      "reason": "Rating 5.3 por debajo del mínimo (5.5)"
     },
     {
-      "tmdbId": 1137888,
-      "title": "En busca del saco mágico",
-      "reason": "Sin fuente autorizada configurada"
+      "tmdbId": 1402181,
+      "title": "La escena del crimen",
+      "reason": "Votos 43 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 771,
@@ -180,19 +180,19 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1515392,
-      "title": "Un mal día",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1765072,
-      "title": "Puedes verlo todo",
+      "tmdbId": 1137888,
+      "title": "En busca del saco mágico",
       "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 1653298,
       "title": "ประเสริฐ",
       "reason": "Rating 2 por debajo del mínimo (5.5)"
+    },
+    {
+      "tmdbId": 1765072,
+      "title": "Puedes verlo todo",
+      "reason": "Sin fuente autorizada configurada"
     }
   ]
 }
