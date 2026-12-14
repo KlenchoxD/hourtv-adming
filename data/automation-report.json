@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-13T23:10:04.342Z",
-  "durationMs": 2397,
+  "generatedAt": "2026-12-14T10:41:34.209Z",
+  "durationMs": 2988,
   "dryRun": false,
   "moviesFound": 37,
   "moviesDiscarded": 30,
@@ -110,12 +110,12 @@
     {
       "tmdbId": 1584720,
       "title": "Recep İvedik 8 - Bölüm 1: Veresiye",
-      "reason": "Rating 5 por debajo del mínimo (5.5)"
+      "reason": "Rating 4.7 por debajo del mínimo (5.5)"
     },
     {
       "tmdbId": 1003596,
       "title": "Vengadores: Doomsday",
-      "reason": "Votos 27 por debajo del mínimo (50)"
+      "reason": "Votos 32 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1301248,
@@ -135,7 +135,7 @@
     {
       "tmdbId": 1170608,
       "title": "Dune: Parte tres",
-      "reason": "Rating 5.3 por debajo del mínimo (5.5)"
+      "reason": "Votos 30 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1402181,
