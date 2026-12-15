@@ -59,13 +59,13 @@
       change:!base?'unknown':!base.has(row.comparison)?'added':stable(row.item)===stable(base.get(row.comparison))?'unchanged':'modified'
     }));
     const existing=new Set(rows.map(row=>String(row.item.id)));
-    const overrides=catalog.xuperOverrides||{};
     for(const source of xuperItems){
       if(existing.has(String(source.id)))continue;
       existing.add(String(source.id));
-      const patch=overrides[source.id];
+      const overrideKey=source.animeInfoUrl?'animeOverrides':'xuperOverrides';
+      const patch=catalog[overrideKey]?.[source.id];
       const item={...source,categories:source.category==='anime'?['anime']:[],plot:source.synopsis,genre:(source.genres||[]).join(', '),...patch?.title};
-      const previous=baseline?.xuperOverrides?.[source.id];
+      const previous=baseline?.[overrideKey]?.[source.id];
       rows.push({key:'xuper:'+source.id,collection:source.mediaType==='live'?'sources':source.mediaType==='movie'?'movies':'series',index:-1,item,
         source:'xuper',sourceItem:source,readOnly:!!source.readOnlyProvider,catalogType:source.mediaType==='live'?'sources':isAnime(item)?'anime':source.mediaType==='movie'?'movies':'series',missing:source.readOnlyProvider?[]:missing(item),
         change:source.readOnlyProvider?'unchanged':!baseline?'unknown':stable(patch)===stable(previous)?'unchanged':previous?'modified':patch?'added':'removed'});
@@ -98,9 +98,11 @@
     let added=0,modified=0,removed=0;
     for(const row of local){if(!baseMap.has(row.comparison))added++;else if(stable(row.item)!==stable(baseMap.get(row.comparison)))modified++;}
     for(const row of base)if(!localKeys.has(row.comparison))removed++;
-    const lp=catalog.xuperOverrides||{},bp=baseline.xuperOverrides||{};
-    for(const id of new Set([...Object.keys(lp),...Object.keys(bp)])){
-      if(!(id in bp))added++;else if(!(id in lp))removed++;else if(stable(lp[id])!==stable(bp[id]))modified++;
+    for(const key of ['xuperOverrides','animeOverrides']){
+      const lp=catalog[key]||{},bp=baseline[key]||{};
+      for(const id of new Set([...Object.keys(lp),...Object.keys(bp)])){
+        if(!(id in bp))added++;else if(!(id in lp))removed++;else if(stable(lp[id])!==stable(bp[id]))modified++;
+      }
     }
     return {known:true,added,modified,removed,total:added+modified+removed};
   }

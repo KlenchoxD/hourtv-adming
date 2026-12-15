@@ -1311,7 +1311,8 @@
 <script src="replacement-publish-recovery.js"></script>
 <script src="catalog-sync.js"></script>
 <script src="episode-artwork.js"></script>
-<script src="xuper-editor.js"></script>
+<script src="anime-metadata.js?v=20261215"></script>
+<script src="xuper-editor.js?v=20261215-anime"></script>
 <script>
 // ---------- Estado ----------
 const TABS = [
@@ -2102,6 +2103,7 @@ function normalize(c){
     sources:Array.isArray(c.sources)?c.sources:[],
     liveChannels:Array.isArray(c.liveChannels)?c.liveChannels:[]
   };
+  if(c.animeOverrides&&typeof c.animeOverrides==='object'&&!Array.isArray(c.animeOverrides))normalized.animeOverrides=c.animeOverrides;
   migrateDeprecatedServers(normalized);
   return normalized;
 }
@@ -2808,19 +2810,30 @@ document.addEventListener('click', function (event) {
   }
 })();
 </script>
-<script src="current-catalog.js?v=20261215"></script>
-<script src="workspace-model.js?v=20261215"></script>
+<script src="current-catalog.js?v=20261215-anime"></script>
+<script src="workspace-model.js?v=20261215-anime"></script>
 <script src="workspace-select.js?v=20261007-selects"></script>
-<script src="workspace-ui.js?v=20261215"></script>
+<script src="workspace-ui.js?v=20261215-anime"></script>
 <script src="catalog-autofill.js?v=20261210-automatic"></script>
 <script>
 (function(){
-  let xuperItems=[],animeItems=[],liveItems=[];
+  let xuperItems=[],animeItems=[],animeSearchItems=[],liveItems=[];
+  let animeSearchGeneration=0;
   const xuperEditor=HourTVXuper.create({getCatalog:()=>catalog,save:()=>save(),render:()=>render(),toast,
     modal:document.getElementById('modal'),overlay:document.getElementById('overlay')});
   const adapter={
     getCatalog:()=>catalog,
-    getXuperItems:()=>[...xuperItems,...animeItems,...liveItems],
+    getXuperItems:()=>[...xuperItems,...animeItems,...animeSearchItems,...liveItems],
+    searchAnime(query){
+      const generation=++animeSearchGeneration;
+      animeSearchItems=[];
+      if(query.trim().length<3)return;
+      HourTVCurrentCatalog.searchAnime(query.trim()).then(items=>{
+        if(generation!==animeSearchGeneration)return;
+        animeSearchItems=items;
+        workspace.render();
+      },()=>{if(generation===animeSearchGeneration)toast('No se pudo consultar la búsqueda de Anime1v.','warn')});
+    },
     getBaseline:()=>getTrustedCatalogBase(),
     getConfig:()=>cfg,
     getCounts:()=>({...HourTVWorkspaceModel.getCatalogCounts(catalog,[...xuperItems,...animeItems]),pending:pendingItems().length,down:window._downServersCount||0,backup:window._backupProvidersCount||0,notifications:window._unreadNotificationsCount||0}),
@@ -2865,9 +2878,9 @@ document.addEventListener('click', function (event) {
     dynamicStatus.textContent='Consulta parcial del catálogo: '+failedDynamicSources.join(', ')+'.';
     dynamicStatus.hidden=false;
   }
-  HourTVCurrentCatalog.loadAnime().then(items=>{animeItems=items;workspace.render()},()=>reportDynamicSource('Anime1v no disponible'));
+  HourTVCurrentCatalog.loadAnime().then(items=>{if(items.length){animeItems=items;workspace.render()}},()=>reportDynamicSource('Anime1v no disponible'));
   HourTVCurrentCatalog.loadLive().then(({items,failed})=>{
-    liveItems=items;workspace.render();
+    if(items.length){liveItems=items;workspace.render()}
     if(failed)reportDynamicSource(failed+' listas de TV no disponibles');
   },()=>reportDynamicSource('TV en vivo no disponible'));
 

@@ -17,6 +17,7 @@ export async function readCatalog(catalogPath: string): Promise<Catalog> {
     const raw = await fs.readFile(catalogPath, "utf-8");
     const parsed = JSON.parse(raw) as Partial<Catalog>;
     return {
+      ...parsed,
       version: parsed.version ?? 2,
       movies: Array.isArray(parsed.movies) ? parsed.movies : [],
       series: Array.isArray(parsed.series) ? parsed.series : [],
@@ -31,6 +32,7 @@ export async function readCatalog(catalogPath: string): Promise<Catalog> {
 
 export async function writeCatalog(catalogPath: string, catalog: Catalog): Promise<void> {
   const ordered: Catalog = {
+    ...catalog,
     version: 2,
     movies: catalog.movies,
     series: catalog.series,

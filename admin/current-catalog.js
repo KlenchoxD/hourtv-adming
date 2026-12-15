@@ -1,8 +1,8 @@
 (function(root,factory){
-  const api=factory();
+  const api=factory(typeof module==='object'?require('./anime-metadata'):root.HourTVAnimeMetadata);
   if(typeof module==='object')module.exports=api;
   else root.HourTVCurrentCatalog=api;
-})(globalThis,function(){
+})(globalThis,function(animeMetadata){
   'use strict';
 
   const raw='https://raw.githubusercontent.com';
@@ -39,15 +39,23 @@
 
   async function loadAnime(fetchImpl=fetch){
     const pages=await Promise.all([1,2].map(page=>read('/api/v1/anime/catalog?page='+page+'&provider=animeav1',fetchImpl)));
+    return animeItems(pages);
+  }
+
+  async function searchAnime(query,fetchImpl=fetch){
+    return animeItems([await read('/api/v1/anime/search?'+new URLSearchParams({q:query}),fetchImpl)]);
+  }
+
+  function animeItems(pages){
     const items=new Map();
     for(const page of pages){
       if(!page.success||!Array.isArray(page.data?.results))throw new Error('El catálogo Anime1v tiene un formato inválido');
       for(const item of page.data.results){
-        const id=item.url||item.slug;
+        const id=animeMetadata.key(item.url);
         if(!id||!item.title)continue;
         items.set(id,{
-          id:'anime1v:'+id,mediaType:'series',category:'anime',title:item.title,year:item.year,
-          poster:item.image,backdrop:item.backdrop,rating:item.score,genres:['Anime'],readOnlyProvider:'Anime1v'
+          id,mediaType:'series',category:'anime',title:item.title,year:item.year,animeInfoUrl:item.url,
+          poster:item.image,backdrop:item.backdrop,rating:item.score,synopsis:item.description??item.plot,genres:['Anime']
         });
       }
     }
@@ -91,5 +99,5 @@
     return {items,failed};
   }
 
-  return {loadPublished,loadProviders,loadAnime,loadLive,parseLive};
+  return {loadPublished,loadProviders,loadAnime,searchAnime,loadLive,parseLive};
 });

@@ -28,7 +28,7 @@ async function openWorkspace(t,{width=1440,height=900,catalog={version:2,movies:
   await page.addInitScript(value=>localStorage.setItem('hourtv_admin_catalog',JSON.stringify(value)),catalog);
   await page.addInitScript(value=>{for(const [key,item]of Object.entries(value))localStorage.setItem(key,JSON.stringify(item))},storage);
   await page.addInitScript(()=>{window.workspacePeak=0;new MutationObserver(()=>{window.workspacePeak=Math.max(window.workspacePeak,document.querySelectorAll('#list .item,#list tbody tr').length)}).observe(document,{subtree:true,childList:true})});
-  await page.goto('http://127.0.0.1:'+server.address().port,{waitUntil:'load'});
+  await page.goto('http://127.0.0.1:'+server.address().port,{waitUntil:'load',timeout:15000});
   return page;
 }
 module.exports={openWorkspace};

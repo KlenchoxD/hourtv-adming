@@ -92,6 +92,7 @@
     }
     function setSection(section,subsection){
       clearTimeout(timer);
+      adapter.searchAnime?.('');
       if(['down_servers','backup_providers','notifications'].includes(subsection))serverSection=subsection;
       if(section==='catalog'&&catalogTypes.includes(subsection))catalogType=subsection;
       Object.assign(state,{section,query:'',page:1,type:section==='catalog'?catalogType:'all',status:'all'});
@@ -104,7 +105,10 @@
     }
     function setFilters(filters){
       if(state.section==='catalog'&&catalogTypes.includes(filters.type)){catalogType=filters.type;selected=null}
-      Object.assign(state,filters,{page:1});render();
+      const newQuery=typeof filters.query==='string'&&filters.query!==state.query;
+      Object.assign(state,filters,{page:1});
+      if(newQuery&&state.section==='catalog'&&catalogType==='anime')adapter.searchAnime?.(state.query);
+      render();
     }
     function setPage(page){state.page=page;render()}
     function select(key){selected=model.resolveSelection(rows,key);selectedUnique=!!selected&&rows.filter(r=>r.item.id===selected.item.id).length===1;render()}

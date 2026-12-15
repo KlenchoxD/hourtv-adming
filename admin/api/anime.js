@@ -3,6 +3,8 @@
 // via ANIME1V_UPSTREAM_URL (+ ANIME1V_UPSTREAM_KEY / ANIME1V_PUBLIC_URL).
 
 const net = require("node:net");
+const AnimeMetadata = require("../anime-metadata");
+const { createAnimeOverridesLoader } = require("../lib/anime-overrides");
 const {
   AUTHOR_HEADER_NAME,
   AUTHOR_HEADER_VALUE,
@@ -85,7 +87,7 @@ function checkApiKey(req, env) {
   return typeof provided === "string" && provided.trim() === expected;
 }
 
-async function forwardToUpstream(upstreamBase, endpoint, req, res, env, fetchImpl) {
+async function forwardToUpstream(upstreamBase, endpoint, req, res, env, fetchImpl, withMetadata) {
   const forwardParams = new URLSearchParams();
   for (const [k, v] of Object.entries(req.query || {})) {
     if (k === "endpoint" || v == null) continue;
@@ -116,7 +118,9 @@ async function forwardToUpstream(upstreamBase, endpoint, req, res, env, fetchImp
   }
   const text = await upstreamRes.text();
   try {
-    return res.status(upstreamRes.status).json(JSON.parse(text));
+    const data=JSON.parse(text);
+    const editable=upstreamRes.ok&&(['catalog','search'].includes(endpoint)||endpoint==='info');
+    return res.status(upstreamRes.status).json(editable?await withMetadata(data,endpoint==='info'?req.query?.url:null):data);
   } catch {
     return res.status(upstreamRes.status).send(text);
   }
@@ -127,8 +131,13 @@ function createHandler({
   fetchImpl = fetch,
   animeService = defaultAnimeService,
   resolveEmbed = resolveEmbedWithMeta,
+  loadOverrides = async () => ({}),
 } = {}) {
   logAttributionOnce();
+  async function withMetadata(result,infoUrl){
+    const [data,overrides]=await Promise.all([result,loadOverrides()]);
+    return AnimeMetadata.apply(data,overrides,infoUrl);
+  }
 
   return async function animeHandler(req, res) {
     setCorsAndAttribution(res);
@@ -165,7 +174,7 @@ function createHandler({
 
     if (upstreamBase) {
       try {
-        return await forwardToUpstream(upstreamBase, endpoint, req, res, env, fetchImpl);
+        return await forwardToUpstream(upstreamBase, endpoint, req, res, env, fetchImpl, withMetadata);
       } catch (err) {
         return res.status(502).json({
           success: false,
@@ -206,29 +215,29 @@ function createHandler({
 
     try {
       if (endpoint === "catalog") {
-        res.setHeader("Cache-Control", "s-maxage=300, stale-while-revalidate=600");
+        res.setHeader("Cache-Control", "s-maxage=60, stale-while-revalidate=60");
         const provider = req.query?.provider || req.query?.domain;
-        const data = await animeService.getCatalog(req.query?.page, req.query?.genre, provider);
+        const data = await withMetadata(animeService.getCatalog(req.query?.page, req.query?.genre, provider));
         return res.status(200).json(data);
       }
 
       if (endpoint === "search") {
-        res.setHeader("Cache-Control", "s-maxage=120, stale-while-revalidate=300");
+        res.setHeader("Cache-Control", "s-maxage=60, stale-while-revalidate=60");
         const q = String(req.query?.q || "").trim();
         if (!q) {
           return res.status(400).json({ success: false, message: "Se requiere el parametro q" });
         }
-        const data = await animeService.searchAnime(q, req.query?.domain || req.query?.provider);
+        const data = await withMetadata(animeService.searchAnime(q, req.query?.domain || req.query?.provider));
         return res.status(200).json(data);
       }
 
       if (endpoint === "info") {
-        res.setHeader("Cache-Control", "s-maxage=300, stale-while-revalidate=600");
+        res.setHeader("Cache-Control", "s-maxage=60, stale-while-revalidate=60");
         const target = validatePublicHttpUrl(req.query?.url);
         if (!target) {
           return res.status(400).json({ success: false, message: "Se requiere una url pública válida" });
         }
-        const data = await animeService.getAnimeInfo(target.href);
+        const data = await withMetadata(animeService.getAnimeInfo(target.href),target.href);
         return res.status(200).json(data);
       }
 
@@ -302,7 +311,7 @@ function createHandler({
   };
 }
 
-const handler = createHandler();
+const handler = createHandler({ loadOverrides:createAnimeOverridesLoader() });
 handler.createHandler = createHandler;
 handler.validatePublicHttpUrl = validatePublicHttpUrl;
 

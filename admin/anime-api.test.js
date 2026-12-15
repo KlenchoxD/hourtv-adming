@@ -145,3 +145,32 @@ test("anime API returns 401 when ANIME1V_API_KEY is enabled and missing", async 
   await h({ method: "GET", headers: {}, query: { endpoint: "search", q: "one piece" } }, unauthorized);
   assert.equal(unauthorized.code, 401);
 });
+
+test("the Anime1v metadata routes apply published covers, synopsis and episode titles without changing episode URLs", async () => {
+  const AnimeMetadata=require("./anime-metadata");
+  const url="https://animeav1.com/media/show";
+  const episodeUrl=url+"/1";
+  const item={title:"Show",url,episodes:[{number:1,title:"Antes",url:episodeUrl}]};
+  const data={success:true,data:item};
+  const overrides={[AnimeMetadata.key(url)]:{
+    title:{poster:"https://img.example/poster.jpg",plot:"Nueva sinopsis"},
+    episodes:{[AnimeMetadata.key(episodeUrl)]:{number:2,title:"Después"}}
+  }};
+  const api=handler.createHandler({
+    env:{},loadOverrides:async()=>overrides,
+    animeService:{
+      async getCatalog(){return {success:true,data:{results:[item]}};},
+      async searchAnime(){return {success:true,data:{results:[item]}};},
+      async getAnimeInfo(){return data;}
+    }
+  });
+  for(const [endpoint,query] of [["catalog",{}],["search",{q:"show"}],["info",{url}]]){
+    const response=createRes();
+    await api({method:"GET",query:{endpoint,...query}},response);
+    assert.equal(response.code,200);
+    const shown=response.body.data.results?.[0]??response.body.data;
+    assert.equal(shown.image,"https://img.example/poster.jpg");
+    assert.equal(shown.description,"Nueva sinopsis");
+    if(endpoint==="info")assert.deepEqual(shown.episodes,[{number:2,title:"Después",url:episodeUrl}]);
+  }
+});

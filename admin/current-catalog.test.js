@@ -21,7 +21,7 @@ test('mirrors the two initial Anime1v pages, deduplicating records without expos
   });
   assert.equal(requested.length,2);
   assert.equal(items.length,1);
-  assert.equal(items[0].readOnlyProvider,'Anime1v');
+  assert.equal(items[0].animeInfoUrl,'https://anime.example/show');
   assert.equal(items[0].embed,undefined);
 });
 
