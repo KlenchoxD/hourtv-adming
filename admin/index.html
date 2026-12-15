@@ -2808,22 +2808,23 @@ document.addEventListener('click', function (event) {
   }
 })();
 </script>
-<script src="workspace-model.js?v=20261007-anime"></script>
+<script src="current-catalog.js?v=20261215"></script>
+<script src="workspace-model.js?v=20261215"></script>
 <script src="workspace-select.js?v=20261007-selects"></script>
-<script src="workspace-ui.js?v=20261007-anime"></script>
+<script src="workspace-ui.js?v=20261215"></script>
 <script src="catalog-autofill.js?v=20261210-automatic"></script>
 <script>
 (function(){
-  let xuperItems=[];
+  let xuperItems=[],animeItems=[],liveItems=[];
   const xuperEditor=HourTVXuper.create({getCatalog:()=>catalog,save:()=>save(),render:()=>render(),toast,
     modal:document.getElementById('modal'),overlay:document.getElementById('overlay')});
   const adapter={
     getCatalog:()=>catalog,
-    getXuperItems:()=>xuperItems,
+    getXuperItems:()=>[...xuperItems,...animeItems,...liveItems],
     getBaseline:()=>getTrustedCatalogBase(),
     getConfig:()=>cfg,
-    getCounts:()=>({...HourTVWorkspaceModel.getCatalogCounts(catalog,xuperItems),pending:pendingItems().length,down:window._downServersCount||0,backup:window._backupProvidersCount||0,notifications:window._unreadNotificationsCount||0}),
-    openItem:row=>{if(row.source==='xuper')return xuperEditor.edit(row.sourceItem);activeTab=row.collection;openEditor(row.index)},
+    getCounts:()=>({...HourTVWorkspaceModel.getCatalogCounts(catalog,[...xuperItems,...animeItems]),pending:pendingItems().length,down:window._downServersCount||0,backup:window._backupProvidersCount||0,notifications:window._unreadNotificationsCount||0}),
+    openItem:row=>{if(row.readOnly)return;if(row.source==='xuper')return xuperEditor.edit(row.sourceItem);activeTab=row.collection;openEditor(row.index)},
     addItem:type=>{
       activeTab=type==='anime'?'series':type;openEditor();
       if(type==='anime'){
@@ -2850,11 +2851,25 @@ document.addEventListener('click', function (event) {
   document.getElementById('workspace-connection').after(sourceStatus);
   async function loadSourceCatalog(){
     sourceStatus.textContent='Cargando el catálogo completo…';
-    try{xuperItems=await xuperEditor.loadItems();sourceStatus.textContent='';sourceStatus.hidden=true;workspace.render();}
+    try{xuperItems=await HourTVCurrentCatalog.loadProviders().catch(()=>xuperEditor.loadItems());sourceStatus.textContent='';sourceStatus.hidden=true;workspace.render();}
     catch(error){sourceStatus.hidden=false;sourceStatus.textContent='No se pudo cargar el catálogo completo. '+error.message+' ';
       const retry=document.createElement('button');retry.type='button';retry.className='btn-ghost btn-sm';retry.textContent='Reintentar';retry.onclick=loadSourceCatalog;sourceStatus.append(retry);}
   }
   loadSourceCatalog();
+  const dynamicStatus=document.createElement('p');
+  dynamicStatus.setAttribute('role','status');dynamicStatus.className='hint';dynamicStatus.hidden=true;
+  sourceStatus.after(dynamicStatus);
+  const failedDynamicSources=[];
+  function reportDynamicSource(label){
+    failedDynamicSources.push(label);
+    dynamicStatus.textContent='Consulta parcial del catálogo: '+failedDynamicSources.join(', ')+'.';
+    dynamicStatus.hidden=false;
+  }
+  HourTVCurrentCatalog.loadAnime().then(items=>{animeItems=items;workspace.render()},()=>reportDynamicSource('Anime1v no disponible'));
+  HourTVCurrentCatalog.loadLive().then(({items,failed})=>{
+    liveItems=items;workspace.render();
+    if(failed)reportDynamicSource(failed+' listas de TV no disponibles');
+  },()=>reportDynamicSource('TV en vivo no disponible'));
 
   window.render=()=>workspace.render();
   window.renderTabs=()=>workspace.refreshConnection();
@@ -2863,35 +2878,33 @@ document.addEventListener('click', function (event) {
   window.addEventListener('hourtv:catalog-base-changed',()=>workspace.render());
   window.addEventListener('hourtv:github-operation',event=>workspace.refreshConnection(event.detail));
   window.catalogReady=(async()=>{
+    const configured={...cfg};
+    const context=catalogContext(configured);
+    const original=JSON.stringify(catalog);
     try{
-      const revision=JSON.stringify(catalog),context=catalogContext(cfg);
       let local=null;
       try{local=JSON.parse(localStorage.getItem('hourtv_admin_catalog')||'null')}catch(e){}
-      const cached=window.HourTvCatalogBaselineStore&&HourTvCatalogBaselineStore.getCatalog?await HourTvCatalogBaselineStore.getCatalog():null;
-      if(JSON.stringify(catalog)!==revision||catalogContext(cfg)!==context)return;
-      const restored=window.HourTvCatalogBaselineStore&&HourTvCatalogBaselineStore.selectCatalogSnapshot?HourTvCatalogBaselineStore.selectCatalogSnapshot(local,cached,context):null;
-      if(restored){
-        catalog=normalize(restored);
-        await save();
-        workspace.render();
-        return;
+      const store=window.HourTvCatalogBaselineStore;
+      const cached=store?.getCatalog?await store.getCatalog().catch(()=>null):null;
+      if(catalogContext(cfg)!==context||JSON.stringify(catalog)!==original)return;
+      const restored=store?.selectCatalogSnapshot(local,cached,context);
+      if(restored){catalog=normalize(restored);workspace.render()}
+      await catalogBaseReady;
+      const published=await HourTVCurrentCatalog.loadPublished(configured);
+      // A loaded form is based on the current item indices. Do not replace them while it is open.
+      if(catalogContext(cfg)!==context||publishing||document.getElementById('overlay').classList.contains('open'))return;
+      const remote=normalize(published);
+      catalog=normalize(CatalogSync.merge(getTrustedCatalogBase(),catalog,remote));
+      for(const type of ['movies','series','sources','liveChannels']){
+        catalog[type]=catalog[type].filter(item=>!deletedIds.has(item.id));
       }
-      const hasCatalog=['movies','series','sources'].some(key=>(catalog[key]||[]).length);
-      if(!hasCatalog){
-        const owner=(cfg&&cfg.owner)||'KlenchoxD';
-        const repo=(cfg&&cfg.repo)||'hourtv-adming';
-        const branch=(cfg&&cfg.branch)||'master';
-        const path=(cfg&&cfg.path)||'catalog.json';
-        const rawUrl='https://raw.githubusercontent.com/'+encodeURIComponent(owner)+'/'+encodeURIComponent(repo)+'/'+encodeURIComponent(branch)+'/'+path.replace(/^\/+/, '')+'?_='+Date.now();
-        const res=await fetch(rawUrl,{cache:'no-store'});
-        if(res.ok){
-          const remote=await res.json();
-          if(JSON.stringify(catalog)!==revision||catalogContext(cfg)!==context)return;
-          catalog=normalize(remote);
-          await save();workspace.render();
-        }
-      }
-    }catch(e){console.warn('No se pudo restaurar el catálogo guardado en IndexedDB.',e)}
+      const saved=save();
+      await persistCatalogBase(remote,context);
+      if(!await saved)toast('Catálogo actualizado; el navegador no pudo guardar la copia local.','warn');
+      workspace.render();
+    }catch(error){
+      if(catalogContext(cfg)===context)reportDynamicSource('catálogo publicado de GitHub no disponible');
+    }
   })();
   window.addEventListener('pagehide',()=>workspace.destroy(),{once:true});
 })();

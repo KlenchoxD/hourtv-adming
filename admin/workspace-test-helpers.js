@@ -20,6 +20,11 @@ async function openWorkspace(t,{width=1440,height=900,catalog={version:2,movies:
     const page=Number(new URL(route.request().url()).searchParams.get('page'))||1;
     return route.fulfill({json:{items:xuperItems.slice((page-1)*500,page*500),total:xuperItems.length,page}});
   });
+  await page.addInitScript(()=>{
+    localStorage.setItem('hourtv_sb_url','https://supabase.example.test');
+    localStorage.setItem('hourtv_sb_anon_key','test-publishable-key');
+    localStorage.setItem('hourtv_sb_access_token','test-session');
+  });
   await page.addInitScript(value=>localStorage.setItem('hourtv_admin_catalog',JSON.stringify(value)),catalog);
   await page.addInitScript(value=>{for(const [key,item]of Object.entries(value))localStorage.setItem(key,JSON.stringify(item))},storage);
   await page.addInitScript(()=>{window.workspacePeak=0;new MutationObserver(()=>{window.workspacePeak=Math.max(window.workspacePeak,document.querySelectorAll('#list .item,#list tbody tr').length)}).observe(document,{subtree:true,childList:true})});

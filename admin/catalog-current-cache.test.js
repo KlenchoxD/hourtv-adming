@@ -47,3 +47,21 @@ test('legacy large IndexedDB cache wins over stale nonempty local snapshot',asyn
   await page.evaluate(()=>window.catalogReady);
   assert.equal(await page.evaluate(()=>catalog.series.length),320);
 });
+
+test('opening the panel refreshes the published catalog without discarding the local draft',async t=>{
+  const title=(id,name)=>({id,title:name,year:2025,genre:'Drama',rating:7});
+  const base={version:2,movies:[title('remote','Publicada original'),title('draft','Borrador original')],series:[],sources:[]};
+  const updated={...base,movies:[title('remote','Publicada actualizada'),title('draft','Borrador original'),title('new','Nueva publicación')]};
+  const page=await openWorkspace(t,{catalog:base});if(!page)return;
+  await page.evaluate(()=>window.catalogReady);
+  await page.evaluate(async()=>{
+    await persistCatalogBase(structuredClone(catalog));
+    catalog.movies.find(item=>item.id==='draft').title='Edición local';
+    await save();
+  });
+  await page.route('https://raw.githubusercontent.com/KlenchoxD/hourtv-adming/master/catalog.json',route=>route.fulfill({json:updated}));
+  await page.reload({waitUntil:'load'});
+  await page.evaluate(()=>window.catalogReady);
+  assert.deepEqual(await page.locator('#list .title-select').allTextContents(),['Publicada actualizada','Edición local','Nueva publicación']);
+  assert.match(await page.locator('#workspace-change-count').textContent(),/1 cambios sin publicar/);
+});

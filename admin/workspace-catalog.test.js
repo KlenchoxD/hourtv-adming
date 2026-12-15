@@ -108,7 +108,7 @@ test('Cargar updates both counts and keeps the active series list after the GitH
   await tab(page,'series').click();
   const load=page.getByRole('button',{name:'Cargar',exact:true});await load.click();await started;
   assert.equal(await load.isDisabled(),true);
-  finish();await page.waitForFunction(()=>document.getElementById('workspace-change-count').textContent==='Sin cambios locales');
+  finish();await page.waitForFunction(()=>document.getElementById('workspace-change-count').textContent==='Sin cambios locales'&&!document.querySelector('[data-action=load]').disabled);
   assert.equal(requests,1);
   assert.equal(await load.isEnabled(),true);
   assert.equal(await tab(page,'series').getAttribute('aria-selected'),'true');
