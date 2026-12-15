@@ -1,41 +1,42 @@
 {
-  "lastRunAt": "2026-12-14T10:41:37.193Z",
+  "lastRunAt": "2026-12-15T07:57:43.405Z",
   "lastRunStatus": "ok",
   "tmdbIdsReviewed": [
     1400940,
     1300968,
     1437511,
     791523,
-    1153576,
     1423191,
-    1255833,
+    1153576,
     1562642,
     1263337,
+    1255833,
     1058424,
-    1538497,
-    656908,
     671,
     1381071,
+    656908,
+    1538497,
     299534,
     1567605,
-    1400837,
-    1078446,
-    1400336,
     1422041,
+    1400837,
+    1400336,
+    1248832,
     1584720,
     1003596,
-    1301248,
+    1170608,
     1368337,
     969681,
-    1481600,
     1515392,
-    1170608,
-    1402181,
+    1301248,
+    1481600,
     771,
     1137888,
+    1402181,
+    1623160,
     693134,
-    1653298,
     755898,
+    1653298,
     1765072,
     1335666,
     1083381
@@ -65,18 +66,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1153576,
-      "title": "Street Fighter",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1423191,
       "title": "Resident Evil",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1255833,
-      "title": "Whalefall",
+      "tmdbId": 1153576,
+      "title": "Street Fighter",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -90,18 +86,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1255833,
+      "title": "Whalefall",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1058424,
       "title": "Hope",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1538497,
-      "title": "Hechizo: Bienvenidos a Hexe",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 656908,
-      "title": "Ramayana: El Nacimiento de una Leyenda",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -115,23 +106,18 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 656908,
+      "title": "Ramayana: El Nacimiento de una Leyenda",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1538497,
+      "title": "Hechizo: Bienvenidos a Hexe",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1567605,
       "title": "Scrooge y los fantasmas de la Navidad",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1400837,
-      "title": "La otra madre",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1078446,
-      "title": "Noche de paz 2",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1400336,
-      "title": "Ahora los suegros son ellos",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -140,24 +126,34 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1400837,
+      "title": "La otra madre",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1400336,
+      "title": "Ahora los suegros son ellos",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1248832,
+      "title": "Digger",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1584720,
       "title": "Recep İvedik 8 - Bölüm 1: Veresiye",
-      "reason": "Rating 4.7 por debajo del mínimo (5.5)"
+      "reason": "Rating 5.1 por debajo del mínimo (5.5)"
     },
     {
       "tmdbId": 1003596,
       "title": "Vengadores: Doomsday",
-      "reason": "Votos 32 por debajo del mínimo (50)"
+      "reason": "Votos 42 por debajo del mínimo (50)"
     },
     {
-      "tmdbId": 1301248,
-      "title": "2 Aile Arasında",
-      "reason": "Votos 10 por debajo del mínimo (50)"
-    },
-    {
-      "tmdbId": 1481600,
-      "title": "Sárkányok Kabul felett",
-      "reason": "Votos 11 por debajo del mínimo (50)"
+      "tmdbId": 1170608,
+      "title": "Dune: Parte tres",
+      "reason": "Rating 5.4 por debajo del mínimo (5.5)"
     },
     {
       "tmdbId": 1515392,
@@ -165,14 +161,14 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1170608,
-      "title": "Dune: Parte tres",
-      "reason": "Votos 30 por debajo del mínimo (50)"
+      "tmdbId": 1301248,
+      "title": "2 Aile Arasında",
+      "reason": "Votos 11 por debajo del mínimo (50)"
     },
     {
-      "tmdbId": 1402181,
-      "title": "La escena del crimen",
-      "reason": "Votos 43 por debajo del mínimo (50)"
+      "tmdbId": 1481600,
+      "title": "Sárkányok Kabul felett",
+      "reason": "Votos 12 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 771,
@@ -182,6 +178,16 @@
     {
       "tmdbId": 1137888,
       "title": "En busca del saco mágico",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1402181,
+      "title": "La escena del crimen",
+      "reason": "Votos 43 por debajo del mínimo (50)"
+    },
+    {
+      "tmdbId": 1623160,
+      "title": "En nombre de otro",
       "reason": "Sin fuente autorizada configurada"
     },
     {
