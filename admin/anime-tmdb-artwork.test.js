@@ -52,3 +52,23 @@ test('TMDB outage returns the original Anime1v response', async () => {
   }});
   assert.equal(await enrich(anime, {tmdbId: 73223, tmdbSeason: 1}), anime);
 });
+
+test('Anime1v retries with the English alias when the display name has no results', async () => {
+  const titles = [];
+  const translated = {...anime, data: {...anime.data, title: 'Trébol oscuro', originalTitle: 'Black Clover'}};
+  const enrich = createAnimeEpisodeArtwork({env: {TMDB_KEY: 'test'}, fetchImpl: async (raw) => {
+    const url = new URL(raw);
+    if (url.pathname === '/3/search/tv') {
+      const title = url.searchParams.get('query');
+      titles.push(title);
+      return Response.json(title === 'Black Clover'
+        ? {total_pages: 1, results: [{id: 73223, name: 'Black Clover', first_air_date: '2017-10-03'}]}
+        : {total_pages: 0, results: []});
+    }
+    if (url.pathname === '/3/tv/73223') return Response.json({number_of_seasons: 1});
+    return Response.json(season);
+  }});
+  const result = await enrich(translated);
+  assert.deepEqual(titles, ['Trébol oscuro', 'Black Clover']);
+  assert.equal(result.data.episodes[0].still, 'https://image.tmdb.org/t/p/w300/first.jpg');
+});

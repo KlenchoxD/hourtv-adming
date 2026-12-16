@@ -44,23 +44,28 @@ function createAnimeEpisodeArtwork({ env = process.env, fetchImpl = fetch } = {}
       return readSeason(season, explicitSeason);
     }
     const year = /\b(\d{4})\b/.exec(String(data.year ?? data.startDate ?? ""))?.[1];
-    const variants = [
-      data.title, data.originalTitle, data.original_name,
-      ...(Array.isArray(data.alternativeTitles) ? data.alternativeTitles : []),
-    ].filter((name) => typeof name === "string" && name.trim());
-    if (!year || variants.length === 0) return null;
-    const keys = new Set(variants.map(titleKey));
+    const aliases = [data.alternativeTitles, data.alternateTitles, data.aliases]
+      .flatMap((value) => Array.isArray(value) ? value : []);
+    const variants = new Map();
+    for (const name of [data.title, data.originalTitle, data.original_name, ...aliases]) {
+      const key = titleKey(name);
+      if (key && !variants.has(key)) variants.set(key, name);
+    }
+    if (!year || variants.size === 0) return null;
     let id = explicitId;
     if (id === null) {
-      const results = await get("/search/tv", {
-        query: variants[0], first_air_date_year: year, include_adult: "false",
-      }, signal);
-      const matches = new Set((results.results || []).filter((item) =>
+      const names = Array.from(variants.values()).slice(0, 3);
+      const responses = await Promise.all(names.map((query) => get("/search/tv", {
+        query, first_air_date_year: year, include_adult: "false",
+      }, signal)));
+      if (responses.some((result) => ![0, 1].includes(result.total_pages) ||
+          !Array.isArray(result.results))) return null;
+      const matches = new Set(responses.flatMap((result) => result.results).filter((item) =>
         String(item.first_air_date || "").startsWith(year + "-") &&
-        [item.name, item.original_name].some((name) => keys.has(titleKey(name))) &&
+        [item.name, item.original_name].some((name) => variants.has(titleKey(name))) &&
         integer(item.id, 1) !== null,
       ).map((item) => Number(item.id)));
-      if (results.total_pages !== 1 || matches.size !== 1) return null;
+      if (matches.size !== 1) return null;
       id = matches.values().next().value;
     }
     const detail = await get(`/tv/${id}`, {}, signal);
