@@ -99,6 +99,23 @@ modifica las que ya están en el catálogo).
 | `MAX_ITEMS`       | Sobrescribe `RULE_MAX_ADD_PER_RUN` para una corrida puntual. |
 | `FORCE_REFRESH`   | Reservado para saltarse cachés futuras (hoy no hay caché persistente entre corridas más allá del propio `catalog.json`). |
 
+## Miniaturas de series y anime
+
+La automatización rellena miniaturas vacías de episodios en `catalog.json`.
+En GitHub Actions incluye también `assets/data/sources.json`, que se usa
+como respaldo en la app. Se ejecuta una vez al día, o al activar
+`force_refresh` en una ejecución manual. `dry_run` calcula el resultado
+sin guardar los cambios en los catálogos.
+
+Se usa primero el ID de TMDB vinculado. Cuando falta, se consideran el título
+local, el original y los nombres alternativos registrados en la ficha, con
+una coincidencia única de título y año. Las imágenes se cruzan por número
+exacto de temporada y capítulo. Las coincidencias dudosas se cuentan en
+`episodeArtwork.review`, y los episodios que TMDB devuelve sin imagen, en
+`episodeArtwork.missing`. Las imágenes existentes y los servidores se
+conservan. Fuentes que cargan sus episodios directamente en la app quedan
+fuera del proceso hasta contar con capítulos y numeración en el catálogo.
+
 ## Cómo obtener una API key de TMDB
 
 1. Crea una cuenta gratuita en [themoviedb.org](https://www.themoviedb.org/signup).

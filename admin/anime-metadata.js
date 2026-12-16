@@ -59,6 +59,7 @@
     const episodes=planned.map(({episode,edit,number:replacement})=>edit?{
       ...episode,
       ...(typeof edit.title==='string'&&edit.title.length<=250?{title:edit.title}:{}),
+      ...(image(edit.poster)?{still:edit.poster}:{}),
       ...(replacement!=null&&renumberSafe?{number:replacement}:{})
     }:episode);
     return {...response,data:{...title,episodes}};

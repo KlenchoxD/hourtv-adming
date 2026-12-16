@@ -12,6 +12,15 @@ export function normalizeTitle(title: string): string {
     .trim();
 }
 
+export function catalogTitleAliases(item: Record<string, unknown>): string[] {
+  const alternatives = [item.alternativeTitles, item.alternateTitles, item.aliases]
+    .flatMap((value) => Array.isArray(value) ? value : []);
+  return [
+    item.title, item.name, item.originalTitle, item.original_title,
+    item.originalName, item.original_name, ...alternatives,
+  ].filter((value): value is string => typeof value === "string" && value.trim().length > 0);
+}
+
 export async function readCatalog(catalogPath: string): Promise<Catalog> {
   try {
     const raw = await fs.readFile(catalogPath, "utf-8");
@@ -33,7 +42,7 @@ export async function readCatalog(catalogPath: string): Promise<Catalog> {
 export async function writeCatalog(catalogPath: string, catalog: Catalog): Promise<void> {
   const ordered: Catalog = {
     ...catalog,
-    version: 2,
+    version: catalog.version,
     movies: catalog.movies,
     series: catalog.series,
   };
@@ -52,16 +61,26 @@ export function findExistingMovie(
   tmdbId: number,
   title: string,
   year: string,
+  originalTitle?: string,
 ): CatalogMovie | undefined {
-  const normalized = normalizeTitle(title);
-  return catalog.movies.find((m) => {
-    if (typeof m.tmdbId === "number") return m.tmdbId === tmdbId;
-    return normalizeTitle(String(m.title || "")) === normalized && String(m.year || "") === year;
-  });
+  const linked = catalog.movies.find((movie) => String(movie.tmdbId) === String(tmdbId));
+  if (linked) return linked;
+  const matches = unlinkedMovieMatches(catalog, title, year, originalTitle);
+  return matches.length === 1 ? matches[0] : undefined;
 }
 
-export function isDuplicate(catalog: Catalog, tmdbId: number, title: string, year: string): boolean {
-  return findExistingMovie(catalog, tmdbId, title, year) !== undefined;
+function unlinkedMovieMatches(catalog: Catalog, title: string, year: string, originalTitle?: string): CatalogMovie[] {
+  if (!/^\d{4}$/.test(year)) return [];
+  const names = new Set([title, originalTitle ?? ""].map(normalizeTitle).filter(Boolean));
+  return catalog.movies.filter((movie) =>
+    !movie.tmdbId && String(movie.year ?? "") === year &&
+    catalogTitleAliases(movie).some((name) => names.has(normalizeTitle(name))),
+  );
+}
+
+export function isDuplicate(catalog: Catalog, tmdbId: number, title: string, year: string, originalTitle?: string): boolean {
+  return catalog.movies.some((movie) => String(movie.tmdbId) === String(tmdbId)) ||
+    unlinkedMovieMatches(catalog, title, year, originalTitle).length > 0;
 }
 
 // Rellena únicamente los campos vacíos/ausentes de una película ya existente,

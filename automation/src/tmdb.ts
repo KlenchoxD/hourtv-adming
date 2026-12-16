@@ -48,12 +48,12 @@ async function tmdbFetch<T>(path: string, params: Record<string, string> = {}, a
   url.searchParams.set("language", TMDB_LANGUAGE);
   for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
 
-  const res = await fetch(url.toString());
+  const res = await fetch(url.toString(), { signal: AbortSignal.timeout(15_000) });
 
   if (res.status === 429 && attempt <= 4) {
     const retryAfter = Number(res.headers.get("retry-after") || "1");
     logger.warn("TMDB rate limit, reintentando", { path, attempt, retryAfter });
-    await sleep(Math.max(retryAfter, 1) * 1000);
+    await sleep((Number.isFinite(retryAfter) ? Math.max(retryAfter, 1) : 1) * 1000);
     return tmdbFetch<T>(path, params, attempt + 1);
   }
 
@@ -61,6 +61,44 @@ async function tmdbFetch<T>(path: string, params: Record<string, string> = {}, a
     throw new Error(`TMDB ${path} respondió ${res.status}`);
   }
   return (await res.json()) as T;
+}
+
+
+export async function searchTvTitles(query: string, year: number) {
+  const data = await tmdbFetch<{
+    total_pages: number;
+    results: { id: number; name?: string; original_name?: string; first_air_date?: string }[];
+  }>("/search/tv", { query, first_air_date_year: String(year), include_adult: "false" });
+  if (!Array.isArray(data.results) || !Number.isSafeInteger(data.total_pages)) {
+    throw new Error("Búsqueda de series inválida");
+  }
+  return {
+    totalPages: data.total_pages,
+    titles: data.results.filter((item) => Number.isSafeInteger(item.id) && item.id > 0).map((item) => ({
+      id: item.id,
+      names: [item.name, item.original_name].filter((name): name is string => typeof name === "string"),
+      year: Number(item.first_air_date?.slice(0, 4)),
+    })),
+  };
+}
+
+export async function episodeArtworkSeason(id: number, season: number): Promise<Map<number, string>> {
+  const data = await tmdbFetch<{
+    season_number: number;
+    episodes: { episode_number: number; still_path: string | null }[];
+  }>(`/tv/${id}/season/${season}`);
+  if (data.season_number !== season || !Array.isArray(data.episodes)) throw new Error("Temporada inválida");
+  const images = new Map<number, string>();
+  const seen = new Set<number>();
+  for (const episode of data.episodes) {
+    const { episode_number: number, still_path: path } = episode;
+    if (!Number.isSafeInteger(number) || number < 1 || seen.has(number)) throw new Error("Episodio inválido");
+    seen.add(number);
+    if (typeof path === "string" && /^\/[\w.-]+\.(?:jpe?g|png|webp)$/i.test(path)) {
+      images.set(number, `${TMDB_IMAGE_BASE}/w300${path}`);
+    }
+  }
+  return images;
 }
 
 export async function discoverRecentMovies(daysWindow: number, page = 1): Promise<TmdbMovieSummary[]> {

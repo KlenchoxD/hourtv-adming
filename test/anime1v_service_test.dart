@@ -274,6 +274,7 @@ void main() {
                 {
                   'number': 1,
                   'title': 'Entra Naruto Uzumaki',
+                  'still': 'https://image.example/naruto-e1.jpg',
                   'url': 'https://animeav1.com/media/naruto/1',
                 },
               ],
@@ -355,6 +356,8 @@ void main() {
       expect(Anime1vService.isAnime1vEpisodeUrl(ep.url), isTrue);
       expect(Anime1vService.isAnime1vChannel(ep), isTrue);
       expect(ep.forcedType, 'series');
+      expect(ep.logo, 'https://image.example/naruto-e1.jpg');
+      expect(ep.backdrop, 'https://image.example/naruto-e1.jpg');
 
       final hydrated = await service.hydrateEpisodeChannel(
         ep,

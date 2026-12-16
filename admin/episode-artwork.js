@@ -53,7 +53,7 @@
     return {root, sections};
   }
   async function refresh(root, fetchSeason, isCurrent = () => true, snapshot = capture(root)){
-    const result = {updated: 0, cleared: 0, failures: [], skipped: 0};
+    const result = {updated: 0, missing: 0, failures: [], skipped: 0};
     if(snapshot.root !== root) return result;
     const sections = snapshot.sections;
     for(const {section, number, rows} of sections){
@@ -77,9 +77,12 @@
           }
           // An unmatched episode is not evidence of a missing still: leave it for review.
           if(!images.has(snapshot.number)){result.skipped++; continue;}
-          input.value = images.get(snapshot.number);
+          const image = images.get(snapshot.number);
+          if(!image){result.missing++; continue;}
+          if(input.value.trim()) continue;
+          input.value = image;
           preview(row);
-          if(input.value) result.updated++; else result.cleared++;
+          result.updated++;
         }
       }catch(error){result.failures.push({season: number, error: error.message});}
     }

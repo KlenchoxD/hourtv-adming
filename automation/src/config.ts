@@ -55,6 +55,7 @@ export const CONTENT_PROVIDER_API_URL = process.env.CONTENT_PROVIDER_API_URL || 
 export const CONTENT_PROVIDER_API_KEY = process.env.CONTENT_PROVIDER_API_KEY || "";
 
 export const CATALOG_PATH = process.env.CATALOG_PATH || "catalog.json";
+export const EPISODE_SNAPSHOT_PATH = process.env.EPISODE_SNAPSHOT_PATH || "";
 export const STATE_PATH = process.env.STATE_PATH || "data/automation-state.json";
 export const REPORT_PATH = process.env.REPORT_PATH || "data/automation-report.json";
 

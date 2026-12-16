@@ -33,18 +33,21 @@ function fixture(numbers, season = '1') {
   return {rows, root: {querySelectorAll: () => [section]}};
 }
 
-test('autofill matches episode numbers, clears missing stills, does not create episodes', async () => {
-  const {root, rows} = fixture([3, 1, 2]);
+test('autofill matches episode numbers, fills gaps and keeps previous artwork', async () => {
+  const {root, rows} = fixture([3, 1, 2, 4]);
+  rows[0].fields['.ep-poster'].value = '';
+  rows[3].fields['.ep-poster'].value = '';
   const result = await artwork.refresh(root, async number => {
     assert.equal(number, 1);
     return {seasonNumber: 1, episodes: [{number: 1, poster: 'https://image.tmdb.org/t/p/w300/one.jpg'},
-      {number: 3, poster: 'https://image.tmdb.org/t/p/w300/three.jpg'}, {number: 2, poster: null}]};
+      {number: 3, poster: 'https://image.tmdb.org/t/p/w300/three.jpg'}, {number: 2, poster: null}, {number: 4, poster: null}]};
   });
   assert.equal(rows[0].fields['.ep-poster'].value, 'https://image.tmdb.org/t/p/w300/three.jpg');
-  assert.equal(rows[1].fields['.ep-poster'].value, 'https://image.tmdb.org/t/p/w300/one.jpg');
-  assert.equal(rows[2].fields['.ep-poster'].value, '');
-  assert.deepEqual({updated: result.updated, cleared: result.cleared, failures: result.failures},
-    {updated: 2, cleared: 1, failures: []});
+  assert.equal(rows[1].fields['.ep-poster'].value, 'https://old/cover');
+  assert.equal(rows[2].fields['.ep-poster'].value, 'https://old/cover');
+  assert.equal(rows[3].fields['.ep-poster'].value, '');
+  assert.deepEqual({updated: result.updated, missing: result.missing, failures: result.failures},
+    {updated: 1, missing: 2, failures: []});
 });
 
 test('network errors or malformed season responses never erase artwork', async () => {

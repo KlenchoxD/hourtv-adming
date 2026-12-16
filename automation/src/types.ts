@@ -51,6 +51,7 @@ export interface Catalog {
   version: number;
   movies: CatalogMovie[];
   series: unknown[];
+  [extra: string]: unknown;
 }
 
 // ---- TMDB ----
@@ -192,6 +193,7 @@ export interface AutomationReport {
   moviesDiscarded: number;
   moviesAdded: number;
   moviesEnriched: number;
+  episodeArtwork: { updated: number; preserved: number; missing: number; review: number; errors: number };
   duplicates: number;
   tmdbErrors: number;
   providerErrors: number;
@@ -203,6 +205,7 @@ export interface AutomationReport {
 export interface AutomationState {
   lastRunAt: string;
   lastRunStatus: "ok" | "error";
+  episodeArtworkLastCheckedAt?: string;
   tmdbIdsReviewed: number[];
   tmdbIdsPublished: number[];
   totalMoviesInCatalog: number;

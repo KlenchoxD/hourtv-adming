@@ -588,12 +588,13 @@ class Anime1vService {
       final number = epMap['number']?.toString().trim();
       final rawTitle = _cleanText(epMap['title']);
       final epName = _formatEpisodeName(rawTitle, number, i + 1);
+      final still = _cleanMediaUrl(epMap['still']);
       episodes.add(
         Channel(
           name: epName,
           url: encodeEpisodeTicketUrl(epUrl),
-          logo: cover,
-          backdrop: backdrop,
+          logo: still ?? cover,
+          backdrop: still ?? backdrop,
           group: 'T1',
           category: sourceHostTag,
           genre: genreText,

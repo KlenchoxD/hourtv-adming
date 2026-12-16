@@ -5,6 +5,7 @@
 const net = require("node:net");
 const AnimeMetadata = require("../anime-metadata");
 const { createAnimeOverridesLoader } = require("../lib/anime-overrides");
+const { createAnimeEpisodeArtwork } = require("../lib/anime-tmdb-artwork");
 const {
   AUTHOR_HEADER_NAME,
   AUTHOR_HEADER_VALUE,
@@ -134,9 +135,13 @@ function createHandler({
   loadOverrides = async () => ({}),
 } = {}) {
   logAttributionOnce();
+  const enrichEpisodeArtwork = createAnimeEpisodeArtwork({ env, fetchImpl });
   async function withMetadata(result,infoUrl){
     const [data,overrides]=await Promise.all([result,loadOverrides()]);
-    return AnimeMetadata.apply(data,overrides,infoUrl);
+    if (!infoUrl) return AnimeMetadata.apply(data,overrides,infoUrl);
+    const patch = overrides[AnimeMetadata.key(data?.data?.url)] ?? overrides[AnimeMetadata.key(infoUrl)];
+    const enriched = await enrichEpisodeArtwork(data, patch?.title);
+    return AnimeMetadata.apply(enriched,overrides,infoUrl);
   }
 
   return async function animeHandler(req, res) {

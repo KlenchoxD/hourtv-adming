@@ -4,6 +4,8 @@ import {
   CONTENT_PROVIDER_API_KEY,
   CONTENT_PROVIDER_API_URL,
   OWN_CATALOG_URL,
+  EPISODE_SNAPSHOT_PATH,
+  TMDB_API_KEY,
   REPORT_PATH,
   STATE_PATH,
   loadRules,
@@ -15,12 +17,14 @@ import {
   currentFeaturedCount,
   enrichMissingFields,
   findExistingMovie,
+  isDuplicate,
   readCatalog,
   readJsonSafe,
   writeCatalog,
   writeJson,
 } from "./catalog.js";
 import { logger } from "./logger.js";
+import { createEpisodeArtworkEnricher } from "./episode-artwork.js";
 import { HttpProvider } from "./providers/http-provider.js";
 import { OwnCatalogProvider } from "./providers/own-catalog-provider.js";
 import { discoverRecentMovies, popularMovies, buildNormalizedMovie, summaryFromId } from "./tmdb.js";
@@ -88,6 +92,7 @@ async function main() {
     moviesDiscarded: 0,
     moviesAdded: 0,
     moviesEnriched: 0,
+    episodeArtwork: { updated: 0, preserved: 0, missing: 0, review: 0, errors: 0 },
     duplicates: 0,
     tmdbErrors: 0,
     providerErrors: 0,
@@ -190,10 +195,12 @@ async function main() {
       skip({ tmdbId: summary.id, title: summary.title, reason: "Contenido adulto excluido por reglas" });
       continue;
     }
-    const existing = findExistingMovie(catalog, summary.id, summary.title, (summary.release_date || "").slice(0, 4));
-    if (existing) {
+    const year = (summary.release_date || "").slice(0, 4);
+    const existing = findExistingMovie(catalog, summary.id, summary.title, year, summary.original_title);
+    if (existing || isDuplicate(catalog, summary.id, summary.title, year, summary.original_title)) {
       report.duplicates++;
-      if (rules.enrichExistingMovies) duplicateCandidates.push(candidate);
+      if (existing && rules.enrichExistingMovies) duplicateCandidates.push(candidate);
+      if (!existing) skip({ tmdbId: summary.id, title: summary.title, reason: "Alias ambiguo en el catálogo" });
       continue;
     }
     preFiltered.push(candidate);
@@ -215,7 +222,7 @@ async function main() {
     });
     for (const fresh of enrichedList) {
       if (!fresh) continue;
-      const existing = findExistingMovie(catalog, fresh.tmdbId, fresh.title, fresh.year);
+      const existing = findExistingMovie(catalog, fresh.tmdbId, fresh.title, fresh.year, fresh.originalTitle);
       if (!existing) continue;
       const filled = enrichMissingFields(existing, {
         plot: fresh.plot || undefined,
@@ -367,8 +374,33 @@ async function main() {
     });
   }
 
+  // Las imágenes de los episodios se completan también en ejecuciones sin estrenos.
+  const fillEpisodeArtwork = createEpisodeArtworkEnricher();
+  let episodesChanged = false;
+  const artworkState = await readJsonSafe<Pick<AutomationState, "episodeArtworkLastCheckedAt">>(STATE_PATH, {});
+  let episodeArtworkLastCheckedAt = artworkState.episodeArtworkLastCheckedAt;
+  const lastArtworkCheck = Date.parse(episodeArtworkLastCheckedAt ?? "");
+  const artworkDue = !Number.isFinite(lastArtworkCheck) || Date.now() - lastArtworkCheck >= 86_400_000;
+  if (TMDB_API_KEY && (artworkDue || runOptions.forceRefresh || runOptions.dryRun)) {
+    report.episodeArtwork = await fillEpisodeArtwork(catalog.series);
+    episodesChanged = report.episodeArtwork.updated > 0;
+    if (EPISODE_SNAPSHOT_PATH && EPISODE_SNAPSHOT_PATH !== CATALOG_PATH) {
+      const snapshot = await readCatalog(EPISODE_SNAPSHOT_PATH);
+      const snapshotReport = await fillEpisodeArtwork(snapshot.series);
+      if (!runOptions.dryRun && snapshotReport.updated > 0) {
+        await writeCatalog(EPISODE_SNAPSHOT_PATH, snapshot);
+      }
+      for (const key of Object.keys(snapshotReport) as (keyof typeof snapshotReport)[]) {
+        report.episodeArtwork[key] += snapshotReport[key];
+      }
+    }
+    if (!runOptions.dryRun && report.episodeArtwork.errors === 0) {
+      episodeArtworkLastCheckedAt = new Date().toISOString();
+    }
+  }
+
   // 7. Escritura del catálogo (si no es dry-run y hubo cambios).
-  const changed = catalog.movies.length !== initialMovieCount || enrichedCount > 0;
+  const changed = catalog.movies.length !== initialMovieCount || enrichedCount > 0 || episodesChanged;
   if (!runOptions.dryRun && changed) {
     await writeCatalog(CATALOG_PATH, catalog);
     logger.info(`catalog.json actualizado: ${initialMovieCount} -> ${catalog.movies.length} películas`);
@@ -385,6 +417,7 @@ async function main() {
   const state: AutomationState = {
     lastRunAt: new Date().toISOString(),
     lastRunStatus: "ok",
+    episodeArtworkLastCheckedAt,
     tmdbIdsReviewed: Array.from(tmdbIdsReviewed),
     tmdbIdsPublished: report.addedTitles.length
       ? catalog.movies.slice(-report.moviesAdded).map((m) => Number(m.tmdbId)).filter((n) => !Number.isNaN(n))
@@ -401,6 +434,7 @@ async function main() {
     encontradas: report.moviesFound,
     añadidas: report.moviesAdded,
     enriquecidas: report.moviesEnriched,
+    miniaturasEpisodios: report.episodeArtwork,
     descartadas: report.moviesDiscarded,
     duplicados: report.duplicates,
     erroresTmdb: report.tmdbErrors,

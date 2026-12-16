@@ -1967,7 +1967,7 @@ async function refreshEpisodeArtwork(snapshot){
   try{
     const result=await EpisodeArtwork.refresh(root,number=>tmdbApi('action=season&id='+encodeURIComponent(id)+'&season='+number),isCurrent,snapshot);
     if(!isCurrent())return;
-    state.textContent=result.updated+' miniaturas actualizadas · '+result.cleared+' sin imagen (anterior eliminada)'+
+    state.textContent=result.updated+' miniaturas actualizadas · '+result.missing+' sin miniatura disponible en TMDB'+
       (result.skipped?' · '+result.skipped+' sin coincidencia o editadas: revisar':'')+
       (result.failures.length?' · No se pudieron consultar las temporadas '+result.failures.map(f=>f.season).join(', ')+': se conservaron sus imágenes.':'')+
       ' Guarda y publica para aplicar los cambios.';
