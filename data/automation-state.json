@@ -1,27 +1,27 @@
 {
-  "lastRunAt": "2026-12-16T03:28:55.139Z",
+  "lastRunAt": "2026-12-16T14:44:45.644Z",
   "lastRunStatus": "ok",
   "tmdbIdsReviewed": [
     1003596,
     1400940,
     1300968,
-    1437511,
     791523,
+    1437511,
+    1286656,
     1423191,
     1562642,
     1153576,
     1263337,
-    1058424,
     656908,
+    299534,
+    1381071,
     1538497,
     671,
-    1381071,
+    1058424,
     1255833,
-    299534,
     1567605,
+    1422041,
     1248832,
-    1400336,
-    1400837,
     1584720,
     1170608,
     969681,
@@ -32,11 +32,11 @@
     771,
     1623160,
     693134,
-    1137888,
     1653298,
     1402181,
     755898,
     438631,
+    1137888,
     1335666,
     1083381
   ],
@@ -60,13 +60,18 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 791523,
+      "title": "Wildwood: El Bosque Salvaje",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1437511,
       "title": "Cómo robar un banco",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 791523,
-      "title": "Wildwood: El Bosque Salvaje",
+      "tmdbId": 1286656,
+      "title": "Yo soy Rocky",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -90,13 +95,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1058424,
-      "title": "Hope",
+      "tmdbId": 656908,
+      "title": "Ramayana: El Nacimiento de una Leyenda",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 656908,
-      "title": "Ramayana: El Nacimiento de una Leyenda",
+      "tmdbId": 1381071,
+      "title": "Godzilla Minus Zero",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -110,8 +115,8 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1381071,
-      "title": "Godzilla Minus Zero",
+      "tmdbId": 1058424,
+      "title": "Hope",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -125,18 +130,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1422041,
+      "title": "La bola negra",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1248832,
       "title": "Digger",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1400336,
-      "title": "Ahora los suegros son ellos",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1400837,
-      "title": "La otra madre",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -175,11 +175,6 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1137888,
-      "title": "En busca del saco mágico",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1653298,
       "title": "ประเสริฐ",
       "reason": "Rating 2 por debajo del mínimo (5.5)"
@@ -187,11 +182,16 @@
     {
       "tmdbId": 1402181,
       "title": "La escena del crimen",
-      "reason": "Votos 44 por debajo del mínimo (50)"
+      "reason": "Votos 45 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 438631,
       "title": "Dune",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1137888,
+      "title": "En busca del saco mágico",
       "reason": "Sin fuente autorizada configurada"
     }
   ]
