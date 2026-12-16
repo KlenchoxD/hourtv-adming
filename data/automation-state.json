@@ -1,43 +1,42 @@
 {
-  "lastRunAt": "2026-12-15T07:57:43.405Z",
+  "lastRunAt": "2026-12-16T03:28:55.139Z",
   "lastRunStatus": "ok",
   "tmdbIdsReviewed": [
+    1003596,
     1400940,
     1300968,
     1437511,
     791523,
     1423191,
-    1153576,
     1562642,
+    1153576,
     1263337,
-    1255833,
     1058424,
-    671,
-    1381071,
     656908,
     1538497,
+    671,
+    1381071,
+    1255833,
     299534,
     1567605,
-    1422041,
-    1400837,
-    1400336,
     1248832,
+    1400336,
+    1400837,
     1584720,
-    1003596,
     1170608,
-    1368337,
     969681,
     1515392,
+    1368337,
     1301248,
     1481600,
     771,
-    1137888,
-    1402181,
     1623160,
     693134,
-    755898,
+    1137888,
     1653298,
-    1765072,
+    1402181,
+    755898,
+    438631,
     1335666,
     1083381
   ],
@@ -45,6 +44,11 @@
   "totalMoviesInCatalog": 214,
   "errorsSummary": [],
   "skipped": [
+    {
+      "tmdbId": 1003596,
+      "title": "Vengadores: Doomsday",
+      "reason": "Sin fuente autorizada configurada"
+    },
     {
       "tmdbId": 1400940,
       "title": "Clayface",
@@ -71,13 +75,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1153576,
-      "title": "Street Fighter",
+      "tmdbId": 1562642,
+      "title": "El Ángel Guardián",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1562642,
-      "title": "El Ángel Guardián",
+      "tmdbId": 1153576,
+      "title": "Street Fighter",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -86,23 +90,8 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1255833,
-      "title": "Whalefall",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1058424,
       "title": "Hope",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 671,
-      "title": "Harry Potter y la piedra filosofal",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1381071,
-      "title": "Godzilla Minus Zero",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -116,23 +105,23 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 671,
+      "title": "Harry Potter y la piedra filosofal",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1381071,
+      "title": "Godzilla Minus Zero",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1255833,
+      "title": "Whalefall",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1567605,
       "title": "Scrooge y los fantasmas de la Navidad",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1422041,
-      "title": "La bola negra",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1400837,
-      "title": "La otra madre",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1400336,
-      "title": "Ahora los suegros son ellos",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -141,19 +130,24 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1400336,
+      "title": "Ahora los suegros son ellos",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1400837,
+      "title": "La otra madre",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1584720,
       "title": "Recep İvedik 8 - Bölüm 1: Veresiye",
       "reason": "Rating 5.1 por debajo del mínimo (5.5)"
     },
     {
-      "tmdbId": 1003596,
-      "title": "Vengadores: Doomsday",
-      "reason": "Votos 42 por debajo del mínimo (50)"
-    },
-    {
       "tmdbId": 1170608,
       "title": "Dune: Parte tres",
-      "reason": "Rating 5.4 por debajo del mínimo (5.5)"
+      "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 1515392,
@@ -176,18 +170,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1137888,
-      "title": "En busca del saco mágico",
+      "tmdbId": 1623160,
+      "title": "En nombre de otro",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1402181,
-      "title": "La escena del crimen",
-      "reason": "Votos 43 por debajo del mínimo (50)"
-    },
-    {
-      "tmdbId": 1623160,
-      "title": "En nombre de otro",
+      "tmdbId": 1137888,
+      "title": "En busca del saco mágico",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -196,8 +185,13 @@
       "reason": "Rating 2 por debajo del mínimo (5.5)"
     },
     {
-      "tmdbId": 1765072,
-      "title": "Puedes verlo todo",
+      "tmdbId": 1402181,
+      "title": "La escena del crimen",
+      "reason": "Votos 44 por debajo del mínimo (50)"
+    },
+    {
+      "tmdbId": 438631,
+      "title": "Dune",
       "reason": "Sin fuente autorizada configurada"
     }
   ]
