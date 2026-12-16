@@ -1,11 +1,18 @@
 {
-  "generatedAt": "2026-12-16T14:44:41.741Z",
-  "durationMs": 3908,
+  "generatedAt": "2026-12-16T19:00:34.480Z",
+  "durationMs": 9150,
   "dryRun": false,
   "moviesFound": 37,
   "moviesDiscarded": 30,
   "moviesAdded": 0,
   "moviesEnriched": 0,
+  "episodeArtwork": {
+    "updated": 271,
+    "preserved": 3,
+    "missing": 0,
+    "review": 225,
+    "errors": 0
+  },
   "duplicates": 7,
   "tmdbErrors": 0,
   "providerErrors": 0,
@@ -15,152 +22,152 @@
     {
       "tmdbId": 1003596,
       "title": "Vengadores: Doomsday",
-      "reason": "Sin fuente autorizada configurada"
+      "reason": "Límite de incorporaciones por ejecución alcanzado"
     },
     {
       "tmdbId": 1400940,
       "title": "Clayface",
-      "reason": "Sin fuente autorizada configurada"
+      "reason": "Límite de incorporaciones por ejecución alcanzado"
     },
     {
       "tmdbId": 1300968,
       "title": "Los juegos del hambre: Amanecer en la cosecha",
-      "reason": "Sin fuente autorizada configurada"
+      "reason": "Límite de incorporaciones por ejecución alcanzado"
     },
     {
       "tmdbId": 791523,
       "title": "Wildwood: El Bosque Salvaje",
-      "reason": "Sin fuente autorizada configurada"
+      "reason": "Límite de incorporaciones por ejecución alcanzado"
     },
     {
       "tmdbId": 1437511,
       "title": "Cómo robar un banco",
-      "reason": "Sin fuente autorizada configurada"
+      "reason": "Límite de incorporaciones por ejecución alcanzado"
     },
     {
       "tmdbId": 1286656,
       "title": "Yo soy Rocky",
-      "reason": "Sin fuente autorizada configurada"
+      "reason": "Límite de incorporaciones por ejecución alcanzado"
     },
     {
       "tmdbId": 1423191,
       "title": "Resident Evil",
-      "reason": "Sin fuente autorizada configurada"
+      "reason": "Límite de incorporaciones por ejecución alcanzado"
     },
     {
       "tmdbId": 1562642,
       "title": "El Ángel Guardián",
-      "reason": "Sin fuente autorizada configurada"
+      "reason": "Límite de incorporaciones por ejecución alcanzado"
     },
     {
       "tmdbId": 1153576,
       "title": "Street Fighter",
-      "reason": "Sin fuente autorizada configurada"
+      "reason": "Límite de incorporaciones por ejecución alcanzado"
     },
     {
       "tmdbId": 1263337,
       "title": "En el corazón de la bestia",
-      "reason": "Sin fuente autorizada configurada"
+      "reason": "Límite de incorporaciones por ejecución alcanzado"
     },
     {
       "tmdbId": 656908,
       "title": "Ramayana: El Nacimiento de una Leyenda",
-      "reason": "Sin fuente autorizada configurada"
+      "reason": "Límite de incorporaciones por ejecución alcanzado"
     },
     {
       "tmdbId": 1381071,
       "title": "Godzilla Minus Zero",
-      "reason": "Sin fuente autorizada configurada"
+      "reason": "Límite de incorporaciones por ejecución alcanzado"
     },
     {
       "tmdbId": 1538497,
       "title": "Hechizo: Bienvenidos a Hexe",
-      "reason": "Sin fuente autorizada configurada"
+      "reason": "Límite de incorporaciones por ejecución alcanzado"
     },
     {
       "tmdbId": 671,
       "title": "Harry Potter y la piedra filosofal",
-      "reason": "Sin fuente autorizada configurada"
+      "reason": "Límite de incorporaciones por ejecución alcanzado"
     },
     {
       "tmdbId": 1058424,
       "title": "Hope",
-      "reason": "Sin fuente autorizada configurada"
+      "reason": "Límite de incorporaciones por ejecución alcanzado"
     },
     {
       "tmdbId": 1255833,
       "title": "Whalefall",
-      "reason": "Sin fuente autorizada configurada"
+      "reason": "Límite de incorporaciones por ejecución alcanzado"
     },
     {
       "tmdbId": 1567605,
       "title": "Scrooge y los fantasmas de la Navidad",
-      "reason": "Sin fuente autorizada configurada"
+      "reason": "Límite de incorporaciones por ejecución alcanzado"
     },
     {
       "tmdbId": 1422041,
       "title": "La bola negra",
-      "reason": "Sin fuente autorizada configurada"
+      "reason": "Límite de incorporaciones por ejecución alcanzado"
     },
     {
       "tmdbId": 1248832,
       "title": "Digger",
-      "reason": "Sin fuente autorizada configurada"
+      "reason": "Límite de incorporaciones por ejecución alcanzado"
     },
     {
       "tmdbId": 1584720,
       "title": "Recep İvedik 8 - Bölüm 1: Veresiye",
-      "reason": "Rating 5.1 por debajo del mínimo (5.5)"
+      "reason": "Límite de incorporaciones por ejecución alcanzado"
     },
     {
       "tmdbId": 1170608,
       "title": "Dune: Parte tres",
-      "reason": "Sin fuente autorizada configurada"
+      "reason": "Límite de incorporaciones por ejecución alcanzado"
     },
     {
       "tmdbId": 1515392,
       "title": "Un mal día",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1301248,
-      "title": "2 Aile Arasında",
-      "reason": "Votos 11 por debajo del mínimo (50)"
-    },
-    {
-      "tmdbId": 1481600,
-      "title": "Sárkányok Kabul felett",
-      "reason": "Votos 12 por debajo del mínimo (50)"
-    },
-    {
-      "tmdbId": 771,
-      "title": "Solo en casa",
-      "reason": "Sin fuente autorizada configurada"
+      "reason": "Límite de incorporaciones por ejecución alcanzado"
     },
     {
       "tmdbId": 1623160,
       "title": "En nombre de otro",
-      "reason": "Sin fuente autorizada configurada"
+      "reason": "Límite de incorporaciones por ejecución alcanzado"
     },
     {
-      "tmdbId": 1653298,
-      "title": "ประเสริฐ",
-      "reason": "Rating 2 por debajo del mínimo (5.5)"
+      "tmdbId": 771,
+      "title": "Solo en casa",
+      "reason": "Límite de incorporaciones por ejecución alcanzado"
     },
     {
-      "tmdbId": 1402181,
-      "title": "La escena del crimen",
-      "reason": "Votos 45 por debajo del mínimo (50)"
+      "tmdbId": 1481600,
+      "title": "Sárkányok Kabul felett",
+      "reason": "Límite de incorporaciones por ejecución alcanzado"
+    },
+    {
+      "tmdbId": 1301248,
+      "title": "2 Aile Arasında",
+      "reason": "Límite de incorporaciones por ejecución alcanzado"
     },
     {
       "tmdbId": 438631,
       "title": "Dune",
-      "reason": "Sin fuente autorizada configurada"
+      "reason": "Límite de incorporaciones por ejecución alcanzado"
     },
     {
       "tmdbId": 1137888,
       "title": "En busca del saco mágico",
-      "reason": "Sin fuente autorizada configurada"
+      "reason": "Límite de incorporaciones por ejecución alcanzado"
+    },
+    {
+      "tmdbId": 1653298,
+      "title": "ประเสริฐ",
+      "reason": "Límite de incorporaciones por ejecución alcanzado"
+    },
+    {
+      "tmdbId": 1402181,
+      "title": "La escena del crimen",
+      "reason": "Límite de incorporaciones por ejecución alcanzado"
     }
   ]
 }
