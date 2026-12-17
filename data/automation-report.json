@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-17T02:37:55.088Z",
-  "durationMs": 3208,
+  "generatedAt": "2026-12-17T08:52:29.537Z",
+  "durationMs": 3253,
   "dryRun": false,
-  "moviesFound": 36,
-  "moviesDiscarded": 29,
+  "moviesFound": 35,
+  "moviesDiscarded": 28,
   "moviesAdded": 0,
   "moviesEnriched": 0,
   "episodeArtwork": {
@@ -137,12 +137,12 @@
     {
       "tmdbId": 1481600,
       "title": "Sárkányok Kabul felett",
-      "reason": "Votos 13 por debajo del mínimo (50)"
+      "reason": "Votos 14 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1301248,
       "title": "2 Aile Arasında",
-      "reason": "Votos 12 por debajo del mínimo (50)"
+      "reason": "Votos 13 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 438631,
@@ -158,11 +158,6 @@
       "tmdbId": 1653298,
       "title": "ประเสริฐ",
       "reason": "Rating 2 por debajo del mínimo (5.5)"
-    },
-    {
-      "tmdbId": 1402181,
-      "title": "La escena del crimen",
-      "reason": "Votos 47 por debajo del mínimo (50)"
     }
   ]
 }
