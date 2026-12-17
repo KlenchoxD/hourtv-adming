@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-16T22:22:56.354Z",
-  "durationMs": 2347,
+  "generatedAt": "2026-12-17T02:37:55.088Z",
+  "durationMs": 3208,
   "dryRun": false,
-  "moviesFound": 37,
-  "moviesDiscarded": 30,
+  "moviesFound": 36,
+  "moviesDiscarded": 29,
   "moviesAdded": 0,
   "moviesEnriched": 0,
   "episodeArtwork": {
@@ -25,6 +25,11 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1170608,
+      "title": "Dune: Parte tres",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1400940,
       "title": "Clayface",
       "reason": "Sin fuente autorizada configurada"
@@ -35,13 +40,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 791523,
-      "title": "Wildwood: El Bosque Salvaje",
+      "tmdbId": 1437511,
+      "title": "Cómo robar un banco",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1437511,
-      "title": "Cómo robar un banco",
+      "tmdbId": 791523,
+      "title": "Wildwood: El Bosque Salvaje",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -110,19 +115,9 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1248832,
-      "title": "Digger",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1584720,
       "title": "Recep İvedik 8 - Bölüm 1: Veresiye",
-      "reason": "Rating 5.1 por debajo del mínimo (5.5)"
-    },
-    {
-      "tmdbId": 1170608,
-      "title": "Dune: Parte tres",
-      "reason": "Sin fuente autorizada configurada"
+      "reason": "Rating 5.3 por debajo del mínimo (5.5)"
     },
     {
       "tmdbId": 1515392,

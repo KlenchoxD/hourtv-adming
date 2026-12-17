@@ -1,13 +1,14 @@
 {
-  "lastRunAt": "2026-12-16T22:22:58.697Z",
+  "lastRunAt": "2026-12-17T02:37:58.292Z",
   "lastRunStatus": "ok",
   "episodeArtworkLastCheckedAt": "2026-12-16T19:00:43.625Z",
   "tmdbIdsReviewed": [
     1003596,
+    1170608,
     1400940,
     1300968,
-    791523,
     1437511,
+    791523,
     1286656,
     1423191,
     1562642,
@@ -22,9 +23,7 @@
     1255833,
     1567605,
     1422041,
-    1248832,
     1584720,
-    1170608,
     969681,
     1515392,
     1623160,
@@ -51,6 +50,11 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1170608,
+      "title": "Dune: Parte tres",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1400940,
       "title": "Clayface",
       "reason": "Sin fuente autorizada configurada"
@@ -61,13 +65,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 791523,
-      "title": "Wildwood: El Bosque Salvaje",
+      "tmdbId": 1437511,
+      "title": "Cómo robar un banco",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1437511,
-      "title": "Cómo robar un banco",
+      "tmdbId": 791523,
+      "title": "Wildwood: El Bosque Salvaje",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -136,19 +140,9 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1248832,
-      "title": "Digger",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1584720,
       "title": "Recep İvedik 8 - Bölüm 1: Veresiye",
-      "reason": "Rating 5.1 por debajo del mínimo (5.5)"
-    },
-    {
-      "tmdbId": 1170608,
-      "title": "Dune: Parte tres",
-      "reason": "Sin fuente autorizada configurada"
+      "reason": "Rating 5.3 por debajo del mínimo (5.5)"
     },
     {
       "tmdbId": 1515392,
