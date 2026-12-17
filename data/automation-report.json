@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-17T08:52:29.537Z",
-  "durationMs": 3253,
+  "generatedAt": "2026-12-17T15:31:16.691Z",
+  "durationMs": 3358,
   "dryRun": false,
   "moviesFound": 35,
   "moviesDiscarded": 28,
@@ -137,7 +137,7 @@
     {
       "tmdbId": 1481600,
       "title": "Sárkányok Kabul felett",
-      "reason": "Votos 14 por debajo del mínimo (50)"
+      "reason": "Votos 15 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1301248,
