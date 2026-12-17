@@ -1,25 +1,25 @@
 {
-  "lastRunAt": "2026-12-17T15:31:20.044Z",
+  "lastRunAt": "2026-12-17T19:57:53.667Z",
   "lastRunStatus": "ok",
-  "episodeArtworkLastCheckedAt": "2026-12-16T19:00:43.625Z",
+  "episodeArtworkLastCheckedAt": "2026-12-17T19:57:53.666Z",
   "tmdbIdsReviewed": [
     1003596,
     1170608,
     1400940,
     1300968,
-    1437511,
     791523,
     1286656,
+    1437511,
     1423191,
     1562642,
     1153576,
-    1263337,
-    656908,
     299534,
-    1381071,
-    1538497,
+    656908,
+    1263337,
     671,
     1058424,
+    1538497,
+    1381071,
     1255833,
     1567605,
     1422041,
@@ -29,13 +29,13 @@
     1623160,
     1368337,
     771,
-    1481600,
     693134,
-    1301248,
     438631,
+    1481600,
     755898,
+    1301248,
+    157336,
     1137888,
-    1653298,
     1335666,
     1083381
   ],
@@ -64,11 +64,6 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1437511,
-      "title": "Cómo robar un banco",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 791523,
       "title": "Wildwood: El Bosque Salvaje",
       "reason": "Sin fuente autorizada configurada"
@@ -76,6 +71,11 @@
     {
       "tmdbId": 1286656,
       "title": "Yo soy Rocky",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1437511,
+      "title": "Cómo robar un banco",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -94,23 +94,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1263337,
-      "title": "En el corazón de la bestia",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 656908,
       "title": "Ramayana: El Nacimiento de una Leyenda",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1381071,
-      "title": "Godzilla Minus Zero",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1538497,
-      "title": "Hechizo: Bienvenidos a Hexe",
+      "tmdbId": 1263337,
+      "title": "En el corazón de la bestia",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -121,6 +111,16 @@
     {
       "tmdbId": 1058424,
       "title": "Hope",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1538497,
+      "title": "Hechizo: Bienvenidos a Hexe",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1381071,
+      "title": "Godzilla Minus Zero",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -159,6 +159,11 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 438631,
+      "title": "Dune",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1481600,
       "title": "Sárkányok Kabul felett",
       "reason": "Votos 15 por debajo del mínimo (50)"
@@ -169,19 +174,14 @@
       "reason": "Votos 13 por debajo del mínimo (50)"
     },
     {
-      "tmdbId": 438631,
-      "title": "Dune",
+      "tmdbId": 157336,
+      "title": "Interstellar",
       "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 1137888,
       "title": "En busca del saco mágico",
       "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1653298,
-      "title": "ประเสริฐ",
-      "reason": "Rating 2 por debajo del mínimo (5.5)"
     }
   ]
 }

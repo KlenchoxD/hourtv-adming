@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-17T15:31:16.691Z",
-  "durationMs": 3358,
+  "generatedAt": "2026-12-17T19:57:51.465Z",
+  "durationMs": 2205,
   "dryRun": false,
   "moviesFound": 35,
   "moviesDiscarded": 28,
@@ -8,9 +8,9 @@
   "moviesEnriched": 0,
   "episodeArtwork": {
     "updated": 0,
-    "preserved": 0,
+    "preserved": 491,
     "missing": 0,
-    "review": 0,
+    "review": 8,
     "errors": 0
   },
   "duplicates": 7,
@@ -40,11 +40,6 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1437511,
-      "title": "Cómo robar un banco",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 791523,
       "title": "Wildwood: El Bosque Salvaje",
       "reason": "Sin fuente autorizada configurada"
@@ -52,6 +47,11 @@
     {
       "tmdbId": 1286656,
       "title": "Yo soy Rocky",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1437511,
+      "title": "Cómo robar un banco",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -70,23 +70,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1263337,
-      "title": "En el corazón de la bestia",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 656908,
       "title": "Ramayana: El Nacimiento de una Leyenda",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1381071,
-      "title": "Godzilla Minus Zero",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1538497,
-      "title": "Hechizo: Bienvenidos a Hexe",
+      "tmdbId": 1263337,
+      "title": "En el corazón de la bestia",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -97,6 +87,16 @@
     {
       "tmdbId": 1058424,
       "title": "Hope",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1538497,
+      "title": "Hechizo: Bienvenidos a Hexe",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1381071,
+      "title": "Godzilla Minus Zero",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -135,6 +135,11 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 438631,
+      "title": "Dune",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1481600,
       "title": "Sárkányok Kabul felett",
       "reason": "Votos 15 por debajo del mínimo (50)"
@@ -145,19 +150,14 @@
       "reason": "Votos 13 por debajo del mínimo (50)"
     },
     {
-      "tmdbId": 438631,
-      "title": "Dune",
+      "tmdbId": 157336,
+      "title": "Interstellar",
       "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 1137888,
       "title": "En busca del saco mágico",
       "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1653298,
-      "title": "ประเสริฐ",
-      "reason": "Rating 2 por debajo del mínimo (5.5)"
     }
   ]
 }
