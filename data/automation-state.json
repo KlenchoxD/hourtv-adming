@@ -1,28 +1,28 @@
 {
-  "lastRunAt": "2026-12-18T08:46:00.845Z",
+  "lastRunAt": "2026-12-18T15:30:59.073Z",
   "lastRunStatus": "ok",
   "episodeArtworkLastCheckedAt": "2026-12-17T19:57:53.666Z",
   "tmdbIdsReviewed": [
     1003596,
     1170608,
-    1400940,
     1300968,
+    1400940,
     656908,
     1286656,
     791523,
-    1437511,
     1423191,
+    1437511,
+    299534,
     1562642,
     1153576,
-    299534,
     1263337,
     671,
     1058424,
     1538497,
     1381071,
-    1255833,
     1567605,
     1422041,
+    1255833,
     1584720,
     969681,
     1515392,
@@ -53,13 +53,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1400940,
-      "title": "Clayface",
+      "tmdbId": 1300968,
+      "title": "Los juegos del hambre: Amanecer en la cosecha",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1300968,
-      "title": "Los juegos del hambre: Amanecer en la cosecha",
+      "tmdbId": 1400940,
+      "title": "Clayface",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -78,13 +78,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1437511,
-      "title": "Cómo robar un banco",
+      "tmdbId": 1423191,
+      "title": "Resident Evil",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1423191,
-      "title": "Resident Evil",
+      "tmdbId": 1437511,
+      "title": "Cómo robar un banco",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -123,11 +123,6 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1255833,
-      "title": "Whalefall",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1567605,
       "title": "Scrooge y los fantasmas de la Navidad",
       "reason": "Sin fuente autorizada configurada"
@@ -135,6 +130,11 @@
     {
       "tmdbId": 1422041,
       "title": "La bola negra",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1255833,
+      "title": "Whalefall",
       "reason": "Sin fuente autorizada configurada"
     },
     {
