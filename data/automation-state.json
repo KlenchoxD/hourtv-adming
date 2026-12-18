@@ -1,7 +1,7 @@
 {
-  "lastRunAt": "2026-12-18T15:30:59.073Z",
+  "lastRunAt": "2026-12-18T20:01:48.757Z",
   "lastRunStatus": "ok",
-  "episodeArtworkLastCheckedAt": "2026-12-17T19:57:53.666Z",
+  "episodeArtworkLastCheckedAt": "2026-12-18T20:01:48.757Z",
   "tmdbIdsReviewed": [
     1003596,
     1170608,
@@ -25,16 +25,17 @@
     1255833,
     1584720,
     969681,
-    1515392,
     1623160,
+    1515392,
     1368337,
     771,
     693134,
     438631,
-    1481600,
     755898,
-    1301248,
+    299536,
+    1481600,
     157336,
+    1301248,
     1335666,
     1083381
   ],
@@ -143,13 +144,13 @@
       "reason": "Rating 5.3 por debajo del mínimo (5.5)"
     },
     {
-      "tmdbId": 1515392,
-      "title": "Un mal día",
+      "tmdbId": 1623160,
+      "title": "En nombre de otro",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1623160,
-      "title": "En nombre de otro",
+      "tmdbId": 1515392,
+      "title": "Un mal día",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -163,19 +164,24 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 299536,
+      "title": "Vengadores: Infinity War",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1481600,
       "title": "Sárkányok Kabul felett",
       "reason": "Votos 15 por debajo del mínimo (50)"
     },
     {
-      "tmdbId": 1301248,
-      "title": "2 Aile Arasında",
-      "reason": "Votos 13 por debajo del mínimo (50)"
-    },
-    {
       "tmdbId": 157336,
       "title": "Interstellar",
       "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1301248,
+      "title": "2 Aile Arasında",
+      "reason": "Votos 13 por debajo del mínimo (50)"
     }
   ]
 }

@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-18T15:30:56.223Z",
-  "durationMs": 2856,
+  "generatedAt": "2026-12-18T20:01:45.752Z",
+  "durationMs": 3009,
   "dryRun": false,
-  "moviesFound": 34,
-  "moviesDiscarded": 27,
+  "moviesFound": 35,
+  "moviesDiscarded": 28,
   "moviesAdded": 0,
   "moviesEnriched": 0,
   "episodeArtwork": {
     "updated": 0,
-    "preserved": 0,
+    "preserved": 491,
     "missing": 0,
-    "review": 0,
+    "review": 8,
     "errors": 0
   },
   "duplicates": 7,
@@ -120,13 +120,13 @@
       "reason": "Rating 5.3 por debajo del mínimo (5.5)"
     },
     {
-      "tmdbId": 1515392,
-      "title": "Un mal día",
+      "tmdbId": 1623160,
+      "title": "En nombre de otro",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1623160,
-      "title": "En nombre de otro",
+      "tmdbId": 1515392,
+      "title": "Un mal día",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -140,19 +140,24 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 299536,
+      "title": "Vengadores: Infinity War",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1481600,
       "title": "Sárkányok Kabul felett",
       "reason": "Votos 15 por debajo del mínimo (50)"
     },
     {
-      "tmdbId": 1301248,
-      "title": "2 Aile Arasında",
-      "reason": "Votos 13 por debajo del mínimo (50)"
-    },
-    {
       "tmdbId": 157336,
       "title": "Interstellar",
       "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1301248,
+      "title": "2 Aile Arasında",
+      "reason": "Votos 13 por debajo del mínimo (50)"
     }
   ]
 }
