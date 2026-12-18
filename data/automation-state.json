@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-12-17T23:21:23.466Z",
+  "lastRunAt": "2026-12-18T02:32:51.003Z",
   "lastRunStatus": "ok",
   "episodeArtworkLastCheckedAt": "2026-12-17T19:57:53.666Z",
   "tmdbIdsReviewed": [
@@ -7,6 +7,7 @@
     1170608,
     1400940,
     1300968,
+    656908,
     791523,
     1286656,
     1437511,
@@ -14,7 +15,6 @@
     1562642,
     1153576,
     299534,
-    656908,
     1263337,
     671,
     1058424,
@@ -64,6 +64,11 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 656908,
+      "title": "Ramayana: El Nacimiento de una Leyenda",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 791523,
       "title": "Wildwood: El Bosque Salvaje",
       "reason": "Sin fuente autorizada configurada"
@@ -91,11 +96,6 @@
     {
       "tmdbId": 1153576,
       "title": "Street Fighter",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 656908,
-      "title": "Ramayana: El Nacimiento de una Leyenda",
       "reason": "Sin fuente autorizada configurada"
     },
     {

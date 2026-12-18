@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-17T23:21:20.545Z",
-  "durationMs": 2925,
+  "generatedAt": "2026-12-18T02:32:47.411Z",
+  "durationMs": 3596,
   "dryRun": false,
   "moviesFound": 35,
   "moviesDiscarded": 28,
@@ -40,6 +40,11 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 656908,
+      "title": "Ramayana: El Nacimiento de una Leyenda",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 791523,
       "title": "Wildwood: El Bosque Salvaje",
       "reason": "Sin fuente autorizada configurada"
@@ -67,11 +72,6 @@
     {
       "tmdbId": 1153576,
       "title": "Street Fighter",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 656908,
-      "title": "Ramayana: El Nacimiento de una Leyenda",
       "reason": "Sin fuente autorizada configurada"
     },
     {
