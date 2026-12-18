@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-12-18T02:32:51.003Z",
+  "lastRunAt": "2026-12-18T08:46:00.845Z",
   "lastRunStatus": "ok",
   "episodeArtworkLastCheckedAt": "2026-12-17T19:57:53.666Z",
   "tmdbIdsReviewed": [
@@ -8,8 +8,8 @@
     1400940,
     1300968,
     656908,
-    791523,
     1286656,
+    791523,
     1437511,
     1423191,
     1562642,
@@ -35,7 +35,6 @@
     755898,
     1301248,
     157336,
-    1137888,
     1335666,
     1083381
   ],
@@ -69,13 +68,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 791523,
-      "title": "Wildwood: El Bosque Salvaje",
+      "tmdbId": 1286656,
+      "title": "Yo soy Rocky",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1286656,
-      "title": "Yo soy Rocky",
+      "tmdbId": 791523,
+      "title": "Wildwood: El Bosque Salvaje",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -176,11 +175,6 @@
     {
       "tmdbId": 157336,
       "title": "Interstellar",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1137888,
-      "title": "En busca del saco mágico",
       "reason": "Sin fuente autorizada configurada"
     }
   ]

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-18T02:32:47.411Z",
-  "durationMs": 3596,
+  "generatedAt": "2026-12-18T08:45:57.900Z",
+  "durationMs": 2950,
   "dryRun": false,
-  "moviesFound": 35,
-  "moviesDiscarded": 28,
+  "moviesFound": 34,
+  "moviesDiscarded": 27,
   "moviesAdded": 0,
   "moviesEnriched": 0,
   "episodeArtwork": {
@@ -45,13 +45,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 791523,
-      "title": "Wildwood: El Bosque Salvaje",
+      "tmdbId": 1286656,
+      "title": "Yo soy Rocky",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1286656,
-      "title": "Yo soy Rocky",
+      "tmdbId": 791523,
+      "title": "Wildwood: El Bosque Salvaje",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -152,11 +152,6 @@
     {
       "tmdbId": 157336,
       "title": "Interstellar",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1137888,
-      "title": "En busca del saco mágico",
       "reason": "Sin fuente autorizada configurada"
     }
   ]
