@@ -26,6 +26,30 @@ class DeviceProfile {
 
   static Future<void> warmUp() => _isAndroidTv();
 
+  static bool get isTvSync => _isTvCache ?? false;
+
+  /// Lanza el reproductor nativo de Android con Intent(ACTION_VIEW).
+  static Future<bool> playNative(
+    String url, {
+    String? title,
+    Map<String, String> headers = const {},
+  }) async {
+    if (!isTvSync) return false;
+    try {
+      final hdrs = <String>[
+        for (final e in headers.entries) '${e.key}: ${e.value}',
+      ];
+      final ok = await _channel.invokeMethod<bool>('playNative', {
+        'url': url,
+        if (title != null) 'title': title,
+        if (hdrs.isNotEmpty) 'headers': hdrs,
+      });
+      return ok == true;
+    } catch (_) {
+      return false;
+    }
+  }
+
   static Future<String?>? _countryIso;
 
   /// País (ISO, minúsculas) de la red móvil o la SIM; null si no hay. El
