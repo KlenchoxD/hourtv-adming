@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-19T08:34:15.242Z",
-  "durationMs": 2023,
+  "generatedAt": "2026-12-19T14:38:07.394Z",
+  "durationMs": 2762,
   "dryRun": false,
   "moviesFound": 34,
   "moviesDiscarded": 27,
@@ -45,13 +45,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 940009,
-      "title": "Ray Gunn",
+      "tmdbId": 1286656,
+      "title": "Yo soy Rocky",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1286656,
-      "title": "Yo soy Rocky",
+      "tmdbId": 940009,
+      "title": "Ray Gunn",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -75,13 +75,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1153576,
-      "title": "Street Fighter",
+      "tmdbId": 1263337,
+      "title": "En el corazón de la bestia",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1263337,
-      "title": "En el corazón de la bestia",
+      "tmdbId": 1153576,
+      "title": "Street Fighter",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -95,6 +95,11 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1567605,
+      "title": "Scrooge y los fantasmas de la Navidad",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1538497,
       "title": "Hechizo: Bienvenidos a Hexe",
       "reason": "Sin fuente autorizada configurada"
@@ -102,11 +107,6 @@
     {
       "tmdbId": 1381071,
       "title": "Godzilla Minus Zero",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1567605,
-      "title": "Scrooge y los fantasmas de la Navidad",
       "reason": "Sin fuente autorizada configurada"
     },
     {

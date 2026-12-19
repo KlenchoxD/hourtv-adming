@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-12-19T08:34:17.261Z",
+  "lastRunAt": "2026-12-19T14:38:10.152Z",
   "lastRunStatus": "ok",
   "episodeArtworkLastCheckedAt": "2026-12-18T20:01:48.757Z",
   "tmdbIdsReviewed": [
@@ -8,28 +8,28 @@
     1300968,
     1400940,
     656908,
-    940009,
     1286656,
+    940009,
     791523,
     1423191,
-    1437511,
     299534,
+    1437511,
     1562642,
-    1153576,
     1263337,
+    1153576,
     671,
     1058424,
+    1567605,
     1538497,
     1381071,
-    1567605,
     1422041,
     1584720,
     969681,
     1623160,
     1515392,
     1368337,
-    771,
     693134,
+    771,
     438631,
     755898,
     299536,
@@ -68,13 +68,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 940009,
-      "title": "Ray Gunn",
+      "tmdbId": 1286656,
+      "title": "Yo soy Rocky",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1286656,
-      "title": "Yo soy Rocky",
+      "tmdbId": 940009,
+      "title": "Ray Gunn",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -98,13 +98,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1153576,
-      "title": "Street Fighter",
+      "tmdbId": 1263337,
+      "title": "En el corazón de la bestia",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1263337,
-      "title": "En el corazón de la bestia",
+      "tmdbId": 1153576,
+      "title": "Street Fighter",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -118,6 +118,11 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1567605,
+      "title": "Scrooge y los fantasmas de la Navidad",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1538497,
       "title": "Hechizo: Bienvenidos a Hexe",
       "reason": "Sin fuente autorizada configurada"
@@ -125,11 +130,6 @@
     {
       "tmdbId": 1381071,
       "title": "Godzilla Minus Zero",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1567605,
-      "title": "Scrooge y los fantasmas de la Navidad",
       "reason": "Sin fuente autorizada configurada"
     },
     {
