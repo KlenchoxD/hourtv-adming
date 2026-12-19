@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-12-18T23:39:34.148Z",
+  "lastRunAt": "2026-12-19T02:39:12.380Z",
   "lastRunStatus": "ok",
   "episodeArtworkLastCheckedAt": "2026-12-18T20:01:48.757Z",
   "tmdbIdsReviewed": [
@@ -8,6 +8,7 @@
     1300968,
     1400940,
     656908,
+    940009,
     1286656,
     791523,
     1423191,
@@ -22,7 +23,6 @@
     1381071,
     1567605,
     1422041,
-    1255833,
     1584720,
     969681,
     1623160,
@@ -35,7 +35,6 @@
     299536,
     1481600,
     157336,
-    1301248,
     1335666,
     1083381
   ],
@@ -67,6 +66,11 @@
       "tmdbId": 656908,
       "title": "Ramayana: El Nacimiento de una Leyenda",
       "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 940009,
+      "title": "Ray Gunn",
+      "reason": "Votos 40 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1286656,
@@ -134,11 +138,6 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1255833,
-      "title": "Whalefall",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1584720,
       "title": "Recep İvedik 8 - Bölüm 1: Veresiye",
       "reason": "Rating 5.4 por debajo del mínimo (5.5)"
@@ -177,11 +176,6 @@
       "tmdbId": 157336,
       "title": "Interstellar",
       "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1301248,
-      "title": "2 Aile Arasında",
-      "reason": "Votos 13 por debajo del mínimo (50)"
     }
   ]
 }

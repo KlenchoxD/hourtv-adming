@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-18T23:39:30.819Z",
-  "durationMs": 3332,
+  "generatedAt": "2026-12-19T02:39:11.367Z",
+  "durationMs": 1017,
   "dryRun": false,
-  "moviesFound": 35,
-  "moviesDiscarded": 28,
+  "moviesFound": 34,
+  "moviesDiscarded": 27,
   "moviesAdded": 0,
   "moviesEnriched": 0,
   "episodeArtwork": {
@@ -43,6 +43,11 @@
       "tmdbId": 656908,
       "title": "Ramayana: El Nacimiento de una Leyenda",
       "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 940009,
+      "title": "Ray Gunn",
+      "reason": "Votos 40 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1286656,
@@ -110,11 +115,6 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1255833,
-      "title": "Whalefall",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1584720,
       "title": "Recep İvedik 8 - Bölüm 1: Veresiye",
       "reason": "Rating 5.4 por debajo del mínimo (5.5)"
@@ -153,11 +153,6 @@
       "tmdbId": 157336,
       "title": "Interstellar",
       "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1301248,
-      "title": "2 Aile Arasında",
-      "reason": "Votos 13 por debajo del mínimo (50)"
     }
   ]
 }
