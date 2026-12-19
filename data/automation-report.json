@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-19T02:39:11.367Z",
-  "durationMs": 1017,
+  "generatedAt": "2026-12-19T08:34:15.242Z",
+  "durationMs": 2023,
   "dryRun": false,
   "moviesFound": 34,
   "moviesDiscarded": 27,
@@ -47,7 +47,7 @@
     {
       "tmdbId": 940009,
       "title": "Ray Gunn",
-      "reason": "Votos 40 por debajo del mínimo (50)"
+      "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 1286656,
