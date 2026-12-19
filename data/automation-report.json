@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-19T14:38:07.394Z",
-  "durationMs": 2762,
+  "generatedAt": "2026-12-19T18:49:02.466Z",
+  "durationMs": 1081,
   "dryRun": false,
   "moviesFound": 34,
   "moviesDiscarded": 27,
@@ -140,14 +140,14 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1003598,
+      "title": "Vengadores: Secret Wars",
+      "reason": "Rating 0 por debajo del mínimo (5.5)"
+    },
+    {
       "tmdbId": 299536,
       "title": "Vengadores: Infinity War",
       "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1481600,
-      "title": "Sárkányok Kabul felett",
-      "reason": "Votos 15 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 157336,
