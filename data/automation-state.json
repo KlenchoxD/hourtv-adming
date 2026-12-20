@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-12-20T10:59:48.947Z",
+  "lastRunAt": "2026-12-20T15:59:45.584Z",
   "lastRunStatus": "ok",
   "episodeArtworkLastCheckedAt": "2026-12-19T21:48:34.284Z",
   "tmdbIdsReviewed": [
@@ -10,16 +10,16 @@
     1400940,
     656908,
     1286656,
-    791523,
     1423191,
+    791523,
     299534,
-    1437511,
     1562642,
-    1263337,
-    1153576,
+    1437511,
     671,
-    1058424,
+    1153576,
+    1263337,
     1567605,
+    1058424,
     1538497,
     1381071,
     1422041,
@@ -79,18 +79,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 791523,
-      "title": "Wildwood: El Bosque Salvaje",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1423191,
       "title": "Resident Evil",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1437511,
-      "title": "Cómo robar un banco",
+      "tmdbId": 791523,
+      "title": "Wildwood: El Bosque Salvaje",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -99,13 +94,8 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1263337,
-      "title": "En el corazón de la bestia",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1153576,
-      "title": "Street Fighter",
+      "tmdbId": 1437511,
+      "title": "Cómo robar un banco",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -114,13 +104,23 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1058424,
-      "title": "Hope",
+      "tmdbId": 1153576,
+      "title": "Street Fighter",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1263337,
+      "title": "En el corazón de la bestia",
       "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 1567605,
       "title": "Scrooge y los fantasmas de la Navidad",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1058424,
+      "title": "Hope",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -176,7 +176,7 @@
     {
       "tmdbId": 1389765,
       "title": "Batman: Knightfall Part 2: Knightquest",
-      "reason": "Votos 43 por debajo del mínimo (50)"
+      "reason": "Votos 46 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 157336,
