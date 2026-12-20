@@ -1,15 +1,15 @@
 {
-  "lastRunAt": "2026-12-20T05:26:51.124Z",
+  "lastRunAt": "2026-12-20T10:59:48.947Z",
   "lastRunStatus": "ok",
   "episodeArtworkLastCheckedAt": "2026-12-19T21:48:34.284Z",
   "tmdbIdsReviewed": [
     1003596,
     1170608,
     1300968,
+    940009,
     1400940,
     656908,
     1286656,
-    940009,
     791523,
     1423191,
     299534,
@@ -34,6 +34,7 @@
     755898,
     1003598,
     299536,
+    1389765,
     157336,
     1335666,
     1083381
@@ -58,6 +59,11 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 940009,
+      "title": "Ray Gunn",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1400940,
       "title": "Clayface",
       "reason": "Sin fuente autorizada configurada"
@@ -70,11 +76,6 @@
     {
       "tmdbId": 1286656,
       "title": "Yo soy Rocky",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 940009,
-      "title": "Ray Gunn",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -171,6 +172,11 @@
       "tmdbId": 299536,
       "title": "Vengadores: Infinity War",
       "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1389765,
+      "title": "Batman: Knightfall Part 2: Knightquest",
+      "reason": "Votos 43 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 157336,

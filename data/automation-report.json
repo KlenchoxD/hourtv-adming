@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-20T05:26:48.036Z",
-  "durationMs": 3091,
+  "generatedAt": "2026-12-20T10:59:45.838Z",
+  "durationMs": 3114,
   "dryRun": false,
-  "moviesFound": 34,
-  "moviesDiscarded": 27,
+  "moviesFound": 35,
+  "moviesDiscarded": 28,
   "moviesAdded": 0,
   "moviesEnriched": 0,
   "episodeArtwork": {
@@ -35,6 +35,11 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 940009,
+      "title": "Ray Gunn",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1400940,
       "title": "Clayface",
       "reason": "Sin fuente autorizada configurada"
@@ -47,11 +52,6 @@
     {
       "tmdbId": 1286656,
       "title": "Yo soy Rocky",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 940009,
-      "title": "Ray Gunn",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -148,6 +148,11 @@
       "tmdbId": 299536,
       "title": "Vengadores: Infinity War",
       "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1389765,
+      "title": "Batman: Knightfall Part 2: Knightquest",
+      "reason": "Votos 43 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 157336,
