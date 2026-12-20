@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-20T00:19:23.184Z",
-  "durationMs": 975,
+  "generatedAt": "2026-12-20T05:26:48.036Z",
+  "durationMs": 3091,
   "dryRun": false,
   "moviesFound": 34,
   "moviesDiscarded": 27,
@@ -117,7 +117,7 @@
     {
       "tmdbId": 1584720,
       "title": "Recep İvedik 8 - Bölüm 1: Veresiye",
-      "reason": "Rating 5.4 por debajo del mínimo (5.5)"
+      "reason": "Rating 5.2 por debajo del mínimo (5.5)"
     },
     {
       "tmdbId": 1623160,
