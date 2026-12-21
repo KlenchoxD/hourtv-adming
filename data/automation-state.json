@@ -1,7 +1,7 @@
 {
-  "lastRunAt": "2026-12-21T17:53:21.569Z",
+  "lastRunAt": "2026-12-21T23:56:29.961Z",
   "lastRunStatus": "ok",
-  "episodeArtworkLastCheckedAt": "2026-12-20T22:58:49.016Z",
+  "episodeArtworkLastCheckedAt": "2026-12-21T23:56:29.960Z",
   "tmdbIdsReviewed": [
     1003596,
     1170608,
@@ -141,7 +141,7 @@
     {
       "tmdbId": 1584720,
       "title": "Recep İvedik 8 - Bölüm 1: Veresiye",
-      "reason": "Rating 5 por debajo del mínimo (5.5)"
+      "reason": "Rating 5.1 por debajo del mínimo (5.5)"
     },
     {
       "tmdbId": 1623160,
