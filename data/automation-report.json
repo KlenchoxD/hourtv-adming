@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-21T08:11:10.520Z",
-  "durationMs": 3109,
+  "generatedAt": "2026-12-21T17:53:18.814Z",
+  "durationMs": 2759,
   "dryRun": false,
   "moviesFound": 35,
   "moviesDiscarded": 28,
@@ -30,13 +30,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1300968,
-      "title": "Los juegos del hambre: Amanecer en la cosecha",
+      "tmdbId": 940009,
+      "title": "Ray Gunn",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 940009,
-      "title": "Ray Gunn",
+      "tmdbId": 1300968,
+      "title": "Los juegos del hambre: Amanecer en la cosecha",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -65,28 +65,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1117898,
+      "title": "El gato con sombrero",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1562642,
       "title": "El Ángel Guardián",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1437511,
-      "title": "Cómo robar un banco",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 671,
-      "title": "Harry Potter y la piedra filosofal",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1153576,
-      "title": "Street Fighter",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1263337,
-      "title": "En el corazón de la bestia",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -95,18 +80,33 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 671,
+      "title": "Harry Potter y la piedra filosofal",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1263337,
+      "title": "En el corazón de la bestia",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1058424,
       "title": "Hope",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1538497,
-      "title": "Hechizo: Bienvenidos a Hexe",
+      "tmdbId": 1153576,
+      "title": "Street Fighter",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1381071,
-      "title": "Godzilla Minus Zero",
+      "tmdbId": 1437511,
+      "title": "Cómo robar un banco",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1538497,
+      "title": "Hechizo: Bienvenidos a Hexe",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -125,11 +125,6 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1515392,
-      "title": "Un mal día",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 771,
       "title": "Solo en casa",
       "reason": "Sin fuente autorizada configurada"
@@ -145,18 +140,23 @@
       "reason": "Rating 0 por debajo del mínimo (5.5)"
     },
     {
+      "tmdbId": 1515392,
+      "title": "Un mal día",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 299536,
       "title": "Vengadores: Infinity War",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1389765,
-      "title": "Batman: Knightfall Part 2: Knightquest",
-      "reason": "Votos 47 por debajo del mínimo (50)"
-    },
-    {
       "tmdbId": 157336,
       "title": "Interstellar",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 27205,
+      "title": "Origen",
       "reason": "Sin fuente autorizada configurada"
     }
   ]
