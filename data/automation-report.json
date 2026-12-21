@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-21T01:52:37.593Z",
-  "durationMs": 2894,
+  "generatedAt": "2026-12-21T08:11:10.520Z",
+  "durationMs": 3109,
   "dryRun": false,
   "moviesFound": 35,
   "moviesDiscarded": 28,
@@ -152,7 +152,7 @@
     {
       "tmdbId": 1389765,
       "title": "Batman: Knightfall Part 2: Knightquest",
-      "reason": "Votos 46 por debajo del mínimo (50)"
+      "reason": "Votos 47 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 157336,
