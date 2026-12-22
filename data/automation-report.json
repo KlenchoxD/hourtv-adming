@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-22T05:17:50.986Z",
-  "durationMs": 2544,
+  "generatedAt": "2026-12-22T12:52:34.617Z",
+  "durationMs": 2828,
   "dryRun": false,
   "moviesFound": 35,
   "moviesDiscarded": 28,
@@ -70,13 +70,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1562642,
-      "title": "El Ángel Guardián",
+      "tmdbId": 1567605,
+      "title": "Scrooge y los fantasmas de la Navidad",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1567605,
-      "title": "Scrooge y los fantasmas de la Navidad",
+      "tmdbId": 1562642,
+      "title": "El Ángel Guardián",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -100,13 +100,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1437511,
-      "title": "Cómo robar un banco",
+      "tmdbId": 1538497,
+      "title": "Hechizo: Bienvenidos a Hexe",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1538497,
-      "title": "Hechizo: Bienvenidos a Hexe",
+      "tmdbId": 1437511,
+      "title": "Cómo robar un banco",
       "reason": "Sin fuente autorizada configurada"
     },
     {
