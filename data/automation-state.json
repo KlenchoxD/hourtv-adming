@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-12-21T23:56:29.961Z",
+  "lastRunAt": "2026-12-22T05:17:53.526Z",
   "lastRunStatus": "ok",
   "episodeArtworkLastCheckedAt": "2026-12-21T23:56:29.960Z",
   "tmdbIdsReviewed": [
@@ -10,10 +10,10 @@
     1400940,
     656908,
     1286656,
+    1117898,
     1423191,
     299534,
     791523,
-    1117898,
     1562642,
     1567605,
     671,
@@ -79,6 +79,11 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1117898,
+      "title": "El gato con sombrero",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1423191,
       "title": "Resident Evil",
       "reason": "Sin fuente autorizada configurada"
@@ -86,11 +91,6 @@
     {
       "tmdbId": 791523,
       "title": "Wildwood: El Bosque Salvaje",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1117898,
-      "title": "El gato con sombrero",
       "reason": "Sin fuente autorizada configurada"
     },
     {
