@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-23T05:53:28.813Z",
-  "durationMs": 2095,
+  "generatedAt": "2026-12-23T12:55:35.207Z",
+  "durationMs": 2619,
   "dryRun": false,
   "moviesFound": 35,
   "moviesDiscarded": 28,
@@ -45,13 +45,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1400940,
-      "title": "Clayface",
+      "tmdbId": 1286656,
+      "title": "Yo soy Rocky",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1286656,
-      "title": "Yo soy Rocky",
+      "tmdbId": 1400940,
+      "title": "Clayface",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -100,11 +100,6 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1437511,
-      "title": "Cómo robar un banco",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1538497,
       "title": "Hechizo: Bienvenidos a Hexe",
       "reason": "Sin fuente autorizada configurada"
@@ -112,6 +107,11 @@
     {
       "tmdbId": 1422041,
       "title": "La bola negra",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1560520,
+      "title": "Batman: El ocaso del Caballero Oscuro - Primera parte",
       "reason": "Sin fuente autorizada configurada"
     },
     {

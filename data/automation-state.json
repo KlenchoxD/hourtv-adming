@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-12-23T05:53:30.904Z",
+  "lastRunAt": "2026-12-23T12:55:37.821Z",
   "lastRunStatus": "ok",
   "episodeArtworkLastCheckedAt": "2026-12-23T00:04:51.683Z",
   "tmdbIdsReviewed": [
@@ -8,8 +8,8 @@
     940009,
     1300968,
     656908,
-    1400940,
     1286656,
+    1400940,
     1117898,
     1423191,
     299534,
@@ -20,9 +20,9 @@
     1263337,
     1058424,
     1153576,
-    1437511,
     1538497,
     1422041,
+    1560520,
     969681,
     1584720,
     1623160,
@@ -69,13 +69,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1400940,
-      "title": "Clayface",
+      "tmdbId": 1286656,
+      "title": "Yo soy Rocky",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1286656,
-      "title": "Yo soy Rocky",
+      "tmdbId": 1400940,
+      "title": "Clayface",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -124,11 +124,6 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1437511,
-      "title": "Cómo robar un banco",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1538497,
       "title": "Hechizo: Bienvenidos a Hexe",
       "reason": "Sin fuente autorizada configurada"
@@ -136,6 +131,11 @@
     {
       "tmdbId": 1422041,
       "title": "La bola negra",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1560520,
+      "title": "Batman: El ocaso del Caballero Oscuro - Primera parte",
       "reason": "Sin fuente autorizada configurada"
     },
     {
