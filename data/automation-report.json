@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-22T19:45:59.176Z",
-  "durationMs": 2657,
+  "generatedAt": "2026-12-23T00:04:48.776Z",
+  "durationMs": 2911,
   "dryRun": false,
   "moviesFound": 35,
   "moviesDiscarded": 28,
@@ -8,9 +8,9 @@
   "moviesEnriched": 0,
   "episodeArtwork": {
     "updated": 0,
-    "preserved": 0,
+    "preserved": 491,
     "missing": 0,
-    "review": 0,
+    "review": 8,
     "errors": 0
   },
   "duplicates": 7,
