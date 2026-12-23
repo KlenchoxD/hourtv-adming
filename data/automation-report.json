@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-23T12:55:35.207Z",
-  "durationMs": 2619,
+  "generatedAt": "2026-12-23T19:25:22.757Z",
+  "durationMs": 3001,
   "dryRun": false,
-  "moviesFound": 35,
-  "moviesDiscarded": 28,
+  "moviesFound": 34,
+  "moviesDiscarded": 27,
   "moviesAdded": 0,
   "moviesEnriched": 0,
   "episodeArtwork": {
@@ -45,13 +45,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1286656,
-      "title": "Yo soy Rocky",
+      "tmdbId": 1400940,
+      "title": "Clayface",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1400940,
-      "title": "Clayface",
+      "tmdbId": 1286656,
+      "title": "Yo soy Rocky",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -75,13 +75,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1562642,
-      "title": "El Ángel Guardián",
+      "tmdbId": 671,
+      "title": "Harry Potter y la piedra filosofal",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 671,
-      "title": "Harry Potter y la piedra filosofal",
+      "tmdbId": 1562642,
+      "title": "El Ángel Guardián",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -95,6 +95,11 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1422041,
+      "title": "La bola negra",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1153576,
       "title": "Street Fighter",
       "reason": "Sin fuente autorizada configurada"
@@ -105,24 +110,19 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1422041,
-      "title": "La bola negra",
+      "tmdbId": 1560520,
+      "title": "Batman: El ocaso del Caballero Oscuro - Primera parte",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1560520,
-      "title": "Batman: El ocaso del Caballero Oscuro - Primera parte",
+      "tmdbId": 1623160,
+      "title": "En nombre de otro",
       "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 1584720,
       "title": "Recep İvedik 8 - Bölüm 1: Veresiye",
       "reason": "Rating 5.1 por debajo del mínimo (5.5)"
-    },
-    {
-      "tmdbId": 1623160,
-      "title": "En nombre de otro",
-      "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 771,
@@ -142,11 +142,6 @@
     {
       "tmdbId": 299536,
       "title": "Vengadores: Infinity War",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1515392,
-      "title": "Un mal día",
       "reason": "Sin fuente autorizada configurada"
     },
     {
