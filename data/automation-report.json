@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-24T18:07:31.920Z",
-  "durationMs": 1348,
+  "generatedAt": "2026-12-24T22:47:52.781Z",
+  "durationMs": 1480,
   "dryRun": false,
   "moviesFound": 35,
   "moviesDiscarded": 27,
@@ -147,7 +147,7 @@
     {
       "tmdbId": 1260649,
       "title": "Jumanji: Mundo abierto",
-      "reason": "Votos 23 por debajo del mínimo (50)"
+      "reason": "Votos 24 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 157336,
