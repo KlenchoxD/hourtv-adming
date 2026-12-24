@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-23T23:47:28.536Z",
-  "durationMs": 1928,
+  "generatedAt": "2026-12-24T04:20:11.738Z",
+  "durationMs": 1779,
   "dryRun": false,
   "moviesFound": 34,
   "moviesDiscarded": 27,
@@ -8,9 +8,9 @@
   "moviesEnriched": 0,
   "episodeArtwork": {
     "updated": 0,
-    "preserved": 0,
+    "preserved": 491,
     "missing": 0,
-    "review": 0,
+    "review": 8,
     "errors": 0
   },
   "duplicates": 7,
@@ -50,13 +50,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1286656,
-      "title": "Yo soy Rocky",
+      "tmdbId": 1117898,
+      "title": "El gato con sombrero",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1117898,
-      "title": "El gato con sombrero",
+      "tmdbId": 1286656,
+      "title": "Yo soy Rocky",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -110,8 +110,8 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1560520,
-      "title": "Batman: El ocaso del Caballero Oscuro - Primera parte",
+      "tmdbId": 1381071,
+      "title": "Godzilla Minus Zero",
       "reason": "Sin fuente autorizada configurada"
     },
     {

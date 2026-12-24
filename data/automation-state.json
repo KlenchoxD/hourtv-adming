@@ -1,7 +1,7 @@
 {
-  "lastRunAt": "2026-12-23T23:47:30.461Z",
+  "lastRunAt": "2026-12-24T04:20:13.512Z",
   "lastRunStatus": "ok",
-  "episodeArtworkLastCheckedAt": "2026-12-23T00:04:51.683Z",
+  "episodeArtworkLastCheckedAt": "2026-12-24T04:20:13.512Z",
   "tmdbIdsReviewed": [
     1003596,
     1170608,
@@ -9,8 +9,8 @@
     1300968,
     656908,
     1400940,
-    1286656,
     1117898,
+    1286656,
     1423191,
     299534,
     791523,
@@ -22,7 +22,7 @@
     1422041,
     1153576,
     1538497,
-    1560520,
+    1381071,
     969681,
     1623160,
     1584720,
@@ -73,13 +73,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1286656,
-      "title": "Yo soy Rocky",
+      "tmdbId": 1117898,
+      "title": "El gato con sombrero",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1117898,
-      "title": "El gato con sombrero",
+      "tmdbId": 1286656,
+      "title": "Yo soy Rocky",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -133,8 +133,8 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1560520,
-      "title": "Batman: El ocaso del Caballero Oscuro - Primera parte",
+      "tmdbId": 1381071,
+      "title": "Godzilla Minus Zero",
       "reason": "Sin fuente autorizada configurada"
     },
     {
