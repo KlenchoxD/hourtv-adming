@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-24T11:47:40.137Z",
-  "durationMs": 1536,
+  "generatedAt": "2026-12-24T18:07:31.920Z",
+  "durationMs": 1348,
   "dryRun": false,
-  "moviesFound": 34,
+  "moviesFound": 35,
   "moviesDiscarded": 27,
   "moviesAdded": 0,
   "moviesEnriched": 0,
@@ -13,7 +13,7 @@
     "review": 0,
     "errors": 0
   },
-  "duplicates": 7,
+  "duplicates": 8,
   "tmdbErrors": 0,
   "providerErrors": 0,
   "invalidSources": 0,
@@ -110,11 +110,6 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1381071,
-      "title": "Godzilla Minus Zero",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1623160,
       "title": "En nombre de otro",
       "reason": "Sin fuente autorizada configurada"
@@ -148,6 +143,11 @@
       "tmdbId": 299536,
       "title": "Vengadores: Infinity War",
       "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1260649,
+      "title": "Jumanji: Mundo abierto",
+      "reason": "Votos 23 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 157336,

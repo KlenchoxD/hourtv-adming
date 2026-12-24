@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-12-24T11:47:41.670Z",
+  "lastRunAt": "2026-12-24T18:07:33.264Z",
   "lastRunStatus": "ok",
   "episodeArtworkLastCheckedAt": "2026-12-24T04:20:13.512Z",
   "tmdbIdsReviewed": [
@@ -22,18 +22,19 @@
     1422041,
     1153576,
     1538497,
-    1381071,
+    1204680,
     969681,
     1623160,
     1584720,
-    1368337,
     1457866,
+    1368337,
     771,
     693134,
     438631,
     1003598,
     755898,
     299536,
+    1260649,
     157336,
     1335666,
     1083381
@@ -133,11 +134,6 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1381071,
-      "title": "Godzilla Minus Zero",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1623160,
       "title": "En nombre de otro",
       "reason": "Sin fuente autorizada configurada"
@@ -171,6 +167,11 @@
       "tmdbId": 299536,
       "title": "Vengadores: Infinity War",
       "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1260649,
+      "title": "Jumanji: Mundo abierto",
+      "reason": "Votos 23 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 157336,
