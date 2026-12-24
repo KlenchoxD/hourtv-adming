@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-12-24T04:20:13.512Z",
+  "lastRunAt": "2026-12-24T11:47:41.670Z",
   "lastRunStatus": "ok",
   "episodeArtworkLastCheckedAt": "2026-12-24T04:20:13.512Z",
   "tmdbIdsReviewed": [
@@ -27,14 +27,14 @@
     1623160,
     1584720,
     1368337,
-    693134,
+    1457866,
     771,
+    693134,
     438631,
     1003598,
     755898,
     299536,
     157336,
-    24428,
     1335666,
     1083381
   ],
@@ -148,6 +148,11 @@
       "reason": "Rating 5.2 por debajo del mínimo (5.5)"
     },
     {
+      "tmdbId": 1457866,
+      "title": "Las nuevas desventuras de Cliff Booth",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 771,
       "title": "Solo en casa",
       "reason": "Sin fuente autorizada configurada"
@@ -170,11 +175,6 @@
     {
       "tmdbId": 157336,
       "title": "Interstellar",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 24428,
-      "title": "Los Vengadores",
       "reason": "Sin fuente autorizada configurada"
     }
   ]

@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-24T04:20:11.738Z",
-  "durationMs": 1779,
+  "generatedAt": "2026-12-24T11:47:40.137Z",
+  "durationMs": 1536,
   "dryRun": false,
   "moviesFound": 34,
   "moviesDiscarded": 27,
@@ -8,9 +8,9 @@
   "moviesEnriched": 0,
   "episodeArtwork": {
     "updated": 0,
-    "preserved": 491,
+    "preserved": 0,
     "missing": 0,
-    "review": 8,
+    "review": 0,
     "errors": 0
   },
   "duplicates": 7,
@@ -125,6 +125,11 @@
       "reason": "Rating 5.2 por debajo del mínimo (5.5)"
     },
     {
+      "tmdbId": 1457866,
+      "title": "Las nuevas desventuras de Cliff Booth",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 771,
       "title": "Solo en casa",
       "reason": "Sin fuente autorizada configurada"
@@ -147,11 +152,6 @@
     {
       "tmdbId": 157336,
       "title": "Interstellar",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 24428,
-      "title": "Los Vengadores",
       "reason": "Sin fuente autorizada configurada"
     }
   ]
