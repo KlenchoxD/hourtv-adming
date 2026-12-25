@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-12-25T09:43:19.172Z",
+  "lastRunAt": "2026-12-25T16:51:55.072Z",
   "lastRunStatus": "ok",
   "episodeArtworkLastCheckedAt": "2026-12-25T09:43:19.171Z",
   "tmdbIdsReviewed": [
@@ -7,22 +7,22 @@
     1170608,
     940009,
     1300968,
-    656908,
-    1400940,
-    1117898,
     1260649,
-    1286656,
+    656908,
+    1117898,
+    1400940,
     1423191,
-    299534,
-    791523,
+    1286656,
     1567605,
+    791523,
+    299534,
     671,
-    1562642,
     1263337,
+    1562642,
     1058424,
     1422041,
-    1153576,
     1538497,
+    1381071,
     969681,
     1623160,
     1457866,
@@ -64,13 +64,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 656908,
-      "title": "Ramayana: El Nacimiento de una Leyenda",
-      "reason": "Sin fuente autorizada configurada"
+      "tmdbId": 1260649,
+      "title": "Jumanji: Mundo abierto",
+      "reason": "Votos 28 por debajo del mínimo (50)"
     },
     {
-      "tmdbId": 1400940,
-      "title": "Clayface",
+      "tmdbId": 656908,
+      "title": "Ramayana: El Nacimiento de una Leyenda",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -79,13 +79,8 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1260649,
-      "title": "Jumanji: Mundo abierto",
-      "reason": "Votos 27 por debajo del mínimo (50)"
-    },
-    {
-      "tmdbId": 1286656,
-      "title": "Yo soy Rocky",
+      "tmdbId": 1400940,
+      "title": "Clayface",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -94,8 +89,8 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 791523,
-      "title": "Wildwood: El Bosque Salvaje",
+      "tmdbId": 1286656,
+      "title": "Yo soy Rocky",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -104,18 +99,23 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 791523,
+      "title": "Wildwood: El Bosque Salvaje",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 671,
       "title": "Harry Potter y la piedra filosofal",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1562642,
-      "title": "El Ángel Guardián",
+      "tmdbId": 1263337,
+      "title": "En el corazón de la bestia",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1263337,
-      "title": "En el corazón de la bestia",
+      "tmdbId": 1562642,
+      "title": "El Ángel Guardián",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -129,13 +129,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1153576,
-      "title": "Street Fighter",
+      "tmdbId": 1538497,
+      "title": "Hechizo: Bienvenidos a Hexe",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1538497,
-      "title": "Hechizo: Bienvenidos a Hexe",
+      "tmdbId": 1381071,
+      "title": "Godzilla Minus Zero",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -161,7 +161,7 @@
     {
       "tmdbId": 1620334,
       "title": "La venganza",
-      "reason": "Rating 4 por debajo del mínimo (5.5)"
+      "reason": "Rating 5.2 por debajo del mínimo (5.5)"
     },
     {
       "tmdbId": 771,
