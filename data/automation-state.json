@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-12-24T22:47:54.257Z",
+  "lastRunAt": "2026-12-25T02:51:40.445Z",
   "lastRunStatus": "ok",
   "episodeArtworkLastCheckedAt": "2026-12-24T04:20:13.512Z",
   "tmdbIdsReviewed": [
@@ -10,6 +10,7 @@
     656908,
     1400940,
     1117898,
+    1260649,
     1286656,
     1423191,
     299534,
@@ -22,7 +23,6 @@
     1422041,
     1153576,
     1538497,
-    1204680,
     969681,
     1623160,
     1584720,
@@ -34,7 +34,6 @@
     1003598,
     755898,
     299536,
-    1260649,
     157336,
     1335666,
     1083381
@@ -77,6 +76,11 @@
       "tmdbId": 1117898,
       "title": "El gato con sombrero",
       "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1260649,
+      "title": "Jumanji: Mundo abierto",
+      "reason": "Votos 24 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1286656,
@@ -167,11 +171,6 @@
       "tmdbId": 299536,
       "title": "Vengadores: Infinity War",
       "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1260649,
-      "title": "Jumanji: Mundo abierto",
-      "reason": "Votos 24 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 157336,
