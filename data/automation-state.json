@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-12-25T16:51:55.072Z",
+  "lastRunAt": "2026-12-25T21:46:41.311Z",
   "lastRunStatus": "ok",
   "episodeArtworkLastCheckedAt": "2026-12-25T09:43:19.171Z",
   "tmdbIdsReviewed": [
@@ -24,20 +24,18 @@
     1538497,
     1381071,
     969681,
-    1623160,
     1457866,
-    1584720,
+    771,
+    1623160,
     1368337,
     1145110,
     1620334,
-    771,
     693134,
+    1584720,
     438631,
     1003598,
     755898,
-    299536,
-    1335666,
-    1083381
+    299536
   ],
   "tmdbIdsPublished": [],
   "totalMoviesInCatalog": 214,
@@ -66,7 +64,7 @@
     {
       "tmdbId": 1260649,
       "title": "Jumanji: Mundo abierto",
-      "reason": "Votos 28 por debajo del mínimo (50)"
+      "reason": "Votos 30 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 656908,
@@ -139,19 +137,19 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1623160,
-      "title": "En nombre de otro",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1457866,
       "title": "Las nuevas desventuras de Cliff Booth",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1584720,
-      "title": "Recep İvedik 8 - Bölüm 1: Veresiye",
-      "reason": "Rating 5.2 por debajo del mínimo (5.5)"
+      "tmdbId": 771,
+      "title": "Solo en casa",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1623160,
+      "title": "En nombre de otro",
+      "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 1145110,
@@ -164,9 +162,9 @@
       "reason": "Rating 5.2 por debajo del mínimo (5.5)"
     },
     {
-      "tmdbId": 771,
-      "title": "Solo en casa",
-      "reason": "Sin fuente autorizada configurada"
+      "tmdbId": 1584720,
+      "title": "Recep İvedik 8 - Bölüm 1: Veresiye",
+      "reason": "Rating 5.2 por debajo del mínimo (5.5)"
     },
     {
       "tmdbId": 438631,
