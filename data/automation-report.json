@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-12-26T08:06:15.085Z",
-  "durationMs": 1744,
+  "generatedAt": "2026-12-26T14:52:27.208Z",
+  "durationMs": 1592,
   "dryRun": false,
-  "moviesFound": 33,
-  "moviesDiscarded": 28,
+  "moviesFound": 36,
+  "moviesDiscarded": 29,
   "moviesAdded": 0,
   "moviesEnriched": 0,
   "episodeArtwork": {
     "updated": 0,
-    "preserved": 0,
+    "preserved": 491,
     "missing": 0,
-    "review": 0,
+    "review": 8,
     "errors": 0
   },
-  "duplicates": 5,
+  "duplicates": 7,
   "tmdbErrors": 0,
   "providerErrors": 0,
   "invalidSources": 0,
@@ -35,14 +35,14 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1260649,
+      "title": "Jumanji: Mundo abierto",
+      "reason": "Votos 47 por debajo del mínimo (50)"
+    },
+    {
       "tmdbId": 1300968,
       "title": "Los juegos del hambre: Amanecer en la cosecha",
       "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1260649,
-      "title": "Jumanji: Mundo abierto",
-      "reason": "Votos 40 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 656908,
@@ -52,6 +52,11 @@
     {
       "tmdbId": 1117898,
       "title": "El gato con sombrero",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1567605,
+      "title": "Scrooge y los fantasmas de la Navidad",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -67,11 +72,6 @@
     {
       "tmdbId": 1286656,
       "title": "Yo soy Rocky",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1567605,
-      "title": "Scrooge y los fantasmas de la Navidad",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -95,24 +95,29 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1422041,
-      "title": "La bola negra",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1538497,
       "title": "Hechizo: Bienvenidos a Hexe",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1381071,
-      "title": "Godzilla Minus Zero",
+      "tmdbId": 1422041,
+      "title": "La bola negra",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1248832,
+      "title": "Digger",
       "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 1153576,
       "title": "Street Fighter",
       "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1620334,
+      "title": "La venganza",
+      "reason": "Rating 4.7 por debajo del mínimo (5.5)"
     },
     {
       "tmdbId": 1457866,
@@ -125,29 +130,24 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1623160,
-      "title": "En nombre de otro",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1145110,
       "title": "किंग",
       "reason": "Sin sinopsis"
     },
     {
-      "tmdbId": 1620334,
-      "title": "La venganza",
-      "reason": "Rating 4.7 por debajo del mínimo (5.5)"
-    },
-    {
-      "tmdbId": 1584720,
-      "title": "Recep İvedik 8 - Bölüm 1: Veresiye",
-      "reason": "Rating 5.2 por debajo del mínimo (5.5)"
+      "tmdbId": 1623160,
+      "title": "En nombre de otro",
+      "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 438631,
       "title": "Dune",
       "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1584720,
+      "title": "Recep İvedik 8 - Bölüm 1: Veresiye",
+      "reason": "Rating 5.2 por debajo del mínimo (5.5)"
     },
     {
       "tmdbId": 1003598,
@@ -157,6 +157,11 @@
     {
       "tmdbId": 299536,
       "title": "Vengadores: Infinity War",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 772,
+      "title": "Solo en casa 2: Perdido en Nueva York",
       "reason": "Sin fuente autorizada configurada"
     }
   ]
