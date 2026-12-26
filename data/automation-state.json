@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-12-25T21:46:41.311Z",
+  "lastRunAt": "2026-12-26T01:56:56.828Z",
   "lastRunStatus": "ok",
   "episodeArtworkLastCheckedAt": "2026-12-25T09:43:19.171Z",
   "tmdbIdsReviewed": [
@@ -16,13 +16,13 @@
     1567605,
     791523,
     299534,
-    671,
     1263337,
     1562642,
     1058424,
     1422041,
     1538497,
     1381071,
+    1153576,
     969681,
     1457866,
     771,
@@ -102,11 +102,6 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 671,
-      "title": "Harry Potter y la piedra filosofal",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1263337,
       "title": "En el corazón de la bestia",
       "reason": "Sin fuente autorizada configurada"
@@ -137,6 +132,11 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1153576,
+      "title": "Street Fighter",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1457866,
       "title": "Las nuevas desventuras de Cliff Booth",
       "reason": "Sin fuente autorizada configurada"
@@ -159,7 +159,7 @@
     {
       "tmdbId": 1620334,
       "title": "La venganza",
-      "reason": "Rating 5.2 por debajo del mínimo (5.5)"
+      "reason": "Rating 4.7 por debajo del mínimo (5.5)"
     },
     {
       "tmdbId": 1584720,
