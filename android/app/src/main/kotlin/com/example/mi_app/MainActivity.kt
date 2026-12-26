@@ -182,6 +182,27 @@ class MainActivity : FlutterActivity() {
                     }
                     result.success(null)
                 }
+                "playNative" -> {
+                    val url = call.argument<String>("url")?.trim().orEmpty()
+                    if (url.isEmpty()) {
+                        result.success(false)
+                        return@setMethodCallHandler
+                    }
+                    try {
+                        val intent = Intent(Intent.ACTION_VIEW).apply {
+                            setDataAndType(android.net.Uri.parse(url), "video/*")
+                            val title = call.argument<String>("title")
+                            if (!title.isNullOrBlank()) putExtra(Intent.EXTRA_TITLE, title)
+                            val hdrs = call.argument<List<String>>("headers")
+                            if (hdrs != null && hdrs.isNotEmpty()) putExtra("headers", hdrs.toTypedArray())
+                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        }
+                        startActivity(intent)
+                        result.success(true)
+                    } catch (_: Exception) {
+                        result.success(false)
+                    }
+                }
                 "shareText" -> {
                     val text = call.argument<String>("text")?.trim().orEmpty()
                     if (text.isEmpty()) {

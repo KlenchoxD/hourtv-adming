@@ -275,7 +275,9 @@ class _PlayerScreenState extends State<PlayerScreen>
   }
 
   void _applyOrientationLock() {
+    final tv = DeviceProfile.isTvSync;
     final landscape =
+        tv ||
         widget.forceLandscape ||
         StorageService.getSetting('forceLandscape', defaultValue: false) ==
             true;
@@ -288,11 +290,6 @@ class _PlayerScreenState extends State<PlayerScreen>
         ),
       );
     } else {
-      // Sin esto, el reproductor se quedaba con la preferencia global de la
-      // app (portrait+landscape), asi que giraba solo segun como estuviera
-      // sostenido el telefono en vez de abrir siempre vertical. "Forzar
-      // horizontal" (arriba) sigue siendo el escape hatch para quien
-      // realmente quiera ver todo en horizontal.
       _forcedPortrait = true;
       unawaited(
         SystemChrome.setPreferredOrientations(
@@ -1331,6 +1328,14 @@ class _PlayerScreenState extends State<PlayerScreen>
     final nextUrl = plan.advance();
     if (nextUrl == null) return false;
     _persistFinalProgress();
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Cambiando servidor...'),
+          duration: Duration(seconds: 2),
+        ),
+      );
+    }
     await _init(ch, streamUrl: nextUrl, isFallbackAttempt: true);
     return true;
   }
@@ -3679,177 +3684,104 @@ class _PlayerScreenState extends State<PlayerScreen>
       return hours > 0 ? '${two(hours)}:$base' : base;
     }
 
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: Colors.black.withValues(alpha: 0.86),
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x99000000),
-            blurRadius: 30,
-            offset: Offset(0, 12),
-          ),
-        ],
-      ),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(24, 18, 24, 20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                const _HourPlayerBadge(),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Text(
-                    widget.allChannels[_idx].displayName,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 22,
-                      fontWeight: FontWeight.w900,
-                    ),
-                  ),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (!_isLive) ...[
+          Row(
+            children: [
+              Text(
+                format(position),
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 14,
+                  fontFeatures: [FontFeature.tabularFigures()],
                 ),
-                const Text(
-                  'CONTROL REMOTO ACTIVO',
-                  style: TextStyle(
-                    color: _hourMuted,
-                    fontSize: 10,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 1.2,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 16),
-            Row(
-              children: [
-                if (!_isLive) ...[
-                  _tvControl(
-                    icon: Icons.replay_10_rounded,
-                    label: 'Atrás',
-                    onTap: () =>
-                        unawaited(_seekBy(const Duration(seconds: -10))),
-                  ),
-                  const SizedBox(width: 12),
-                ],
-                if (!_isLive)
-                  _tvControl(
-                    icon: value?.isPlaying == true
-                        ? Icons.pause_rounded
-                        : Icons.play_arrow_rounded,
-                    label: value?.isPlaying == true ? 'Pausa' : 'Reproducir',
-                    primary: true,
-                    onTap: _togglePlayPause,
-                  ),
-                if (!_isLive) ...[
-                  const SizedBox(width: 12),
-                  _tvControl(
-                    icon: Icons.forward_10_rounded,
-                    label: 'Adelante',
-                    onTap: () =>
-                        unawaited(_seekBy(const Duration(seconds: 10))),
-                  ),
-                ],
-                const SizedBox(width: 12),
-                _tvControl(
-                  icon: _volume == 0
-                      ? Icons.volume_off_rounded
-                      : Icons.volume_up_rounded,
-                  label: 'Volumen',
-                  onTap: () {
-                    _volume = _volume > 0 ? 0 : 1;
-                    _vc?.setVolume(_volume);
-                    setState(() {});
-                  },
-                ),
-                // En vivo no hay línea de tiempo: nada que recorrer.
-                if (!_isLive) ...[
-                  const SizedBox(width: 20),
-                  Text(
-                    format(position),
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 16,
-                      fontFeatures: [FontFeature.tabularFigures()],
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(8),
-                      child: initialized
-                          ? VideoProgressIndicator(
-                              controller!,
-                              allowScrubbing: true,
-                              padding: EdgeInsets.zero,
-                              colors: const VideoProgressColors(
-                                playedColor: _hourRed,
-                                bufferedColor: Color(0x99FFFFFF),
-                                backgroundColor: Color(0x44FFFFFF),
-                              ),
-                            )
-                          : const LinearProgressIndicator(
-                              minHeight: 6,
-                              color: _hourRed,
-                              backgroundColor: Color(0x44FFFFFF),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: SizedBox(
+                  height: 6,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(3),
+                    child: initialized
+                        ? VideoProgressIndicator(
+                            controller!,
+                            allowScrubbing: true,
+                            padding: EdgeInsets.zero,
+                            colors: const VideoProgressColors(
+                              playedColor: Colors.white,
+                              bufferedColor: Color(0x66FFFFFF),
+                              backgroundColor: Color(0x33FFFFFF),
                             ),
-                    ),
+                          )
+                        : const LinearProgressIndicator(
+                            minHeight: 6,
+                            color: Colors.white,
+                            backgroundColor: Color(0x33FFFFFF),
+                          ),
                   ),
-                  const SizedBox(width: 12),
-                  Text(
-                    format(duration),
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 16,
-                      fontFeatures: [FontFeature.tabularFigures()],
-                    ),
-                  ),
-                ],
-              ],
+                ),
+              ),
+              const SizedBox(width: 14),
+              Text(
+                format(duration),
+                style: const TextStyle(
+                  color: Colors.white70,
+                  fontSize: 14,
+                  fontFeatures: [FontFeature.tabularFigures()],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 18),
+        ],
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            if (!_isLive) ...[
+              _tvControl(
+                icon: Icons.replay_10_rounded,
+                onTap: () =>
+                    unawaited(_seekBy(const Duration(seconds: -10))),
+              ),
+              const SizedBox(width: 32),
+            ],
+            _tvControl(
+              icon: value?.isPlaying == true
+                  ? Icons.pause_rounded
+                  : Icons.play_arrow_rounded,
+              primary: true,
+              onTap: _togglePlayPause,
             ),
+            if (!_isLive) ...[
+              const SizedBox(width: 32),
+              _tvControl(
+                icon: Icons.forward_10_rounded,
+                onTap: () =>
+                    unawaited(_seekBy(const Duration(seconds: 10))),
+              ),
+            ],
           ],
         ),
-      ),
+      ],
     );
   }
 
   Widget _tvControl({
     required IconData icon,
-    required String label,
     required VoidCallback onTap,
     bool primary = false,
   }) {
     return TvFocusable(
       onTap: onTap,
       autofocus: primary,
-      borderRadius: BorderRadius.circular(14),
-      child: Container(
-        width: primary ? 76 : 64,
-        height: primary ? 64 : 56,
-        decoration: BoxDecoration(
-          color: primary ? _hourRed : const Color(0xFF1A1A1D),
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(icon, color: Colors.white, size: primary ? 31 : 25),
-            const SizedBox(height: 2),
-            Text(
-              label,
-              style: const TextStyle(
-                color: Colors.white70,
-                fontSize: 8,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ],
-        ),
+      borderRadius: BorderRadius.circular(primary ? 36 : 28),
+      decorated: false,
+      child: Icon(
+        icon,
+        color: Colors.white,
+        size: primary ? 56 : 38,
       ),
     );
   }
@@ -3899,8 +3831,18 @@ class _PlayerScreenState extends State<PlayerScreen>
           padding: const EdgeInsets.fromLTRB(24, 18, 24, 0),
           child: Row(
             children: [
-              const _HourPlayerBadge(),
-              const SizedBox(width: 14),
+              TvFocusable(
+                onTap: () => Navigator.maybePop(context),
+                autofocus: false,
+                borderRadius: BorderRadius.circular(24),
+                decorated: false,
+                child: const Icon(
+                  Icons.arrow_back_rounded,
+                  color: Colors.white,
+                  size: 28,
+                ),
+              ),
+              const SizedBox(width: 18),
               Expanded(
                 child: Text(
                   ch.displayName,
@@ -3908,35 +3850,8 @@ class _PlayerScreenState extends State<PlayerScreen>
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                     color: Colors.white,
-                    fontSize: 22,
-                    fontWeight: FontWeight.w900,
-                  ),
-                ),
-              ),
-              TvFocusable(
-                onTap: () => Navigator.maybePop(context),
-                autofocus: false,
-                borderRadius: BorderRadius.circular(12),
-                child: Container(
-                  height: 48,
-                  padding: const EdgeInsets.symmetric(horizontal: 18),
-                  decoration: BoxDecoration(
-                    color: const Color(0xDD171719),
-                    borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: Colors.white24),
-                  ),
-                  child: const Row(
-                    children: [
-                      Icon(Icons.close_rounded, color: Colors.white),
-                      SizedBox(width: 8),
-                      Text(
-                        'Salir de reproducción',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
-                    ],
+                    fontSize: 20,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
               ),
@@ -4466,30 +4381,6 @@ String playbackErrorMessage(String? raw) {
 /// vez de un stream directo. Los esquemas propios (archive:, stalker:) y los
 /// enlaces con extension de video conocida NO son embed.
 bool isEmbedStreamUrl(String url) => CastService.isEmbedStreamUrl(url);
-
-class _HourPlayerBadge extends StatelessWidget {
-  const _HourPlayerBadge();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
-      decoration: BoxDecoration(
-        color: _hourRed,
-        borderRadius: BorderRadius.circular(5),
-      ),
-      child: const Text(
-        'HOURTV TV-OS',
-        style: TextStyle(
-          color: Colors.white,
-          fontSize: 9,
-          fontWeight: FontWeight.w900,
-          letterSpacing: .9,
-        ),
-      ),
-    );
-  }
-}
 
 /// Reconstruye [builder] solo cuando cambia [select] del estado del video. El
 /// plugin avisa la posición cada 100 ms; reconstruir por cada aviso (aunque
