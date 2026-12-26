@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-26T14:52:27.208Z",
-  "durationMs": 1592,
+  "generatedAt": "2026-12-26T19:14:14.956Z",
+  "durationMs": 1333,
   "dryRun": false,
   "moviesFound": 36,
   "moviesDiscarded": 29,
@@ -8,9 +8,9 @@
   "moviesEnriched": 0,
   "episodeArtwork": {
     "updated": 0,
-    "preserved": 491,
+    "preserved": 0,
     "missing": 0,
-    "review": 8,
+    "review": 0,
     "errors": 0
   },
   "duplicates": 7,
@@ -37,7 +37,7 @@
     {
       "tmdbId": 1260649,
       "title": "Jumanji: Mundo abierto",
-      "reason": "Votos 47 por debajo del mínimo (50)"
+      "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 1300968,
@@ -86,7 +86,7 @@
     },
     {
       "tmdbId": 1562642,
-      "title": "El Ángel Guardián",
+      "title": "Soldado fantasma",
       "reason": "Sin fuente autorizada configurada"
     },
     {

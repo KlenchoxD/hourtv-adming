@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-12-26T14:52:28.796Z",
+  "lastRunAt": "2026-12-26T19:14:16.285Z",
   "lastRunStatus": "ok",
   "episodeArtworkLastCheckedAt": "2026-12-26T14:52:28.796Z",
   "tmdbIdsReviewed": [
@@ -62,7 +62,7 @@
     {
       "tmdbId": 1260649,
       "title": "Jumanji: Mundo abierto",
-      "reason": "Votos 47 por debajo del mínimo (50)"
+      "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 1300968,
@@ -111,7 +111,7 @@
     },
     {
       "tmdbId": 1562642,
-      "title": "El Ángel Guardián",
+      "title": "Soldado fantasma",
       "reason": "Sin fuente autorizada configurada"
     },
     {
