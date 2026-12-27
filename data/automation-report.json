@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-27T15:40:59.255Z",
-  "durationMs": 1951,
+  "generatedAt": "2026-12-27T20:00:24.698Z",
+  "durationMs": 1575,
   "dryRun": false,
   "moviesFound": 36,
   "moviesDiscarded": 29,
@@ -8,9 +8,9 @@
   "moviesEnriched": 0,
   "episodeArtwork": {
     "updated": 0,
-    "preserved": 491,
+    "preserved": 0,
     "missing": 0,
-    "review": 8,
+    "review": 0,
     "errors": 0
   },
   "duplicates": 7,
@@ -35,13 +35,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1562642,
-      "title": "Soldado fantasma",
+      "tmdbId": 1260649,
+      "title": "Jumanji: Mundo abierto",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1260649,
-      "title": "Jumanji: Mundo abierto",
+      "tmdbId": 1562642,
+      "title": "Soldado fantasma",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -90,6 +90,11 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1422041,
+      "title": "La bola negra",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1058424,
       "title": "Hope",
       "reason": "Sin fuente autorizada configurada"
@@ -100,18 +105,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1422041,
-      "title": "La bola negra",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1248832,
       "title": "Digger",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1153576,
-      "title": "Street Fighter",
+      "tmdbId": 1288445,
+      "title": "El motín",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -145,9 +145,9 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1584720,
-      "title": "Recep İvedik 8 - Bölüm 1: Veresiye",
-      "reason": "Rating 5.2 por debajo del mínimo (5.5)"
+      "tmdbId": 671,
+      "title": "Harry Potter y la piedra filosofal",
+      "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 1003598,
@@ -160,9 +160,9 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 299536,
-      "title": "Vengadores: Infinity War",
-      "reason": "Sin fuente autorizada configurada"
+      "tmdbId": 1584720,
+      "title": "Recep İvedik 8 - Bölüm 1: Veresiye",
+      "reason": "Rating 5.2 por debajo del mínimo (5.5)"
     }
   ]
 }

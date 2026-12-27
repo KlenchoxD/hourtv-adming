@@ -1,13 +1,13 @@
 {
-  "lastRunAt": "2026-12-27T15:41:01.201Z",
+  "lastRunAt": "2026-12-27T20:00:26.268Z",
   "lastRunStatus": "ok",
   "episodeArtworkLastCheckedAt": "2026-12-27T15:41:01.201Z",
   "tmdbIdsReviewed": [
     1003596,
     1170608,
     940009,
-    1562642,
     1260649,
+    1562642,
     1300968,
     656908,
     1567605,
@@ -16,27 +16,27 @@
     1423191,
     1286656,
     791523,
-    299534,
     1263337,
+    299534,
+    1422041,
     1058424,
     1538497,
-    1422041,
     1248832,
-    1153576,
+    1288445,
     1620334,
     969681,
     1457866,
     771,
     1145110,
-    1623160,
     1368337,
+    1623160,
     693134,
     438631,
-    1584720,
     755898,
+    671,
     1003598,
     687163,
-    299536,
+    1584720,
     1335666,
     1083381
   ],
@@ -60,13 +60,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1562642,
-      "title": "Soldado fantasma",
+      "tmdbId": 1260649,
+      "title": "Jumanji: Mundo abierto",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1260649,
-      "title": "Jumanji: Mundo abierto",
+      "tmdbId": 1562642,
+      "title": "Soldado fantasma",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -115,6 +115,11 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1422041,
+      "title": "La bola negra",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1058424,
       "title": "Hope",
       "reason": "Sin fuente autorizada configurada"
@@ -125,18 +130,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1422041,
-      "title": "La bola negra",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1248832,
       "title": "Digger",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1153576,
-      "title": "Street Fighter",
+      "tmdbId": 1288445,
+      "title": "El motín",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -170,9 +170,9 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1584720,
-      "title": "Recep İvedik 8 - Bölüm 1: Veresiye",
-      "reason": "Rating 5.2 por debajo del mínimo (5.5)"
+      "tmdbId": 671,
+      "title": "Harry Potter y la piedra filosofal",
+      "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 1003598,
@@ -185,9 +185,9 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 299536,
-      "title": "Vengadores: Infinity War",
-      "reason": "Sin fuente autorizada configurada"
+      "tmdbId": 1584720,
+      "title": "Recep İvedik 8 - Bölüm 1: Veresiye",
+      "reason": "Rating 5.2 por debajo del mínimo (5.5)"
     }
   ]
 }
