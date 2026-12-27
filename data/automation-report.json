@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-12-27T08:44:40.419Z",
-  "durationMs": 1751,
+  "generatedAt": "2026-12-27T15:40:59.255Z",
+  "durationMs": 1951,
   "dryRun": false,
-  "moviesFound": 34,
+  "moviesFound": 36,
   "moviesDiscarded": 29,
   "moviesAdded": 0,
   "moviesEnriched": 0,
   "episodeArtwork": {
     "updated": 0,
-    "preserved": 0,
+    "preserved": 491,
     "missing": 0,
-    "review": 0,
+    "review": 8,
     "errors": 0
   },
-  "duplicates": 5,
+  "duplicates": 7,
   "tmdbErrors": 0,
   "providerErrors": 0,
   "invalidSources": 0,
@@ -155,13 +155,13 @@
       "reason": "Rating 0 por debajo del mínimo (5.5)"
     },
     {
-      "tmdbId": 299536,
-      "title": "Vengadores: Infinity War",
+      "tmdbId": 687163,
+      "title": "Proyecto Salvación",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 772,
-      "title": "Solo en casa 2: Perdido en Nueva York",
+      "tmdbId": 299536,
+      "title": "Vengadores: Infinity War",
       "reason": "Sin fuente autorizada configurada"
     }
   ]

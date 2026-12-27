@@ -1,7 +1,7 @@
 {
-  "lastRunAt": "2026-12-27T08:44:42.166Z",
+  "lastRunAt": "2026-12-27T15:41:01.201Z",
   "lastRunStatus": "ok",
-  "episodeArtworkLastCheckedAt": "2026-12-26T14:52:28.796Z",
+  "episodeArtworkLastCheckedAt": "2026-12-27T15:41:01.201Z",
   "tmdbIdsReviewed": [
     1003596,
     1170608,
@@ -35,8 +35,10 @@
     1584720,
     755898,
     1003598,
+    687163,
     299536,
-    772
+    1335666,
+    1083381
   ],
   "tmdbIdsPublished": [],
   "totalMoviesInCatalog": 214,
@@ -178,13 +180,13 @@
       "reason": "Rating 0 por debajo del mínimo (5.5)"
     },
     {
-      "tmdbId": 299536,
-      "title": "Vengadores: Infinity War",
+      "tmdbId": 687163,
+      "title": "Proyecto Salvación",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 772,
-      "title": "Solo en casa 2: Perdido en Nueva York",
+      "tmdbId": 299536,
+      "title": "Vengadores: Infinity War",
       "reason": "Sin fuente autorizada configurada"
     }
   ]
