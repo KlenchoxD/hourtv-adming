@@ -1,23 +1,23 @@
 {
-  "lastRunAt": "2026-12-27T02:09:01.539Z",
+  "lastRunAt": "2026-12-27T08:44:42.166Z",
   "lastRunStatus": "ok",
   "episodeArtworkLastCheckedAt": "2026-12-26T14:52:28.796Z",
   "tmdbIdsReviewed": [
     1003596,
     1170608,
     940009,
+    1562642,
     1260649,
     1300968,
     656908,
-    1117898,
     1567605,
+    1117898,
     1400940,
     1423191,
     1286656,
     791523,
     299534,
     1263337,
-    1562642,
     1058424,
     1538497,
     1422041,
@@ -36,9 +36,7 @@
     755898,
     1003598,
     299536,
-    772,
-    1335666,
-    1083381
+    772
   ],
   "tmdbIdsPublished": [],
   "totalMoviesInCatalog": 214,
@@ -60,6 +58,11 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1562642,
+      "title": "Soldado fantasma",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1260649,
       "title": "Jumanji: Mundo abierto",
       "reason": "Sin fuente autorizada configurada"
@@ -75,13 +78,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1117898,
-      "title": "El gato con sombrero",
+      "tmdbId": 1567605,
+      "title": "Scrooge y los fantasmas de la Navidad",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1567605,
-      "title": "Scrooge y los fantasmas de la Navidad",
+      "tmdbId": 1117898,
+      "title": "El gato con sombrero",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -107,11 +110,6 @@
     {
       "tmdbId": 1263337,
       "title": "En el corazón de la bestia",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1562642,
-      "title": "Soldado fantasma",
       "reason": "Sin fuente autorizada configurada"
     },
     {

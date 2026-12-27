@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-27T02:09:00.011Z",
-  "durationMs": 1531,
+  "generatedAt": "2026-12-27T08:44:40.419Z",
+  "durationMs": 1751,
   "dryRun": false,
-  "moviesFound": 36,
+  "moviesFound": 34,
   "moviesDiscarded": 29,
   "moviesAdded": 0,
   "moviesEnriched": 0,
@@ -13,7 +13,7 @@
     "review": 0,
     "errors": 0
   },
-  "duplicates": 7,
+  "duplicates": 5,
   "tmdbErrors": 0,
   "providerErrors": 0,
   "invalidSources": 0,
@@ -35,6 +35,11 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1562642,
+      "title": "Soldado fantasma",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1260649,
       "title": "Jumanji: Mundo abierto",
       "reason": "Sin fuente autorizada configurada"
@@ -50,13 +55,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1117898,
-      "title": "El gato con sombrero",
+      "tmdbId": 1567605,
+      "title": "Scrooge y los fantasmas de la Navidad",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1567605,
-      "title": "Scrooge y los fantasmas de la Navidad",
+      "tmdbId": 1117898,
+      "title": "El gato con sombrero",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -82,11 +87,6 @@
     {
       "tmdbId": 1263337,
       "title": "En el corazón de la bestia",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1562642,
-      "title": "Soldado fantasma",
       "reason": "Sin fuente autorizada configurada"
     },
     {
