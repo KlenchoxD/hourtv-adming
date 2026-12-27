@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-12-27T20:00:26.268Z",
+  "lastRunAt": "2026-12-27T23:47:02.042Z",
   "lastRunStatus": "ok",
   "episodeArtworkLastCheckedAt": "2026-12-27T15:41:01.201Z",
   "tmdbIdsReviewed": [
@@ -142,7 +142,7 @@
     {
       "tmdbId": 1620334,
       "title": "La venganza",
-      "reason": "Rating 5 por debajo del mínimo (5.5)"
+      "reason": "Rating 4.8 por debajo del mínimo (5.5)"
     },
     {
       "tmdbId": 1457866,
