@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-26T22:48:25.402Z",
-  "durationMs": 1425,
+  "generatedAt": "2026-12-27T02:09:00.011Z",
+  "durationMs": 1531,
   "dryRun": false,
   "moviesFound": 36,
   "moviesDiscarded": 29,
@@ -117,7 +117,7 @@
     {
       "tmdbId": 1620334,
       "title": "La venganza",
-      "reason": "Rating 4.7 por debajo del mínimo (5.5)"
+      "reason": "Rating 5 por debajo del mínimo (5.5)"
     },
     {
       "tmdbId": 1457866,
