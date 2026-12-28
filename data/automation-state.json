@@ -1,13 +1,13 @@
 {
-  "lastRunAt": "2026-12-28T04:03:09.572Z",
+  "lastRunAt": "2026-12-28T12:59:05.433Z",
   "lastRunStatus": "ok",
   "episodeArtworkLastCheckedAt": "2026-12-27T15:41:01.201Z",
   "tmdbIdsReviewed": [
     1003596,
     1170608,
+    1562642,
     940009,
     1260649,
-    1562642,
     1300968,
     1567605,
     656908,
@@ -22,12 +22,12 @@
     1058424,
     1248832,
     1538497,
-    1288445,
+    1400336,
     1620334,
     969681,
     1457866,
-    771,
     1145110,
+    771,
     1368337,
     1623160,
     693134,
@@ -54,6 +54,11 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1562642,
+      "title": "Soldado fantasma",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 940009,
       "title": "Ray Gunn",
       "reason": "Sin fuente autorizada configurada"
@@ -61,11 +66,6 @@
     {
       "tmdbId": 1260649,
       "title": "Jumanji: Mundo abierto",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1562642,
-      "title": "Soldado fantasma",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -134,14 +134,14 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1288445,
-      "title": "El motín",
+      "tmdbId": 1400336,
+      "title": "Ahora los suegros son ellos",
       "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 1620334,
       "title": "La venganza",
-      "reason": "Rating 4.8 por debajo del mínimo (5.5)"
+      "reason": "Rating 5 por debajo del mínimo (5.5)"
     },
     {
       "tmdbId": 1457866,
@@ -149,14 +149,14 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 771,
-      "title": "Solo en casa",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1145110,
       "title": "किंग",
       "reason": "Sin sinopsis"
+    },
+    {
+      "tmdbId": 771,
+      "title": "Solo en casa",
+      "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 1623160,
@@ -176,7 +176,7 @@
     {
       "tmdbId": 1421903,
       "title": "Licantropo",
-      "reason": "Votos 32 por debajo del mínimo (50)"
+      "reason": "Votos 39 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1003598,

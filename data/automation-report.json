@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-28T04:03:08.019Z",
-  "durationMs": 1558,
+  "generatedAt": "2026-12-28T12:59:03.934Z",
+  "durationMs": 1502,
   "dryRun": false,
   "moviesFound": 35,
   "moviesDiscarded": 28,
@@ -30,6 +30,11 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1562642,
+      "title": "Soldado fantasma",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 940009,
       "title": "Ray Gunn",
       "reason": "Sin fuente autorizada configurada"
@@ -37,11 +42,6 @@
     {
       "tmdbId": 1260649,
       "title": "Jumanji: Mundo abierto",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1562642,
-      "title": "Soldado fantasma",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -110,14 +110,14 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1288445,
-      "title": "El motín",
+      "tmdbId": 1400336,
+      "title": "Ahora los suegros son ellos",
       "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 1620334,
       "title": "La venganza",
-      "reason": "Rating 4.8 por debajo del mínimo (5.5)"
+      "reason": "Rating 5 por debajo del mínimo (5.5)"
     },
     {
       "tmdbId": 1457866,
@@ -125,14 +125,14 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 771,
-      "title": "Solo en casa",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1145110,
       "title": "किंग",
       "reason": "Sin sinopsis"
+    },
+    {
+      "tmdbId": 771,
+      "title": "Solo en casa",
+      "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 1623160,
@@ -152,7 +152,7 @@
     {
       "tmdbId": 1421903,
       "title": "Licantropo",
-      "reason": "Votos 32 por debajo del mínimo (50)"
+      "reason": "Votos 39 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1003598,
