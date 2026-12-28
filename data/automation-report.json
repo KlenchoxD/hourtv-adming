@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-27T23:47:01.011Z",
-  "durationMs": 1035,
+  "generatedAt": "2026-12-28T04:03:08.019Z",
+  "durationMs": 1558,
   "dryRun": false,
-  "moviesFound": 36,
-  "moviesDiscarded": 29,
+  "moviesFound": 35,
+  "moviesDiscarded": 28,
   "moviesAdded": 0,
   "moviesEnriched": 0,
   "episodeArtwork": {
@@ -50,13 +50,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 656908,
-      "title": "Ramayana: El Nacimiento de una Leyenda",
+      "tmdbId": 1567605,
+      "title": "Scrooge y los fantasmas de la Navidad",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1567605,
-      "title": "Scrooge y los fantasmas de la Navidad",
+      "tmdbId": 656908,
+      "title": "Ramayana: El Nacimiento de una Leyenda",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -100,13 +100,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1538497,
-      "title": "Hechizo: Bienvenidos a Hexe",
+      "tmdbId": 1248832,
+      "title": "Digger",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1248832,
-      "title": "Digger",
+      "tmdbId": 1538497,
+      "title": "Hechizo: Bienvenidos a Hexe",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -150,19 +150,14 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1421903,
+      "title": "Licantropo",
+      "reason": "Votos 32 por debajo del mínimo (50)"
+    },
+    {
       "tmdbId": 1003598,
       "title": "Vengadores: Secret Wars",
       "reason": "Rating 0 por debajo del mínimo (5.5)"
-    },
-    {
-      "tmdbId": 687163,
-      "title": "Proyecto Salvación",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1584720,
-      "title": "Recep İvedik 8 - Bölüm 1: Veresiye",
-      "reason": "Rating 5.2 por debajo del mínimo (5.5)"
     }
   ]
 }

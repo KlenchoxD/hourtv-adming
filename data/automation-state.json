@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-12-27T23:47:02.042Z",
+  "lastRunAt": "2026-12-28T04:03:09.572Z",
   "lastRunStatus": "ok",
   "episodeArtworkLastCheckedAt": "2026-12-27T15:41:01.201Z",
   "tmdbIdsReviewed": [
@@ -9,8 +9,8 @@
     1260649,
     1562642,
     1300968,
-    656908,
     1567605,
+    656908,
     1117898,
     1400940,
     1423191,
@@ -20,8 +20,8 @@
     299534,
     1422041,
     1058424,
-    1538497,
     1248832,
+    1538497,
     1288445,
     1620334,
     969681,
@@ -34,9 +34,8 @@
     438631,
     755898,
     671,
+    1421903,
     1003598,
-    687163,
-    1584720,
     1335666,
     1083381
   ],
@@ -75,13 +74,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 656908,
-      "title": "Ramayana: El Nacimiento de una Leyenda",
+      "tmdbId": 1567605,
+      "title": "Scrooge y los fantasmas de la Navidad",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1567605,
-      "title": "Scrooge y los fantasmas de la Navidad",
+      "tmdbId": 656908,
+      "title": "Ramayana: El Nacimiento de una Leyenda",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -125,13 +124,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1538497,
-      "title": "Hechizo: Bienvenidos a Hexe",
+      "tmdbId": 1248832,
+      "title": "Digger",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1248832,
-      "title": "Digger",
+      "tmdbId": 1538497,
+      "title": "Hechizo: Bienvenidos a Hexe",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -175,19 +174,14 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1421903,
+      "title": "Licantropo",
+      "reason": "Votos 32 por debajo del mínimo (50)"
+    },
+    {
       "tmdbId": 1003598,
       "title": "Vengadores: Secret Wars",
       "reason": "Rating 0 por debajo del mínimo (5.5)"
-    },
-    {
-      "tmdbId": 687163,
-      "title": "Proyecto Salvación",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1584720,
-      "title": "Recep İvedik 8 - Bölüm 1: Veresiye",
-      "reason": "Rating 5.2 por debajo del mínimo (5.5)"
     }
   ]
 }
