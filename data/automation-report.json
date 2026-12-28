@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-28T12:59:03.934Z",
-  "durationMs": 1502,
+  "generatedAt": "2026-12-28T23:13:13.883Z",
+  "durationMs": 1685,
   "dryRun": false,
   "moviesFound": 35,
   "moviesDiscarded": 28,
@@ -8,9 +8,9 @@
   "moviesEnriched": 0,
   "episodeArtwork": {
     "updated": 0,
-    "preserved": 0,
+    "preserved": 491,
     "missing": 0,
-    "review": 0,
+    "review": 8,
     "errors": 0
   },
   "duplicates": 7,
@@ -35,13 +35,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 940009,
-      "title": "Ray Gunn",
+      "tmdbId": 1260649,
+      "title": "Jumanji: Mundo abierto",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1260649,
-      "title": "Jumanji: Mundo abierto",
+      "tmdbId": 940009,
+      "title": "Ray Gunn",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -60,8 +60,8 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1117898,
-      "title": "El gato con sombrero",
+      "tmdbId": 1423191,
+      "title": "Resident Evil",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -70,13 +70,8 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1423191,
-      "title": "Resident Evil",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1286656,
-      "title": "Yo soy Rocky",
+      "tmdbId": 1117898,
+      "title": "El gato con sombrero",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -85,18 +80,23 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1286656,
+      "title": "Yo soy Rocky",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 1263337,
       "title": "En el corazón de la bestia",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1422041,
-      "title": "La bola negra",
+      "tmdbId": 1058424,
+      "title": "Hope",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1058424,
-      "title": "Hope",
+      "tmdbId": 1422041,
+      "title": "La bola negra",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -110,8 +110,8 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1400336,
-      "title": "Ahora los suegros son ellos",
+      "tmdbId": 1288445,
+      "title": "El motín",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -140,13 +140,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 438631,
-      "title": "Dune",
+      "tmdbId": 671,
+      "title": "Harry Potter y la piedra filosofal",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 671,
-      "title": "Harry Potter y la piedra filosofal",
+      "tmdbId": 438631,
+      "title": "Dune",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -155,9 +155,9 @@
       "reason": "Votos 39 por debajo del mínimo (50)"
     },
     {
-      "tmdbId": 1003598,
-      "title": "Vengadores: Secret Wars",
-      "reason": "Rating 0 por debajo del mínimo (5.5)"
+      "tmdbId": 687163,
+      "title": "Proyecto Salvación",
+      "reason": "Sin fuente autorizada configurada"
     }
   ]
 }
