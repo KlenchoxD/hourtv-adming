@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-29T13:03:59.173Z",
-  "durationMs": 1603,
+  "generatedAt": "2026-12-29T20:45:23.566Z",
+  "durationMs": 1770,
   "dryRun": false,
   "moviesFound": 34,
   "moviesDiscarded": 27,
@@ -117,7 +117,7 @@
     {
       "tmdbId": 1620334,
       "title": "La venganza",
-      "reason": "Rating 5 por debajo del mínimo (5.5)"
+      "reason": "Rating 5.1 por debajo del mínimo (5.5)"
     },
     {
       "tmdbId": 1457866,
@@ -140,6 +140,11 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1421903,
+      "title": "Licantropo",
+      "reason": "Votos 46 por debajo del mínimo (50)"
+    },
+    {
       "tmdbId": 1623160,
       "title": "En nombre de otro",
       "reason": "Sin fuente autorizada configurada"
@@ -147,11 +152,6 @@
     {
       "tmdbId": 438631,
       "title": "Dune",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 687163,
-      "title": "Proyecto Salvación",
       "reason": "Sin fuente autorizada configurada"
     }
   ]

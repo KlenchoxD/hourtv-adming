@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-12-29T13:04:00.772Z",
+  "lastRunAt": "2026-12-29T20:45:25.333Z",
   "lastRunStatus": "ok",
   "episodeArtworkLastCheckedAt": "2026-12-28T23:13:15.563Z",
   "tmdbIdsReviewed": [
@@ -31,10 +31,10 @@
     1368337,
     693134,
     671,
+    1421903,
     1623160,
     438631,
     755898,
-    687163,
     1335666,
     1083381
   ],
@@ -140,7 +140,7 @@
     {
       "tmdbId": 1620334,
       "title": "La venganza",
-      "reason": "Rating 5 por debajo del mínimo (5.5)"
+      "reason": "Rating 5.1 por debajo del mínimo (5.5)"
     },
     {
       "tmdbId": 1457866,
@@ -163,6 +163,11 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1421903,
+      "title": "Licantropo",
+      "reason": "Votos 46 por debajo del mínimo (50)"
+    },
+    {
       "tmdbId": 1623160,
       "title": "En nombre de otro",
       "reason": "Sin fuente autorizada configurada"
@@ -170,11 +175,6 @@
     {
       "tmdbId": 438631,
       "title": "Dune",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 687163,
-      "title": "Proyecto Salvación",
       "reason": "Sin fuente autorizada configurada"
     }
   ]
