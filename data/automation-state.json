@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-12-28T23:13:15.564Z",
+  "lastRunAt": "2026-12-29T04:38:51.153Z",
   "lastRunStatus": "ok",
   "episodeArtworkLastCheckedAt": "2026-12-28T23:13:15.563Z",
   "tmdbIdsReviewed": [
@@ -10,6 +10,7 @@
     940009,
     1300968,
     1567605,
+    1248832,
     656908,
     1423191,
     1400940,
@@ -20,7 +21,6 @@
     299534,
     1058424,
     1422041,
-    1248832,
     1538497,
     1288445,
     1620334,
@@ -35,7 +35,6 @@
     438631,
     755898,
     1421903,
-    687163,
     1335666,
     1083381
   ],
@@ -76,6 +75,11 @@
     {
       "tmdbId": 1567605,
       "title": "Scrooge y los fantasmas de la Navidad",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1248832,
+      "title": "Digger",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -121,11 +125,6 @@
     {
       "tmdbId": 1422041,
       "title": "La bola negra",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1248832,
-      "title": "Digger",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -176,12 +175,7 @@
     {
       "tmdbId": 1421903,
       "title": "Licantropo",
-      "reason": "Votos 39 por debajo del mínimo (50)"
-    },
-    {
-      "tmdbId": 687163,
-      "title": "Proyecto Salvación",
-      "reason": "Sin fuente autorizada configurada"
+      "reason": "Votos 42 por debajo del mínimo (50)"
     }
   ]
 }

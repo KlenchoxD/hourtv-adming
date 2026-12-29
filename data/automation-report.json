@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-28T23:13:13.883Z",
-  "durationMs": 1685,
+  "generatedAt": "2026-12-29T04:38:49.998Z",
+  "durationMs": 1159,
   "dryRun": false,
-  "moviesFound": 35,
-  "moviesDiscarded": 28,
+  "moviesFound": 34,
+  "moviesDiscarded": 27,
   "moviesAdded": 0,
   "moviesEnriched": 0,
   "episodeArtwork": {
     "updated": 0,
-    "preserved": 491,
+    "preserved": 0,
     "missing": 0,
-    "review": 8,
+    "review": 0,
     "errors": 0
   },
   "duplicates": 7,
@@ -52,6 +52,11 @@
     {
       "tmdbId": 1567605,
       "title": "Scrooge y los fantasmas de la Navidad",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1248832,
+      "title": "Digger",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -97,11 +102,6 @@
     {
       "tmdbId": 1422041,
       "title": "La bola negra",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1248832,
-      "title": "Digger",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -152,12 +152,7 @@
     {
       "tmdbId": 1421903,
       "title": "Licantropo",
-      "reason": "Votos 39 por debajo del mínimo (50)"
-    },
-    {
-      "tmdbId": 687163,
-      "title": "Proyecto Salvación",
-      "reason": "Sin fuente autorizada configurada"
+      "reason": "Votos 42 por debajo del mínimo (50)"
     }
   ]
 }
