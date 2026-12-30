@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-12-30T16:31:30.019Z",
+  "lastRunAt": "2026-12-30T22:28:49.360Z",
   "lastRunStatus": "ok",
   "episodeArtworkLastCheckedAt": "2026-12-30T01:44:20.919Z",
   "tmdbIdsReviewed": [
@@ -27,12 +27,12 @@
     969681,
     1457866,
     1145110,
-    771,
     1368337,
+    771,
     693134,
     671,
-    1421903,
     1623160,
+    1421903,
     438631,
     755898,
     1335666,
@@ -163,13 +163,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1421903,
-      "title": "Licantropo",
+      "tmdbId": 1623160,
+      "title": "En nombre de otro",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1623160,
-      "title": "En nombre de otro",
+      "tmdbId": 1421903,
+      "title": "Licantropo",
       "reason": "Sin fuente autorizada configurada"
     },
     {

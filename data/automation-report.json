@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-30T16:31:28.021Z",
-  "durationMs": 2003,
+  "generatedAt": "2026-12-30T22:28:47.972Z",
+  "durationMs": 1392,
   "dryRun": false,
   "moviesFound": 34,
   "moviesDiscarded": 27,
@@ -140,13 +140,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1421903,
-      "title": "Licantropo",
+      "tmdbId": 1623160,
+      "title": "En nombre de otro",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1623160,
-      "title": "En nombre de otro",
+      "tmdbId": 1421903,
+      "title": "Licantropo",
       "reason": "Sin fuente autorizada configurada"
     },
     {
