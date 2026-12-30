@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-29T20:45:23.566Z",
-  "durationMs": 1770,
+  "generatedAt": "2026-12-30T01:44:18.866Z",
+  "durationMs": 2058,
   "dryRun": false,
   "moviesFound": 34,
   "moviesDiscarded": 27,
@@ -8,9 +8,9 @@
   "moviesEnriched": 0,
   "episodeArtwork": {
     "updated": 0,
-    "preserved": 0,
+    "preserved": 491,
     "missing": 0,
-    "review": 0,
+    "review": 8,
     "errors": 0
   },
   "duplicates": 7,
@@ -117,7 +117,7 @@
     {
       "tmdbId": 1620334,
       "title": "La venganza",
-      "reason": "Rating 5.1 por debajo del mínimo (5.5)"
+      "reason": "Rating 5.4 por debajo del mínimo (5.5)"
     },
     {
       "tmdbId": 1457866,
@@ -142,7 +142,7 @@
     {
       "tmdbId": 1421903,
       "title": "Licantropo",
-      "reason": "Votos 46 por debajo del mínimo (50)"
+      "reason": "Votos 48 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1623160,

@@ -1,7 +1,7 @@
 {
-  "lastRunAt": "2026-12-29T20:45:25.333Z",
+  "lastRunAt": "2026-12-30T01:44:20.919Z",
   "lastRunStatus": "ok",
-  "episodeArtworkLastCheckedAt": "2026-12-28T23:13:15.563Z",
+  "episodeArtworkLastCheckedAt": "2026-12-30T01:44:20.919Z",
   "tmdbIdsReviewed": [
     1003596,
     1170608,
@@ -140,7 +140,7 @@
     {
       "tmdbId": 1620334,
       "title": "La venganza",
-      "reason": "Rating 5.1 por debajo del mínimo (5.5)"
+      "reason": "Rating 5.4 por debajo del mínimo (5.5)"
     },
     {
       "tmdbId": 1457866,
@@ -165,7 +165,7 @@
     {
       "tmdbId": 1421903,
       "title": "Licantropo",
-      "reason": "Votos 46 por debajo del mínimo (50)"
+      "reason": "Votos 48 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1623160,
