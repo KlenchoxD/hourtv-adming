@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-30T01:44:18.866Z",
-  "durationMs": 2058,
+  "generatedAt": "2026-12-30T08:41:13.151Z",
+  "durationMs": 1624,
   "dryRun": false,
   "moviesFound": 34,
   "moviesDiscarded": 27,
@@ -8,9 +8,9 @@
   "moviesEnriched": 0,
   "episodeArtwork": {
     "updated": 0,
-    "preserved": 491,
+    "preserved": 0,
     "missing": 0,
-    "review": 8,
+    "review": 0,
     "errors": 0
   },
   "duplicates": 7,
@@ -50,18 +50,23 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 940009,
-      "title": "Ray Gunn",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1248832,
       "title": "Digger",
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 940009,
+      "title": "Ray Gunn",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 656908,
       "title": "Ramayana: El Nacimiento de una Leyenda",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1400336,
+      "title": "Ahora los suegros son ellos",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -110,11 +115,6 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1400336,
-      "title": "Ahora los suegros son ellos",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1620334,
       "title": "La venganza",
       "reason": "Rating 5.4 por debajo del mínimo (5.5)"
@@ -142,7 +142,7 @@
     {
       "tmdbId": 1421903,
       "title": "Licantropo",
-      "reason": "Votos 48 por debajo del mínimo (50)"
+      "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 1623160,

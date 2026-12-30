@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-12-30T01:44:20.919Z",
+  "lastRunAt": "2026-12-30T08:41:14.770Z",
   "lastRunStatus": "ok",
   "episodeArtworkLastCheckedAt": "2026-12-30T01:44:20.919Z",
   "tmdbIdsReviewed": [
@@ -9,9 +9,10 @@
     1260649,
     1562642,
     1567605,
-    940009,
     1248832,
+    940009,
     656908,
+    1400336,
     1423191,
     1400940,
     791523,
@@ -22,7 +23,6 @@
     1058424,
     1422041,
     1538497,
-    1400336,
     1620334,
     969681,
     1457866,
@@ -73,18 +73,23 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 940009,
-      "title": "Ray Gunn",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1248832,
       "title": "Digger",
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 940009,
+      "title": "Ray Gunn",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 656908,
       "title": "Ramayana: El Nacimiento de una Leyenda",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1400336,
+      "title": "Ahora los suegros son ellos",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -133,11 +138,6 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1400336,
-      "title": "Ahora los suegros son ellos",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1620334,
       "title": "La venganza",
       "reason": "Rating 5.4 por debajo del mínimo (5.5)"
@@ -165,7 +165,7 @@
     {
       "tmdbId": 1421903,
       "title": "Licantropo",
-      "reason": "Votos 48 por debajo del mínimo (50)"
+      "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 1623160,
