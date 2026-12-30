@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-12-30T08:41:14.770Z",
+  "lastRunAt": "2026-12-30T16:31:30.019Z",
   "lastRunStatus": "ok",
   "episodeArtworkLastCheckedAt": "2026-12-30T01:44:20.919Z",
   "tmdbIdsReviewed": [
@@ -12,16 +12,16 @@
     1248832,
     940009,
     656908,
-    1400336,
     1423191,
+    1400336,
     1400940,
     791523,
-    1263337,
-    1286656,
-    1117898,
     299534,
-    1058424,
+    1286656,
+    1263337,
+    1117898,
     1422041,
+    1058424,
     1538497,
     1620334,
     969681,
@@ -88,13 +88,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1400336,
-      "title": "Ahora los suegros son ellos",
+      "tmdbId": 1423191,
+      "title": "Resident Evil",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1423191,
-      "title": "Resident Evil",
+      "tmdbId": 1400336,
+      "title": "Ahora los suegros son ellos",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -108,13 +108,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1263337,
-      "title": "En el corazón de la bestia",
+      "tmdbId": 1286656,
+      "title": "Yo soy Rocky",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1286656,
-      "title": "Yo soy Rocky",
+      "tmdbId": 1263337,
+      "title": "En el corazón de la bestia",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -123,13 +123,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1058424,
-      "title": "Hope",
+      "tmdbId": 1422041,
+      "title": "La bola negra",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1422041,
-      "title": "La bola negra",
+      "tmdbId": 1058424,
+      "title": "Hope",
       "reason": "Sin fuente autorizada configurada"
     },
     {
