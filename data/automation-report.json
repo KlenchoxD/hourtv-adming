@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-31T10:02:20.182Z",
-  "durationMs": 1365,
+  "generatedAt": "2026-12-31T17:52:09.947Z",
+  "durationMs": 1634,
   "dryRun": false,
   "moviesFound": 34,
-  "moviesDiscarded": 27,
+  "moviesDiscarded": 28,
   "moviesAdded": 0,
   "moviesEnriched": 0,
   "episodeArtwork": {
@@ -13,7 +13,7 @@
     "review": 0,
     "errors": 0
   },
-  "duplicates": 7,
+  "duplicates": 6,
   "tmdbErrors": 0,
   "providerErrors": 0,
   "invalidSources": 0,
@@ -117,7 +117,7 @@
     {
       "tmdbId": 1620334,
       "title": "La venganza",
-      "reason": "Rating 5.4 por debajo del mínimo (5.5)"
+      "reason": "Votos 19 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1457866,
@@ -130,8 +130,8 @@
       "reason": "Sin sinopsis"
     },
     {
-      "tmdbId": 771,
-      "title": "Solo en casa",
+      "tmdbId": 1623160,
+      "title": "En nombre de otro",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -140,13 +140,18 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1623160,
-      "title": "En nombre de otro",
+      "tmdbId": 771,
+      "title": "Solo en casa",
       "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 1421903,
       "title": "Licantropo",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 687163,
+      "title": "Proyecto Salvación",
       "reason": "Sin fuente autorizada configurada"
     },
     {
