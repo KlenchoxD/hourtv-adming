@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2026-12-31T02:55:52.783Z",
+  "lastRunAt": "2026-12-31T10:02:21.544Z",
   "lastRunStatus": "ok",
   "episodeArtworkLastCheckedAt": "2026-12-31T02:55:52.783Z",
   "tmdbIdsReviewed": [
@@ -15,12 +15,12 @@
     1423191,
     1400336,
     1400940,
-    791523,
     299534,
-    1286656,
+    791523,
     1263337,
-    1117898,
+    1286656,
     1422041,
+    1117898,
     1058424,
     1538497,
     1620334,
@@ -108,23 +108,23 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1286656,
-      "title": "Yo soy Rocky",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
       "tmdbId": 1263337,
       "title": "En el corazón de la bestia",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1117898,
-      "title": "El gato con sombrero",
+      "tmdbId": 1286656,
+      "title": "Yo soy Rocky",
       "reason": "Sin fuente autorizada configurada"
     },
     {
       "tmdbId": 1422041,
       "title": "La bola negra",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1117898,
+      "title": "El gato con sombrero",
       "reason": "Sin fuente autorizada configurada"
     },
     {
