@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-31T17:52:09.947Z",
-  "durationMs": 1634,
+  "generatedAt": "2026-12-31T22:59:29.700Z",
+  "durationMs": 1413,
   "dryRun": false,
   "moviesFound": 34,
   "moviesDiscarded": 28,
@@ -60,6 +60,11 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
+      "tmdbId": 1400336,
+      "title": "Ahora los suegros son ellos",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
       "tmdbId": 656908,
       "title": "Ramayana: El Nacimiento de una Leyenda",
       "reason": "Sin fuente autorizada configurada"
@@ -67,11 +72,6 @@
     {
       "tmdbId": 1423191,
       "title": "Resident Evil",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1400336,
-      "title": "Ahora los suegros son ellos",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -100,13 +100,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1117898,
-      "title": "El gato con sombrero",
+      "tmdbId": 1058424,
+      "title": "Hope",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1058424,
-      "title": "Hope",
+      "tmdbId": 1117898,
+      "title": "El gato con sombrero",
       "reason": "Sin fuente autorizada configurada"
     },
     {
