@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-31T22:59:29.700Z",
-  "durationMs": 1413,
+  "generatedAt": "2027-01-01T03:36:37.695Z",
+  "durationMs": 1479,
   "dryRun": false,
   "moviesFound": 34,
   "moviesDiscarded": 28,
@@ -8,9 +8,9 @@
   "moviesEnriched": 0,
   "episodeArtwork": {
     "updated": 0,
-    "preserved": 0,
+    "preserved": 491,
     "missing": 0,
-    "review": 0,
+    "review": 8,
     "errors": 0
   },
   "duplicates": 6,
@@ -110,8 +110,8 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1538497,
-      "title": "Hechizo: Bienvenidos a Hexe",
+      "tmdbId": 1381071,
+      "title": "Godzilla Minus Zero",
       "reason": "Sin fuente autorizada configurada"
     },
     {
