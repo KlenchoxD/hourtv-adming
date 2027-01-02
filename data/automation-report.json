@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2027-01-02T00:50:57.763Z",
-  "durationMs": 1310,
+  "generatedAt": "2027-01-02T07:23:59.372Z",
+  "durationMs": 1464,
   "dryRun": false,
   "moviesFound": 34,
   "moviesDiscarded": 28,
@@ -8,9 +8,9 @@
   "moviesEnriched": 0,
   "episodeArtwork": {
     "updated": 0,
-    "preserved": 0,
+    "preserved": 491,
     "missing": 0,
-    "review": 0,
+    "review": 8,
     "errors": 0
   },
   "duplicates": 6,
@@ -117,7 +117,7 @@
     {
       "tmdbId": 1620334,
       "title": "La venganza",
-      "reason": "Votos 22 por debajo del mínimo (50)"
+      "reason": "Votos 23 por debajo del mínimo (50)"
     },
     {
       "tmdbId": 1457866,
