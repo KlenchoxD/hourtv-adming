@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2027-01-02T07:23:59.372Z",
-  "durationMs": 1464,
+  "generatedAt": "2027-01-02T14:43:07.050Z",
+  "durationMs": 1249,
   "dryRun": false,
   "moviesFound": 34,
   "moviesDiscarded": 28,
@@ -8,9 +8,9 @@
   "moviesEnriched": 0,
   "episodeArtwork": {
     "updated": 0,
-    "preserved": 491,
+    "preserved": 0,
     "missing": 0,
-    "review": 8,
+    "review": 0,
     "errors": 0
   },
   "duplicates": 6,
@@ -80,13 +80,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1400940,
-      "title": "Clayface",
+      "tmdbId": 1263337,
+      "title": "En el corazón de la bestia",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1263337,
-      "title": "En el corazón de la bestia",
+      "tmdbId": 1400940,
+      "title": "Clayface",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -130,16 +130,6 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 771,
-      "title": "Solo en casa",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1145110,
-      "title": "किंग",
-      "reason": "Sin sinopsis"
-    },
-    {
       "tmdbId": 671,
       "title": "Harry Potter y la piedra filosofal",
       "reason": "Sin fuente autorizada configurada"
@@ -148,6 +138,16 @@
       "tmdbId": 1421903,
       "title": "Licantropo",
       "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 771,
+      "title": "Solo en casa",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1145110,
+      "title": "किंग",
+      "reason": "Sin sinopsis"
     },
     {
       "tmdbId": 687163,

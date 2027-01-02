@@ -1,5 +1,5 @@
 {
-  "lastRunAt": "2027-01-02T07:24:00.832Z",
+  "lastRunAt": "2027-01-02T14:43:08.294Z",
   "lastRunStatus": "ok",
   "episodeArtworkLastCheckedAt": "2027-01-02T07:24:00.832Z",
   "tmdbIdsReviewed": [
@@ -14,10 +14,10 @@
     1400336,
     656908,
     1423191,
-    791523,
-    1400940,
     299534,
+    791523,
     1263337,
+    1400940,
     1286656,
     1422041,
     1058424,
@@ -29,10 +29,10 @@
     1368337,
     1623160,
     693134,
-    771,
-    1145110,
     671,
     1421903,
+    771,
+    1145110,
     687163,
     438631,
     1335666,
@@ -103,13 +103,13 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1400940,
-      "title": "Clayface",
+      "tmdbId": 1263337,
+      "title": "En el corazón de la bestia",
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 1263337,
-      "title": "En el corazón de la bestia",
+      "tmdbId": 1400940,
+      "title": "Clayface",
       "reason": "Sin fuente autorizada configurada"
     },
     {
@@ -153,16 +153,6 @@
       "reason": "Sin fuente autorizada configurada"
     },
     {
-      "tmdbId": 771,
-      "title": "Solo en casa",
-      "reason": "Sin fuente autorizada configurada"
-    },
-    {
-      "tmdbId": 1145110,
-      "title": "किंग",
-      "reason": "Sin sinopsis"
-    },
-    {
       "tmdbId": 671,
       "title": "Harry Potter y la piedra filosofal",
       "reason": "Sin fuente autorizada configurada"
@@ -171,6 +161,16 @@
       "tmdbId": 1421903,
       "title": "Licantropo",
       "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 771,
+      "title": "Solo en casa",
+      "reason": "Sin fuente autorizada configurada"
+    },
+    {
+      "tmdbId": 1145110,
+      "title": "किंग",
+      "reason": "Sin sinopsis"
     },
     {
       "tmdbId": 687163,
