@@ -3,7 +3,7 @@ name: Build HourTV unsigned IPA
 on:
   push:
     branches:
-      - codex/ios-ipa-1.1.54-no-preroll
+      - codex/openplayer-backup
   workflow_dispatch:
 
 permissions:

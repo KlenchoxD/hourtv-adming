@@ -22,6 +22,8 @@ class _Resource {
 /// playlist are addressable; clients cannot supply an upstream URL themselves.
 /// Upstream credentials stay in memory and never appear in the local URLs.
 class LocalHlsProxy {
+  static const _idleTimeout = Duration(seconds: 60);
+
   LocalHlsProxy({
     http.Client? client,
     this.cookiesFor,
@@ -41,6 +43,7 @@ class LocalHlsProxy {
     (_) => Random.secure().nextInt(256),
   ).map((v) => v.toRadixString(16).padLeft(2, '0')).join();
   HttpServer? _server;
+  Timer? _idleTimer;
   Uri? _origin;
   Map<String, String> _headers = const {};
   String? _initialBody;
@@ -54,6 +57,9 @@ class LocalHlsProxy {
     if (_closed || _server != null) {
       throw StateError('HLS session already used');
     }
+    _resources.clear();
+    _paths.clear();
+    _initialBody = null;
     _validate(manifest);
     _origin = manifest;
     _activeCookiesFor = cookiesFor ?? this.cookiesFor;
@@ -83,6 +89,7 @@ class LocalHlsProxy {
         (request) => unawaited(_serve(request)),
         onError: (Object _) {},
       );
+      _resetIdleTimer();
       return _local(rootPath);
     } catch (_) {
       await close();
@@ -260,6 +267,7 @@ class LocalHlsProxy {
   }
 
   Future<void> _serve(HttpRequest request) async {
+    _resetIdleTimer();
     final elapsed = Stopwatch()..start();
     final response = request.response;
     final resource = _resources[request.uri.path];
@@ -353,9 +361,25 @@ class LocalHlsProxy {
     }
   }
 
+  void _resetIdleTimer() {
+    _idleTimer?.cancel();
+    _idleTimer = Timer(_idleTimeout, () {
+      _idleTimer = null;
+      unawaited(_closeIdleServer());
+    });
+  }
+
+  Future<void> _closeIdleServer() async {
+    final server = _server;
+    _server = null;
+    await server?.close(force: true);
+  }
+
   Future<void> close() async {
     if (_closed) return;
     _closed = true;
+    _idleTimer?.cancel();
+    _idleTimer = null;
     _client.close();
     final server = _server;
     _server = null;

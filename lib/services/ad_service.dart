@@ -6,6 +6,7 @@ import '../models/channel.dart';
 import '../theme/app_theme.dart';
 import 'ads/ad_config.dart';
 import 'ads/levelplay_ads.dart';
+import 'device_type.dart';
 
 /// Punto único para el anuncio previo a películas y episodios: un video de
 /// Unity LevelPlay, precargado al abrir la app. En vivo nunca lleva anuncio.
@@ -30,6 +31,7 @@ class AdService {
   static Future<void> warmUp() => _warmUpFuture ??= _initializeAds();
 
   static Future<void> _initializeAds() async {
+    if (DeviceProfile.isTvSync) return;
     final refresh = AdConfig.load();
     _configRefreshFuture = refresh;
     unawaited(
@@ -76,6 +78,7 @@ class AdService {
   }
 
   static bool shouldShowPreroll(Channel channel) {
+    if (DeviceProfile.isTvSync) return false;
     return !_disablePrerollAds && channel.type != MediaType.live;
   }
 

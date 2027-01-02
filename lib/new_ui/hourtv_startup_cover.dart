@@ -98,7 +98,9 @@ class _HourTvStartupCoverState extends State<HourTvStartupCover> {
     // en la base local, como antes.
     if (!_isTest) {
       _fallbackTimer = Timer(const Duration(seconds: 3), () {
-        if (mounted && _repoUsable) _mountAndReveal();
+        // ponytail: tras 3s se entra sin importar el estado del repo —
+        // idle incluido (initialize() puede seguir en sus fallbacks).
+        if (mounted) _mountAndReveal();
       });
     }
 
@@ -128,7 +130,8 @@ class _HourTvStartupCoverState extends State<HourTvStartupCover> {
     return repo == null ||
         repo.status == CatalogRepositoryStatus.ready ||
         repo.status == CatalogRepositoryStatus.readyEmpty ||
-        repo.status == CatalogRepositoryStatus.offlineReady;
+        repo.status == CatalogRepositoryStatus.offlineReady ||
+        repo.status == CatalogRepositoryStatus.failed;
   }
 
   bool get _repoHasUsableCache {
@@ -237,7 +240,8 @@ class _HourTvStartupCoverState extends State<HourTvStartupCover> {
     final repoFailed =
         repo != null && repo.status == CatalogRepositoryStatus.failed;
 
-    if (readiness.phase == CatalogLoadPhase.failed || repoFailed) {
+    if ((readiness.phase == CatalogLoadPhase.failed || repoFailed) &&
+        !readiness.canEnterApp) {
       return Scaffold(
         backgroundColor: HourTvMobileTokens.deepBlack,
         body: Center(

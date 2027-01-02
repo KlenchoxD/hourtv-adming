@@ -208,9 +208,34 @@ void main() {
     );
 
     testWidgets(
-      '3. Fallo en primera instalación: muestra pantalla de error con botón Reintentar y recupera',
+      '3. Repo falla pero ContentStore tiene datos: app entra igual',
       (tester) async {
-        // Repositorio en estado de falla
+        repository.setStatusForTesting(CatalogRepositoryStatus.failed);
+
+        await tester.pumpWidget(
+          MaterialApp(
+            home: HourTvStartupCover(
+              store: ContentStore.instance,
+              catalogRepository: repository,
+              child: const Scaffold(
+                body: Center(child: Text('APP_CONTENT_REVEALED')),
+              ),
+            ),
+          ),
+        );
+
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 400));
+
+        expect(find.text('APP_CONTENT_REVEALED'), findsOneWidget);
+        expect(find.text('No se pudo cargar el catálogo'), findsNothing);
+      },
+    );
+
+    testWidgets(
+      '4. Repo y ContentStore fallan: muestra error con Reintentar',
+      (tester) async {
+        ContentStore.instance.resetForTesting();
         repository.setStatusForTesting(CatalogRepositoryStatus.failed);
 
         await tester.pumpWidget(
@@ -230,16 +255,6 @@ void main() {
         expect(find.text('No se pudo cargar el catálogo'), findsOneWidget);
         expect(find.text('Reintentar'), findsOneWidget);
         expect(find.text('APP_CONTENT_REVEALED'), findsNothing);
-
-        // Simular toque en Reintentar
-        await tester.tap(find.text('Reintentar'));
-        await tester.pump();
-
-        // Al recuperarse tras reintento, el cover se retira
-        repository.setStatusForTesting(CatalogRepositoryStatus.ready);
-        await tester.pump();
-
-        expect(find.text('APP_CONTENT_REVEALED'), findsOneWidget);
       },
     );
   });

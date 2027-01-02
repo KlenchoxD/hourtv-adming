@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../services/auth/auth_controller.dart';
 import '../services/auth/auth_telemetry.dart';
+import '../services/device_type.dart';
 import 'hourtv_auth_ui.dart';
 
 enum _AuthMode { signIn, signUp, forgot }
@@ -137,6 +138,51 @@ class _HourTvAuthPageState extends State<HourTvAuthPage> {
                               ),
                             ),
                             const SizedBox(height: 22),
+                            if (DeviceProfile.isTv(context)) ...[
+                              SizedBox(
+                                height: 54,
+                                child: FilledButton.icon(
+                                  autofocus: true,
+                                  onPressed: widget.onContinueAsGuest,
+                                  icon: const Icon(Icons.tv_rounded),
+                                  label: const Text(
+                                    'Continuar sin cuenta',
+                                    style: TextStyle(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                  style: FilledButton.styleFrom(
+                                    backgroundColor: hourTvAuthEmerald,
+                                    foregroundColor: Colors.black,
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(14),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(height: 20),
+                              const Row(
+                                children: [
+                                  Expanded(
+                                    child: Divider(color: hourTvAuthLine),
+                                  ),
+                                  Padding(
+                                    padding:
+                                        EdgeInsets.symmetric(horizontal: 12),
+                                    child: Text(
+                                      'o inicia sesión',
+                                      style:
+                                          TextStyle(color: hourTvAuthMuted),
+                                    ),
+                                  ),
+                                  Expanded(
+                                    child: Divider(color: hourTvAuthLine),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 20),
+                            ],
                             if (error != null) ...[
                               HourTvAuthMessage(text: error),
                               const SizedBox(height: 14),
